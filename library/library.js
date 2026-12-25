@@ -75,6 +75,12 @@ const layouts=[
 ];
 let state={view:'overview',pack:'coreline',treatment:'outline',category:'All symbols',search:'',symbol:'spark',logoApp:'brocode',mark:'monogram',layout:0,theme:0,motion:'spring'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function emojiArt(id){
+ const x=symbols.find(v=>v[0]===id)||symbols[0];
+ const palettes={Core:['#ffd36e','#f39a48'],Product:['#9be5d2','#4aa995'],Actions:['#ff9d9d','#e45f73'],Communication:['#a9b9ff','#6879d8'],Files:['#d8b7ff','#9270d5']};
+ const colors=palettes[x[2]]||palettes.Core;
+ return '<svg class="emoji-art" viewBox="0 0 64 64" role="img" aria-label="'+esc(x[1])+' character" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="eg-'+id+'" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+colors[0]+'"/><stop offset="1" stop-color="'+colors[1]+'"/></linearGradient></defs><g class="emoji-body"><path d="M32 4C47 4 58 15 58 31C58 46 47 59 32 59C17 59 6 47 6 32C6 16 17 4 32 4Z" fill="url(#eg-'+id+')" stroke="#382b43" stroke-width="2.5"/><path d="'+x[4]+'" transform="translate(20 9)" fill="none" stroke="#382b43" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="23" cy="43" rx="2.3" ry="3" fill="#382b43" class="emoji-eye"/><ellipse cx="41" cy="43" rx="2.3" ry="3" fill="#382b43" class="emoji-eye"/><path d="M27 50Q32 55 37 50" fill="none" stroke="#382b43" stroke-width="2.3" stroke-linecap="round" class="emoji-mouth"/><path d="M9 34Q1 31 4 25M55 34Q63 31 60 25" fill="none" stroke="#382b43" stroke-width="3" stroke-linecap="round" class="emoji-arm"/></g><path d="M15 17Q19 10 26 10" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/></svg>';
+}
 function svgIcon(id,pack='coreline',color='currentColor'){
 const x=symbols.find(v=>v[0]===id)||symbols[0],path=x[4],style=state.treatment||'outline';
 const fill=['solid','duotone','clay'].includes(style)?color:'none',stroke=style==='solid'?'none':color;
@@ -89,12 +95,11 @@ function renderIcons(){
  const styleSelect=$('#iconTreatment');if(styleSelect){styleSelect.value=state.treatment||'outline'}
  const list=symbols.filter(x=>(state.category==='All symbols'||x[2]===state.category)&&(x[1]+' '+x[0]).toLowerCase().includes(state.search));
  $('#iconGrid').innerHTML=list.map(x=>{
- const emoji=(emojiMap[x[0]]||'✨');
- const icon=state.pack==='emoji'?'<span class="emoji-character emoji-'+x[0]+'" role="img" aria-label="'+x[1]+'">'+emoji+'</span>':svgIcon(x[0],state.pack);
+ const icon=state.pack==='emoji'?'<span class="emoji-character">'+emojiArt(x[0])+'</span>':svgIcon(x[0],state.pack);
  return '<button class="asset-card pack-'+state.pack+' treatment-'+(state.treatment||'outline')+'" data-symbol="'+x[0]+'" title="'+x[1]+'"><span class="asset-symbol">'+icon+'</span><b>'+x[1]+'</b><small>'+x[2].toUpperCase()+' · '+packs.find(p=>p[0]===state.pack)[1].toUpperCase()+'</small></button>'
  }).join('');
  $('#featureName').textContent=(symbols.find(x=>x[0]===state.symbol)||symbols[0])[1];
- $('#featureSymbol').innerHTML=state.pack==='emoji'?'<span class="emoji-character emoji-'+state.symbol+'" role="img">'+(emojiMap[state.symbol]||'✨')+'</span>':svgIcon(state.symbol,state.pack);
+ $('#featureSymbol').innerHTML=state.pack==='emoji'?'<span class="emoji-character">'+emojiArt(state.symbol)+'</span>':svgIcon(state.symbol,state.pack);
  $('#featureSymbol').className='feature-symbol pack-'+state.pack+' treatment-'+(state.treatment||'outline');
  const pack=packs.find(x=>x[0]===state.pack);
  $('#featureDesc').textContent=pack[2]+'. Same semantic icon and geometry across every pack; this pack changes the visual identity, while the treatment customizes its finish.';
@@ -120,9 +125,10 @@ $$('.nav-item').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.vie
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.jump)navigate(b.dataset.jump);if(b.dataset.view)navigate(b.dataset.view);if(b.dataset.pack){state.pack=b.dataset.pack;renderIcons()}if(b.dataset.symbol){state.symbol=b.dataset.symbol;renderIcons()}if(b.dataset.layout!==undefined){state.layout=Number(b.dataset.layout);renderLayouts()}if(b.dataset.theme!==undefined){state.theme=Number(b.dataset.theme);renderThemes()}if(b.dataset.feedback)feedback(b.dataset.feedback);if(b.dataset.export)exportType(b.dataset.export)});
 $('#iconCategory').addEventListener('change',e=>{state.category=e.target.value;renderIcons()});
 $('#iconTreatment').addEventListener('change',e=>{state.treatment=e.target.value;renderIcons()});$('#iconSearch').addEventListener('input',e=>{state.search=e.target.value.toLowerCase();renderIcons()});
-$('#copyIcon').addEventListener('click',async()=>{const s=symbols.find(x=>x[0]===state.symbol);const v=state.pack==='emoji'?(emojiMap[s[0]]||'✨'):'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="'+s[4]+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';try{await navigator.clipboard.writeText(v);showToast(state.pack==='emoji'?'Emoji copied':'SVG copied')}catch{showToast('Clipboard unavailable')}});
-$('#downloadIcon').addEventListener('click',()=>{const s=symbols.find(x=>x[0]===state.symbol);download('bc-'+s[0]+(state.pack==='emoji'?'.txt':'.svg'),state.pack==='emoji'?'text/plain':'image/svg+xml',state.pack==='emoji'?(emojiMap[s[0]]||'✨'):'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="'+s[4]+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>')});
+$('#copyIcon').addEventListener('click',async()=>{const s=symbols.find(x=>x[0]===state.symbol);const v=state.pack==='emoji'?emojiArt(s[0]):'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="'+s[4]+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';try{await navigator.clipboard.writeText(v);showToast(state.pack==='emoji'?'Emoji copied':'SVG copied')}catch{showToast('Clipboard unavailable')}});
+$('#downloadIcon').addEventListener('click',()=>{const s=symbols.find(x=>x[0]===state.symbol);download('bc-'+s[0]+'.svg','image/svg+xml',state.pack==='emoji'?emojiArt(s[0]):'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="'+s[4]+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>')});
 $('#logoApp').addEventListener('change',e=>{state.logoApp=e.target.value;renderLogos()});['brandName','brandDescriptor','markStyle'].forEach(id=>$('#'+id).addEventListener('input',updateLogoPreview));$('#downloadLogo').addEventListener('click',()=>download('brocode-logo.svg','image/svg+xml',makeLockup($('#brandName').value,$('#brandDescriptor').value,$('#markStyle').value,currentBrand().accent)));
+$('.hover-emoji').forEach((el,i)=>{el.innerHTML='<span class="emoji-character">'+emojiArt(['rocket','spark','code'][i]||'spark')+'</span>';el.classList.add('custom-emoji-demo')});
 $('#motionPresets').innerHTML=[['spring','Spring','Responsive, natural easing'],['float','Float','Slow and weightless'],['snap','Snap','Fast and precise'],['bounce','Bounce','Playful character motion'],['calm','Calm','Quiet transitions']].map(x=>'<button data-motion="'+x[0]+'"><b>'+x[1]+'</b><span>'+x[2]+'</span></button>').join('');
 $('#motionPresets').addEventListener('click',e=>{const b=e.target.closest('[data-motion]');if(b){$$('#motionPresets button').forEach(x=>x.style.borderColor='');b.style.borderColor='#d8b46c';document.documentElement.style.setProperty('--ease',b.dataset.motion==='bounce'?'cubic-bezier(.34,1.56,.64,1)':b.dataset.motion==='snap'?'steps(4,end)':'cubic-bezier(.2,.8,.2,1)');showToast(b.dataset.motion+' motion selected')}});
 $('#resetBtn').addEventListener('click',()=>{state={view:'overview',pack:'coreline',treatment:'outline',category:'All symbols',search:'',symbol:'spark',logoApp:'brocode',mark:'monogram',layout:0,theme:0,motion:'spring'};navigate('overview');showToast('Preview reset')});
