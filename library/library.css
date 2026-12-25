@@ -44,3 +44,67 @@
 .custom-emoji-demo .emoji-character{width:60px;height:60px}
 #featureSymbol .emoji-character{width:74px;height:74px}
 @media(prefers-reduced-motion:reduce){.emoji-body,.emoji-arm,.emoji-eye{animation:none!important;transition:none!important}}
+
+/* Expanded visual identities: each pack is a distinct skin over the shared semantic geometry. */
+.pack-glasshouse .asset-symbol{color:#c9f5ff;background:linear-gradient(135deg,#ffffff38,#9ed9ef12);border:1px solid #c8f5ff88;border-radius:16px;backdrop-filter:blur(9px);box-shadow:inset 1px 1px 8px #fff6,0 8px 18px #4ab8d522}
+.pack-glasshouse svg{filter:drop-shadow(0 2px 2px #68cde766)}
+.pack-chrome .asset-symbol{color:#f4f7ff;background:linear-gradient(145deg,#69798c,#e8f2ff 24%,#5c687b 48%,#dce8f6 72%,#566275);border:1px solid #d8e5f6;border-radius:12px;box-shadow:inset 0 2px 4px #fff9,0 5px 9px #0008}
+.pack-chrome svg{filter:drop-shadow(0 1px 1px #111);stroke-width:2}
+.pack-inkprint .asset-symbol{color:#f4dfb9;background:#35291f;border:2px solid #b99568;border-radius:3px;box-shadow:3px 3px 0 #17120e}
+.pack-inkprint svg{stroke-width:2.4;stroke-linecap:square;filter:contrast(1.4)}
+.pack-botanical .asset-symbol{color:#b8edaa;background:radial-gradient(circle at 35% 25%,#456b4b,#182f29);border:1px solid #6e9c70;border-radius:48% 52% 39% 61% / 58% 40% 60% 42%;box-shadow:inset 0 0 12px #b3e9a633}
+.pack-botanical svg{transform:rotate(-8deg);stroke-width:2.2}
+.pack-memphis .asset-symbol{color:#27213d;background:linear-gradient(135deg,#ffcf65 0 48%,#f58fc4 49% 100%);border:2px solid #27213d;border-radius:13px;box-shadow:4px 4px 0 #27213d}
+.pack-memphis svg{stroke-width:2.3;filter:drop-shadow(1px 1px 0 #fff)}
+.pack-wireframe .asset-symbol{color:#7de8da;background:repeating-linear-gradient(0deg,#102b31 0 7px,#17414a 8px),repeating-linear-gradient(90deg,transparent 0 7px,#2d6670 8px);border:1px dashed #70d6ce;border-radius:4px}
+.pack-wireframe svg{stroke-dasharray:3 2;stroke-width:1.5}
+.pack-holographic .asset-symbol{color:#fff;background:linear-gradient(130deg,#ff9bdc,#a9a1ff 34%,#7de5ef 65%,#f7e89c);border:1px solid #ffffffaa;border-radius:14px;box-shadow:0 0 18px #b9a5ff66,inset 0 0 9px #fff9}
+.pack-holographic svg{filter:drop-shadow(0 1px 1px #52406d);stroke-width:2}
+.pack-glasshouse .asset-card:hover .asset-symbol,.pack-chrome .asset-card:hover .asset-symbol,.pack-holographic .asset-card:hover .asset-symbol{transform:translateY(-4px) rotateX(10deg);transition:transform .28s ease,filter .28s ease}
+.pack-inkprint .asset-card:hover .asset-symbol{transform:rotate(-4deg) scale(1.07)}
+.pack-botanical .asset-card:hover .asset-symbol{transform:rotate(8deg) scale(1.08)}
+.pack-memphis .asset-card:hover .asset-symbol{transform:rotate(-6deg) translateY(-4px)}
+.pack-wireframe .asset-card:hover .asset-symbol{filter:drop-shadow(0 0 8px #7de8da);transform:scale(1.08)}
+/* Emoji characters react according to their meaning, not with one generic wobble. */
+.emoji-art{overflow:visible}
+.emoji-body{transform-box:fill-box;transform-origin:center}
+.emoji-rocket .emoji-body{transform-origin:50% 85%}
+.asset-card:hover .emoji-rocket .emoji-body,.asset-card:focus-visible .emoji-rocket .emoji-body,.custom-emoji-demo:hover .emoji-rocket .emoji-body{animation:emoji-launch .95s cubic-bezier(.2,.8,.2,1) both}
+.asset-card:hover .emoji-inbox .emoji-body,.asset-card:focus-visible .emoji-inbox .emoji-body{animation:emoji-inbox-open .75s ease both}
+.asset-card:hover .emoji-search .emoji-body,.asset-card:focus-visible .emoji-search .emoji-body{animation:emoji-search-peek .7s ease both}
+.asset-card:hover .emoji-bell .emoji-body,.asset-card:focus-visible .emoji-bell .emoji-body{animation:emoji-ring .7s ease both}
+.asset-card:hover .emoji-heart .emoji-body,.asset-card:focus-visible .emoji-heart .emoji-body{animation:emoji-heartbeat .8s ease both}
+.asset-card:hover .emoji-star .emoji-body,.asset-card:focus-visible .emoji-star .emoji-body{animation:emoji-star-spin .8s ease both}
+.asset-card:hover .emoji-download .emoji-body,.asset-card:focus-visible .emoji-download .emoji-body{animation:emoji-drop .7s ease both}
+.asset-card:hover .emoji-upload .emoji-body,.asset-card:focus-visible .emoji-upload .emoji-body{animation:emoji-rise .7s ease both}
+.asset-card:hover .emoji-refresh .emoji-body,.asset-card:focus-visible .emoji-refresh .emoji-body{animation:emoji-spin .65s ease both}
+.asset-card:hover .emoji-lock .emoji-body,.asset-card:focus-visible .emoji-lock .emoji-body{animation:emoji-lock .65s ease both}
+.asset-card:hover .emoji-shield .emoji-body,.asset-card:focus-visible .emoji-shield .emoji-body{animation:emoji-shield .8s ease both}
+.asset-card:hover .emoji-chart .emoji-body,.asset-card:focus-visible .emoji-chart .emoji-body{animation:emoji-chart .8s ease both}
+.asset-card:hover .emoji-calendar .emoji-body,.asset-card:focus-visible .emoji-calendar .emoji-body{animation:emoji-page .7s ease both}
+.asset-card:hover .emoji-code .emoji-body,.asset-card:focus-visible .emoji-code .emoji-body{animation:emoji-type .75s ease both}
+.asset-card:hover .emoji-check .emoji-body,.asset-card:focus-visible .emoji-check .emoji-body{animation:emoji-success .75s cubic-bezier(.2,.8,.2,1) both}
+@keyframes emoji-launch{0%{transform:translate(0,0) rotate(0)}35%{transform:translate(5px,-12px) rotate(18deg)}65%{transform:translate(12px,-23px) rotate(28deg);filter:drop-shadow(-8px 12px 4px #ff9c48)}100%{transform:translate(0,0) rotate(0)}}
+@keyframes emoji-inbox-open{0%,100%{transform:rotate(0) scaleY(1)}45%{transform:rotate(-8deg) scaleY(.86)}75%{transform:rotate(5deg) scaleY(1.06)}}
+@keyframes emoji-search-peek{0%,100%{transform:translate(0) scale(1)}45%{transform:translate(5px,-5px) scale(1.12)}70%{transform:translate(-2px,1px) scale(.98)}}
+@keyframes emoji-ring{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(15deg)}40%,80%{transform:rotate(-15deg)}}
+@keyframes emoji-heartbeat{0%,100%{transform:scale(1)}20%{transform:scale(1.2)}38%{transform:scale(.94)}58%{transform:scale(1.16)}}
+@keyframes emoji-star-spin{0%{transform:rotate(0) scale(1)}60%{transform:rotate(200deg) scale(1.2)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes emoji-drop{0%,100%{transform:translateY(0)}45%{transform:translateY(10px)}70%{transform:translateY(-3px)}}
+@keyframes emoji-rise{0%,100%{transform:translateY(0)}45%{transform:translateY(-12px)}70%{transform:translateY(2px)}}
+@keyframes emoji-spin{to{transform:rotate(360deg)}}
+@keyframes emoji-lock{0%,100%{transform:scale(1)}40%{transform:scale(.9) rotate(-8deg)}70%{transform:scale(1.1) rotate(3deg)}}
+@keyframes emoji-shield{0%,100%{transform:scale(1);filter:none}50%{transform:scale(1.14);filter:drop-shadow(0 0 9px #7de5c5)}}
+@keyframes emoji-chart{0%,100%{transform:scaleY(1)}45%{transform:scaleY(1.17) translateY(-3px)}}
+@keyframes emoji-page{0%,100%{transform:rotateY(0)}50%{transform:rotateY(65deg)}}
+@keyframes emoji-type{0%,100%{transform:translateX(0)}25%,75%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+@keyframes emoji-success{0%{transform:scale(1)}35%{transform:scale(1.22) rotate(-8deg)}65%{transform:scale(1.1) rotate(8deg)}100%{transform:scale(1)}}
+.confetti-burst{position:absolute;inset:50% auto auto 50%;width:1px;height:1px;pointer-events:none;z-index:5}
+.feedback-stage{position:relative;overflow:visible}
+.confetti-bit{position:absolute;left:0;top:0;width:6px;height:10px;border-radius:2px;background:#ffcf67;animation:confetti-fly 1.2s cubic-bezier(.12,.7,.3,1) var(--delay) both}
+.confetti-bit:nth-child(4n+1){background:#ff6fae;border-radius:50%}
+.confetti-bit:nth-child(4n+2){background:#69d8d0}
+.confetti-bit:nth-child(4n+3){background:#a78bfa}
+@keyframes confetti-fly{0%{transform:rotate(0) translate(0,0) scale(1);opacity:1}80%{opacity:1}100%{transform:rotate(520deg) translateY(calc(-1 * var(--distance))) translateX(calc(cos(var(--angle)) * var(--distance))) scale(.4);opacity:0}}
+.feedback-icon.success-pop{animation:emoji-success .65s ease both}
+@media(prefers-reduced-motion:reduce){.emoji-art *,.confetti-bit,.success-pop{animation:none!important;transition:none!important}}
