@@ -11,10 +11,10 @@ The studio is dependency-free at runtime (Google Fonts are optional; system fall
 
 ## Included
 
-- **Icon library:** 41 shared semantic symbols across Core, Product, Actions, Communication and Files, implemented in **seven distinct icon packs**: Coreline, Monogram, Orbit, Blueprint, Organic, Pixelcraft and Living Emoji. Every pack contains the same icon meanings (including Inbox); selecting a pack changes the visual identity, never the meaning. Living Emoji uses original, inline SVG character artwork generated from each symbol's meaning — not the device's standard emoji font.
+- **Icon library:** 41 shared semantic symbols across Core, Product, Actions, Communication and Files, implemented in **fourteen distinct icon packs**: Coreline, Monogram, Orbit, Blueprint, Organic, Pixelcraft, Living Emoji, Glasshouse, Chrome, Inkprint, Botanical, Memphis, Wireframe and Holographic. Every pack contains the same icon meanings (including Inbox); selecting a pack changes the visual identity, never the meaning. Living Emoji uses original, inline SVG character artwork generated from each symbol's meaning — not the device's standard emoji font.
 - **Logo workshop:** five mark directions, six product identities, editable wordmark/descriptor and SVG export.
 - **Layout systems:** exactly five approved layout presets. Selecting one updates all six app previews together; there are no per-app layout overrides.
-- **Motion & feedback:** custom character-emoji hover/focus actions (body bounce, arm wave and eye blink), success/error/warning/loading states, motion presets and reduced-motion support. The emoji artwork is authored in the library, exports as SVG, and behaves consistently across platforms.
+- **Motion & feedback:** symbol-specific character reactions (rocket launch, inbox opening, search peek, bell ring, heartbeat, star spin, upload/download movement, lock snap, shield pulse, chart rise, calendar flip and code typing), plus confetti bursts on success, success/error/warning/loading states, motion presets and reduced-motion support. The emoji artwork is authored in the library, exports as SVG, and behaves consistently across platforms.
 - **Theme studio:** ten theme directions with a live interface preview. Each app keeps its own accent colour.
 - **Export:** JSON tokens, CSS variables, SVG symbol sprite and a small vanilla JavaScript theme hydrator.
 
