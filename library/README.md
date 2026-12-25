@@ -1,0 +1,33 @@
+# BroCode Design Library Studio
+
+This is an additive workspace at `/library/`. It is deliberately separate from the existing v1 Design Studio, SDK, demo, and Supabase migration. No existing file is replaced or edited.
+
+## Open
+
+- Local: serve the repository root and open `/library/`.
+- Hosted: `https://YOUR-HOST/library/`.
+
+The studio is dependency-free at runtime (Google Fonts are optional; system fallbacks are provided).
+
+## Included
+
+- **Icon library:** 40 symbols across Core, Product, Actions, Communication and Files, each rendered in eight treatments: Outline, Solid, Duotone, Rounded 3D, Neon, Soft Clay, Pixel and Emoji.
+- **Logo workshop:** five mark directions, six product identities, editable wordmark/descriptor and SVG export.
+- **Layout systems:** exactly five approved layout presets. Selecting one updates all six app previews together; there are no per-app layout overrides.
+- **Motion & feedback:** hover/focus emoji reactions, success/error/warning/loading states, motion presets and reduced-motion support.
+- **Theme studio:** ten theme directions with a live interface preview. Each app keeps its own accent colour.
+- **Export:** JSON tokens, CSS variables, SVG symbol sprite and a small vanilla JavaScript theme hydrator.
+
+## Guardrails
+
+1. The library is a visual system, not an app workflow or authorization layer.
+2. The six product accent colours remain distinct.
+3. Layout choice is global and restricted to IDs 01–05.
+4. Motion must respect `prefers-reduced-motion`.
+5. Exports are portable HTML/CSS/JS/SVG/JSON. The existing `sdk/v1` contract is unchanged; this workspace does not silently replace it.
+
+## Files
+
+- `index.html` — studio interface
+- `library.css` — studio and preview styles
+- `library.js` — icon catalog, logo builder, layout matrix, theme and export logic
