@@ -51,7 +51,18 @@ const symbols=[
 ['globe','Global','Core','◎','M12 3A9 9 0 1 0 12 21A9 9 0 1 0 12 3M3 12H21M12 3C16 7 16 17 12 21M12 3C8 7 8 17 12 21'],
 ['wallet','Wallet','Core','▣','M3 6H20V21H3ZM3 6L17 3V6M15 13H21V17H15Z']
 ];
-const packs=[['outline','Outline'],['solid','Solid'],['duotone','Duotone'],['rounded','Rounded 3D'],['neon','Neon'],['clay','Soft clay'],['pixel','Pixel'],['emoji','Emoji']];
+const packs=[
+['coreline','Coreline','A precise, quiet product language'],
+['monogram','Monogram','Geometric and editorial'],
+['orbit','Orbit','Circular, connected and fluid'],
+['blueprint','Blueprint','Technical, measured and structured'],
+['organic','Organic','Warm, human and expressive'],
+['pixelcraft','Pixelcraft','Digital, modular and nostalgic'],
+['emoji','Living Emoji','Expressive characters with animated actions']
+];
+const treatments=[['outline','Outline'],['solid','Solid'],['duotone','Duotone'],['rounded','Rounded 3D'],['neon','Neon'],['clay','Soft clay'],['pixel','Pixel'],['emoji','Emoji']];
+const emojiMap={spark:'✨',home:'🏠',grid:'▦',search:'🔎',layers:'🗂️',settings:'⚙️',one:'⭕',gaia:'🌍',lead:'📈',apply:'🎯',fx:'💱',check:'✅',alert:'⚠️',close:'❌',plus:'➕',arrow:'➡️',mail:'📨',bell:'🔔',chat:'💬',user:'🧑',file:'📄',folder:'📁',upload:'📤',download:'📥',lock:'🔒',shield:'🛡️',chart:'📊',calendar:'📅',clock:'🕒',cloud:'☁️',code:'💻',database:'🗄️',rocket:'🚀',heart:'💜',star:'⭐',filter:'🔽',menu:'☰',refresh:'🔄',globe:'🌐',wallet:'👛'};
+const styleNames={outline:'Outline',solid:'Solid',duotone:'Duotone',rounded:'Rounded 3D',neon:'Neon',clay:'Soft clay',pixel:'Pixel',emoji:'Emoji'};
 const themes=[
 ['Obsidian','Quiet luxury','#0c101a','#1b2332','#d8b46c'],['Frost','Soft glass','#e9edf4','#ffffff','#536caa'],['Midnight','Deep technology','#080d1c','#141d33','#7b9cff'],['Paper','Editorial light','#f1eee7','#fffdf8','#a66d43'],['Cartoon','Playful pop','#21183b','#38285b','#ffbd5a'],['Clay','Soft dimensional','#171b2b','#2a3450','#a7b8f5'],['Neon','Electric energy','#080c15','#142431','#5ce5eb'],['Swiss','Precision minimal','#101318','#202630','#c6d2df'],['Forest','Natural calm','#0d1916','#172a23','#76c69b'],['Retro','Arcade nostalgia','#120d24','#241744','#ff75c8']];
 const layouts=[
@@ -61,12 +72,34 @@ const layouts=[
 ['04','Focus workspace','Primary work area with a supporting inspector column.','l4'],
 ['05','Launchpad','Compact app launcher with consistent four-column tiles.','l5']
 ];
-let state={view:'overview',pack:'outline',category:'All symbols',search:'',symbol:'spark',logoApp:'brocode',mark:'monogram',layout:0,theme:0,motion:'spring'};
+let state={view:'overview',pack:'coreline',treatment:'outline',category:'All symbols',search:'',symbol:'spark',logoApp:'brocode',mark:'monogram',layout:0,theme:0,motion:'spring'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function svgIcon(id,pack='outline',color='currentColor'){const x=symbols.find(v=>v[0]===id)||symbols[0],path=x[4];let fill=pack==='solid'||pack==='duotone'||pack==='clay'?color:'none';let stroke=pack==='solid'?'none':color;return '<svg viewBox="0 0 24 24" aria-hidden="true" style="color:'+color+'"><path d="'+path+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(pack==='rounded'?2.7:1.7)+'" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
+function svgIcon(id,pack='coreline',color='currentColor'){
+const x=symbols.find(v=>v[0]===id)||symbols[0],path=x[4],style=state.treatment||'outline';
+const fill=['solid','duotone','clay'].includes(style)?color:'none',stroke=style==='solid'?'none':color;
+const width=style==='rounded'?2.7:style==='pixel'?2.2:1.7;
+const extra=style==='duotone'?'<path d="'+path+'" fill="'+color+'" opacity=".18"/>':'';
+return '<svg viewBox="0 0 24 24" aria-hidden="true" class="symbol-'+pack+'" style="color:'+color+'"><path d="'+path+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round"/>'+extra+'</svg>'
+}
 function showToast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
 function navigate(view){state.view=view;$$('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+view));$$('.nav-item').forEach(x=>x.classList.toggle('active',x.dataset.view===view));const titles={overview:['One language. Six products.','A shared visual library for every surface, symbol and interaction in the ecosystem.'],icons:['A symbol system with range.','Inspect eight treatments of the same icon family.'],logos:['Identity, built to travel.','Create a flexible signature across products and contexts.'],layouts:['Consistency is a feature.','Five approved layout systems, previewed across every app.'],motion:['Motion with a purpose.','Feedback, personality and restraint in every interaction.'],themes:['Set the atmosphere.','A theme is a complete visual direction, not just a colour swap.'],export:['Ready for implementation.','Portable assets and tokens for HTML, CSS and JavaScript.']};$('#pageTitle').textContent=titles[view][0];$('#pageDesc').textContent=titles[view][1];if(view==='icons')renderIcons();if(view==='logos')renderLogos();if(view==='layouts')renderLayouts();if(view==='themes')renderThemes();if(view==='export')renderConfig(); }
-function renderIcons(){ $('#iconPacks').innerHTML=packs.map(([id,n])=>'<button class="pill '+(state.pack===id?'active':'')+'" data-pack="'+id+'">'+n+'</button>').join('');const list=symbols.filter(x=>(state.category==='All symbols'||x[2]===state.category)&&(x[1]+' '+x[0]).toLowerCase().includes(state.search));$('#iconGrid').innerHTML=list.map(x=>'<button class="asset-card pack-'+state.pack+'" data-symbol="'+x[0]+'"><span class="asset-symbol">'+(state.pack==='emoji'?x[3]==='🚀'?'🚀':({spark:'✨',home:'🏠',grid:'▦',search:'🔎',layers:'🗂️',settings:'⚙️',check:'✅',alert:'⚠️',close:'❌',plus:'➕',mail:'✉️',bell:'🔔',file:'📄',folder:'📁',rocket:'🚀',heart:'💜',star:'⭐',cloud:'☁️',calendar:'📅',clock:'🕒',globe:'🌐',database:'🗄️',shield:'🛡️',wallet:'👛'}[x[0]]||'✨'):svgIcon(x[0],state.pack))+'</span><b>'+x[1]+'</b><small>'+x[2].toUpperCase()+' · '+state.pack.toUpperCase()+'</small></button>').join('');$('#featureName').textContent=(symbols.find(x=>x[0]===state.symbol)||symbols[0])[1];$('#featureSymbol').innerHTML=state.pack==='emoji'?'✨':svgIcon(state.symbol,state.pack);$('#featureSymbol').className='feature-symbol pack-'+state.pack;$('#featureDesc').textContent='Rendered in '+packs.find(x=>x[0]===state.pack)[1]+' treatment. Shared symbol geometry; different visual personality.'}
+function renderIcons(){
+ $('#iconPacks').innerHTML=packs.map(([id,n,desc])=>'<button class="pill '+(state.pack===id?'active':'')+'" data-pack="'+id+'" title="'+desc+'">'+n+'</button>').join('');
+ const styleSelect=$('#iconTreatment');if(styleSelect){styleSelect.value=state.treatment||'outline'}
+ const list=symbols.filter(x=>(state.category==='All symbols'||x[2]===state.category)&&(x[1]+' '+x[0]).toLowerCase().includes(state.search));
+ $('#iconGrid').innerHTML=list.map(x=>{
+ const emoji=(emojiMap[x[0]]||'✨');
+ const icon=state.pack==='emoji'?'<span class="emoji-character emoji-'+x[0]+'" role="img" aria-label="'+x[1]+'">'+emoji+'</span>':svgIcon(x[0],state.pack);
+ return '<button class="asset-card pack-'+state.pack+' treatment-'+(state.treatment||'outline')+'" data-symbol="'+x[0]+'" title="'+x[1]+'"><span class="asset-symbol">'+icon+'</span><b>'+x[1]+'</b><small>'+x[2].toUpperCase()+' · '+packs.find(p=>p[0]===state.pack)[1].toUpperCase()+'</small></button>'
+ }).join('');
+ $('#featureName').textContent=(symbols.find(x=>x[0]===state.symbol)||symbols[0])[1];
+ $('#featureSymbol').innerHTML=state.pack==='emoji'?'<span class="emoji-character emoji-'+state.symbol+'" role="img">'+(emojiMap[state.symbol]||'✨')+'</span>':svgIcon(state.symbol,state.pack);
+ $('#featureSymbol').className='feature-symbol pack-'+state.pack+' treatment-'+(state.treatment||'outline');
+ const pack=packs.find(x=>x[0]===state.pack);
+ $('#featureDesc').textContent=pack[2]+'. Same semantic icon and geometry across every pack; this pack changes the visual identity, while the treatment customizes its finish.';
+ $('#iconPackDescription').textContent=pack[2]+' · '+(state.pack==='emoji'?'Hover or focus an emoji to trigger its character-specific action.':'Choose a treatment to customize this pack without changing icon meaning.');
+}
+
 function logoMark(type,color){const paths={monogram:'<path d="M15 3L5 8V18L15 23L25 18V8Z"/><path d="M15 7V19M10 12H20"/>',orbit:'<circle cx="15" cy="13" r="9"/><ellipse cx="15" cy="13" rx="14" ry="5" transform="rotate(-28 15 13)"/><circle cx="23" cy="5" r="2" fill="'+color+'"/>',cube:'<path d="M15 2L27 9V22L15 29L3 22V9Z"/><path d="M15 16L27 9M15 16L3 9M15 16V29"/>',spark:'<path d="M15 1L18 11L29 14L18 17L15 28L12 17L1 14L12 11Z"/><circle cx="25" cy="5" r="2" fill="'+color+'"/>',wordmark:''};return '<svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="'+color+'" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">'+(paths[type]||paths.monogram)+'</svg>'}
 function currentBrand(){return apps.find(x=>x.id===state.logoApp)||apps[0]}
 function makeLockup(name,desc,type,color){return '<svg viewBox="0 0 520 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+esc(name)+' logo">'+(type==='wordmark'?'':'<g transform="translate(8 33) scale(1.25)">'+logoMark(type,color)+'</g>')+'<text x="'+(type==='wordmark'?8:65)+'" y="58" fill="#f5f4f0" font-family="Manrope,Arial" font-size="29" font-weight="700" letter-spacing="-1">'+esc(name)+'</text><text x="'+(type==='wordmark'?10:67)+'" y="77" fill="'+color+'" font-family="monospace" font-size="8" letter-spacing="2.5">'+esc(desc.toUpperCase())+'</text></svg>'}
@@ -84,14 +117,14 @@ function exportType(type){if(type==='json'){renderConfig();download('brocode-des
 function feedback(type){const s=$('#feedbackStage'),map={success:['✓','Changes saved','Your workspace is up to date.'],error:['×','Something went wrong','We could not complete that action. Try again.'],warning:['!','Review required','Check the highlighted details before continuing.'],loading:['◌','Working on it','Please wait while we finish this task.']};const v=map[type];s.className='feedback-stage '+type;$('#feedbackStage .feedback-icon').textContent=v[0];$('#feedbackTitle').textContent=v[1];$('#feedbackCopy').textContent=v[2]}
 $$('.nav-item').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.view)));
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.jump)navigate(b.dataset.jump);if(b.dataset.view)navigate(b.dataset.view);if(b.dataset.pack){state.pack=b.dataset.pack;renderIcons()}if(b.dataset.symbol){state.symbol=b.dataset.symbol;renderIcons()}if(b.dataset.layout!==undefined){state.layout=Number(b.dataset.layout);renderLayouts()}if(b.dataset.theme!==undefined){state.theme=Number(b.dataset.theme);renderThemes()}if(b.dataset.feedback)feedback(b.dataset.feedback);if(b.dataset.export)exportType(b.dataset.export)});
-$('#iconCategory').addEventListener('change',e=>{state.category=e.target.value;renderIcons()});$('#iconSearch').addEventListener('input',e=>{state.search=e.target.value.toLowerCase();renderIcons()});
-$('#copyIcon').addEventListener('click',async()=>{const s=symbols.find(x=>x[0]===state.symbol);const v='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="'+s[4]+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';try{await navigator.clipboard.writeText(v);showToast('SVG copied')}catch{showToast('Clipboard unavailable')}});
-$('#downloadIcon').addEventListener('click',()=>{const s=symbols.find(x=>x[0]===state.symbol);download('bc-'+s[0]+'.svg','image/svg+xml','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="'+s[4]+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>')});
+$('#iconCategory').addEventListener('change',e=>{state.category=e.target.value;renderIcons()});\n$('#iconTreatment').addEventListener('change',e=>{state.treatment=e.target.value;renderIcons()});$('#iconSearch').addEventListener('input',e=>{state.search=e.target.value.toLowerCase();renderIcons()});
+$('#copyIcon').addEventListener('click',async()=>{const s=symbols.find(x=>x[0]===state.symbol);const v=state.pack==='emoji'?(emojiMap[s[0]]||'✨'):'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="'+s[4]+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';try{await navigator.clipboard.writeText(v);showToast('SVG copied')}catch{showToast('Clipboard unavailable')}});
+$('#downloadIcon').addEventListener('click',()=>{const s=symbols.find(x=>x[0]===state.symbol);download('bc-'+s[0]+(state.pack==='emoji'?'.txt':'.svg'),state.pack==='emoji'?'text/plain':'image/svg+xml',state.pack==='emoji'?(emojiMap[s[0]]||'✨'):'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="'+s[4]+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>')});
 $('#logoApp').addEventListener('change',e=>{state.logoApp=e.target.value;renderLogos()});['brandName','brandDescriptor','markStyle'].forEach(id=>$('#'+id).addEventListener('input',updateLogoPreview));$('#downloadLogo').addEventListener('click',()=>download('brocode-logo.svg','image/svg+xml',makeLockup($('#brandName').value,$('#brandDescriptor').value,$('#markStyle').value,currentBrand().accent)));
 $('#motionPresets').innerHTML=[['spring','Spring','Responsive, natural easing'],['float','Float','Slow and weightless'],['snap','Snap','Fast and precise'],['bounce','Bounce','Playful character motion'],['calm','Calm','Quiet transitions']].map(x=>'<button data-motion="'+x[0]+'"><b>'+x[1]+'</b><span>'+x[2]+'</span></button>').join('');
 $('#motionPresets').addEventListener('click',e=>{const b=e.target.closest('[data-motion]');if(b){$$('#motionPresets button').forEach(x=>x.style.borderColor='');b.style.borderColor='#d8b46c';document.documentElement.style.setProperty('--ease',b.dataset.motion==='bounce'?'cubic-bezier(.34,1.56,.64,1)':b.dataset.motion==='snap'?'steps(4,end)':'cubic-bezier(.2,.8,.2,1)');showToast(b.dataset.motion+' motion selected')}});
-$('#resetBtn').addEventListener('click',()=>{state={view:'overview',pack:'outline',category:'All symbols',search:'',symbol:'spark',logoApp:'brocode',mark:'monogram',layout:0,theme:0,motion:'spring'};navigate('overview');showToast('Preview reset')});
+$('#resetBtn').addEventListener('click',()=>{state={view:'overview',pack:'coreline',treatment:'outline',category:'All symbols',search:'',symbol:'spark',logoApp:'brocode',mark:'monogram',layout:0,theme:0,motion:'spring'};navigate('overview');showToast('Preview reset')});
 $('#exportTop').addEventListener('click',()=>navigate('export'));$('#copyConfig').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#configOutput').textContent);showToast('Configuration copied')}catch{showToast('Clipboard unavailable')}});
-$('#assetCount').textContent=symbols.length+' symbols · 8 packs · 5 layouts';
+$('#assetCount').textContent=symbols.length+' symbols · 7 packs · 5 layouts';
 renderIcons();renderLogos();renderLayouts();renderThemes();renderConfig();
 })();
