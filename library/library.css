@@ -29,3 +29,18 @@
 .treatment-clay .asset-symbol{box-shadow:5px 6px 0 #080d18,inset 1px 1px 3px #fff5}
 .treatment-pixel .asset-symbol svg{shape-rendering:crispEdges;stroke-linecap:square}
 @media(prefers-reduced-motion:reduce){.emoji-character,.pack-emoji .asset-card:hover .emoji-character,.pack-emoji .asset-card:focus-visible .emoji-character{animation:none!important;transition:none!important}}
+
+/* Original BroCode character emoji pack — authored SVG art, not system emoji glyphs. */
+.emoji-character{display:inline-flex;width:46px;height:46px;align-items:center;justify-content:center;filter:drop-shadow(0 5px 5px #0005);transform-origin:50% 80%}
+.emoji-art{width:100%;height:100%;overflow:visible}
+.emoji-body{transform-box:fill-box;transform-origin:center;transition:transform .22s ease}
+.asset-card:hover .emoji-body,.asset-card:focus-visible .emoji-body,.feature-symbol:hover .emoji-body,.feature-symbol:focus-within .emoji-body,.custom-emoji-demo:hover .emoji-body,.custom-emoji-demo:focus-visible .emoji-body{animation:brocode-character-pop .9s cubic-bezier(.2,.8,.2,1) both}
+.asset-card:hover .emoji-arm,.feature-symbol:hover .emoji-arm,.custom-emoji-demo:hover .emoji-arm{animation:brocode-character-wave .55s ease-in-out 2}
+.asset-card:hover .emoji-eye,.feature-symbol:hover .emoji-eye{transform-box:fill-box;transform-origin:center;animation:brocode-character-blink .9s ease-in-out}
+@keyframes brocode-character-pop{0%{transform:translateY(0) rotate(0) scale(1)}22%{transform:translateY(-9px) rotate(-8deg) scale(1.12)}48%{transform:translateY(-2px) rotate(7deg) scale(.98)}72%{transform:translateY(-5px) rotate(-3deg) scale(1.06)}100%{transform:translateY(0) rotate(0) scale(1)}}
+@keyframes brocode-character-wave{0%,100%{transform:rotate(0)}35%{transform:rotate(18deg)}70%{transform:rotate(-14deg)}}
+@keyframes brocode-character-blink{0%,35%,65%,100%{transform:scaleY(1)}48%,56%{transform:scaleY(.12)}}
+.custom-emoji-demo{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border:0;background:transparent;cursor:pointer}
+.custom-emoji-demo .emoji-character{width:60px;height:60px}
+#featureSymbol .emoji-character{width:74px;height:74px}
+@media(prefers-reduced-motion:reduce){.emoji-body,.emoji-arm,.emoji-eye{animation:none!important;transition:none!important}}
