@@ -134,7 +134,11 @@ function burstConfetti(target){
  target.appendChild(layer);setTimeout(()=>layer.remove(),1450);
 }
 function feedback(type){const s=$('#feedbackStage'),map={success:['✓','Changes saved','Your workspace is up to date.'],error:['×','Something went wrong','We could not complete that action. Try again.'],warning:['!','Review required','Check the highlighted details before continuing.'],loading:['◌','Working on it','Please wait while we finish this task.']};const v=map[type];s.className='feedback-stage '+type;$('#feedbackStage .feedback-icon').textContent=v[0];$('#feedbackTitle').textContent=v[1];$('#feedbackCopy').textContent=v[2];if(type==='success'){burstConfetti(s);const check=s.querySelector('.feedback-icon');check.classList.remove('success-pop');void check.offsetWidth;check.classList.add('success-pop')}}
-$$('.nav-item').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.view)));
+function celebrateHoveredSuccess(node){if(node.dataset.celebrated==='1')return;node.dataset.celebrated='1';burstConfetti(node)}
+document.addEventListener('pointerover',e=>{const hit=e.target.closest('.emoji-check');if(hit)celebrateHoveredSuccess(hit.closest('.asset-card')||hit.closest('.feature-symbol')||hit)});
+document.addEventListener('pointerout',e=>{const hit=e.target.closest('.emoji-check');if(hit)delete (hit.closest('.asset-card')||hit.closest('.feature-symbol')||hit).dataset.celebrated});
+document.addEventListener('focusin',e=>{const hit=e.target.closest('.emoji-check');if(hit)celebrateHoveredSuccess(hit.closest('.asset-card')||hit.closest('.feature-symbol')||hit)});
+$('.nav-item').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.view)));
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.jump)navigate(b.dataset.jump);if(b.dataset.view)navigate(b.dataset.view);if(b.dataset.pack){state.pack=b.dataset.pack;renderIcons()}if(b.dataset.symbol){state.symbol=b.dataset.symbol;renderIcons()}if(b.dataset.layout!==undefined){state.layout=Number(b.dataset.layout);renderLayouts()}if(b.dataset.theme!==undefined){state.theme=Number(b.dataset.theme);renderThemes()}if(b.dataset.feedback)feedback(b.dataset.feedback);if(b.dataset.export)exportType(b.dataset.export)});
 $('#iconCategory').addEventListener('change',e=>{state.category=e.target.value;renderIcons()});
 $('#iconTreatment').addEventListener('change',e=>{state.treatment=e.target.value;renderIcons()});$('#iconSearch').addEventListener('input',e=>{state.search=e.target.value.toLowerCase();renderIcons()});
