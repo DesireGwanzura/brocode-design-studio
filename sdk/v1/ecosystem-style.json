@@ -1,8 +1,12 @@
 {
-  "preset_name": "Original Matte Velvet",
+  "preset_name": "Original Matte Velvet ★",
   "surface": "velvet",
-  "icon_pack": "3d-outline",
+  "icon_pack": "3d-outline-signature",
   "element_skin": "matte-float",
+  "button_style": "matte-tactile",
   "motion": "spring",
+  "finish": "satin",
+  "glow": "on",
+  "orbs": "on",
   "idle_motion": false
 }
