@@ -68,9 +68,9 @@ const packs=[
 ['wireframe','Wireframe','Technical construction lines and schematic detail'],
 ['holographic','Holographic','Iridescent gradients and spectral edges']
 ];
-const treatments=[['outline','Outline'],['solid','Solid'],['duotone','Duotone'],['rounded','Rounded 3D'],['neon','Neon'],['clay','Soft clay'],['pixel','Pixel'],['emoji','Emoji']];
+const treatments=[['outline','Outline'],['solid','Solid'],['duotone','Duotone'],['rounded','Rounded 3D'],['neon','Neon'],['clay','Soft clay'],['pixel','Pixel']];
 const emojiMap={spark:'✨',home:'🏠',grid:'▦',search:'🔎',layers:'🗂️',settings:'⚙️',one:'⭕',gaia:'🌍',lead:'📈',apply:'🎯',fx:'💱',check:'✅',alert:'⚠️',close:'❌',plus:'➕',arrow:'➡️',mail:'📨',bell:'🔔',chat:'💬',user:'🧑',file:'📄',folder:'📁',inbox:'📥',upload:'📤',download:'📥',lock:'🔒',shield:'🛡️',chart:'📊',calendar:'📅',clock:'🕒',cloud:'☁️',code:'💻',database:'🗄️',rocket:'🚀',heart:'💜',star:'⭐',filter:'🔽',menu:'☰',refresh:'🔄',globe:'🌐',wallet:'👛'};
-const styleNames={outline:'Outline',solid:'Solid',duotone:'Duotone',rounded:'Rounded 3D',neon:'Neon',clay:'Soft clay',pixel:'Pixel',emoji:'Emoji'};
+const styleNames={outline:'Outline',solid:'Solid',duotone:'Duotone',rounded:'Rounded 3D',neon:'Neon',clay:'Soft clay',pixel:'Pixel'};
 const themes=[
 ['Obsidian','Quiet luxury','#0c101a','#1b2332','#d8b46c'],['Frost','Soft glass','#e9edf4','#ffffff','#536caa'],['Midnight','Deep technology','#080d1c','#141d33','#7b9cff'],['Paper','Editorial light','#f1eee7','#fffdf8','#a66d43'],['Cartoon','Playful pop','#21183b','#38285b','#ffbd5a'],['Clay','Soft dimensional','#171b2b','#2a3450','#a7b8f5'],['Neon','Electric energy','#080c15','#142431','#5ce5eb'],['Swiss','Precision minimal','#101318','#202630','#c6d2df'],['Forest','Natural calm','#0d1916','#172a23','#76c69b'],['Retro','Arcade nostalgia','#120d24','#241744','#ff75c8']];
 const layouts=[
@@ -135,9 +135,9 @@ function burstConfetti(target){
 }
 function feedback(type){const s=$('#feedbackStage'),map={success:['✓','Changes saved','Your workspace is up to date.'],error:['×','Something went wrong','We could not complete that action. Try again.'],warning:['!','Review required','Check the highlighted details before continuing.'],loading:['◌','Working on it','Please wait while we finish this task.']};const v=map[type];s.className='feedback-stage '+type;$('#feedbackStage .feedback-icon').textContent=v[0];$('#feedbackTitle').textContent=v[1];$('#feedbackCopy').textContent=v[2];if(type==='success'){burstConfetti(s);const check=s.querySelector('.feedback-icon');check.classList.remove('success-pop');void check.offsetWidth;check.classList.add('success-pop')}}
 function celebrateHoveredSuccess(node){if(node.dataset.celebrated==='1')return;node.dataset.celebrated='1';burstConfetti(node)}
-document.addEventListener('pointerover',e=>{const hit=e.target.closest('.emoji-check');if(hit)celebrateHoveredSuccess(hit.closest('.asset-card')||hit.closest('.feature-symbol')||hit)});
-document.addEventListener('pointerout',e=>{const hit=e.target.closest('.emoji-check');if(hit)delete (hit.closest('.asset-card')||hit.closest('.feature-symbol')||hit).dataset.celebrated});
-document.addEventListener('focusin',e=>{const hit=e.target.closest('.emoji-check');if(hit)celebrateHoveredSuccess(hit.closest('.asset-card')||hit.closest('.feature-symbol')||hit)});
+document.addEventListener('pointerover',e=>{const hit=e.target.closest('.emoji-check');if(hit&&!hit.contains(e.relatedTarget))celebrateHoveredSuccess(hit.closest('.asset-card')||hit.closest('.feature-symbol')||hit)});
+document.addEventListener('pointerout',e=>{const hit=e.target.closest('.emoji-check');if(hit&&!hit.contains(e.relatedTarget))delete (hit.closest('.asset-card')||hit.closest('.feature-symbol')||hit).dataset.celebrated});
+document.addEventListener('focusin',e=>{const card=e.target.closest('.asset-card');if(card&&card.dataset.symbol==='check')celebrateHoveredSuccess(card);const feature=e.target.closest('#featureSymbol');if(feature&&feature.querySelector('.emoji-check'))celebrateHoveredSuccess(feature)});
 $('.nav-item').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.view)));
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.jump)navigate(b.dataset.jump);if(b.dataset.view)navigate(b.dataset.view);if(b.dataset.pack){state.pack=b.dataset.pack;renderIcons()}if(b.dataset.symbol){state.symbol=b.dataset.symbol;renderIcons()}if(b.dataset.layout!==undefined){state.layout=Number(b.dataset.layout);renderLayouts()}if(b.dataset.theme!==undefined){state.theme=Number(b.dataset.theme);renderThemes()}if(b.dataset.feedback)feedback(b.dataset.feedback);if(b.dataset.export)exportType(b.dataset.export)});
 $('#iconCategory').addEventListener('change',e=>{state.category=e.target.value;renderIcons()});
@@ -150,6 +150,6 @@ $('#motionPresets').innerHTML=[['spring','Spring','Responsive, natural easing'],
 $('#motionPresets').addEventListener('click',e=>{const b=e.target.closest('[data-motion]');if(b){$$('#motionPresets button').forEach(x=>x.style.borderColor='');b.style.borderColor='#d8b46c';document.documentElement.style.setProperty('--ease',b.dataset.motion==='bounce'?'cubic-bezier(.34,1.56,.64,1)':b.dataset.motion==='snap'?'steps(4,end)':'cubic-bezier(.2,.8,.2,1)');showToast(b.dataset.motion+' motion selected')}});
 $('#resetBtn').addEventListener('click',()=>{state={view:'overview',pack:'coreline',treatment:'outline',category:'All symbols',search:'',symbol:'spark',logoApp:'brocode',mark:'monogram',layout:0,theme:0,motion:'spring'};navigate('overview');showToast('Preview reset')});
 $('#exportTop').addEventListener('click',()=>navigate('export'));$('#copyConfig').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#configOutput').textContent);showToast('Configuration copied')}catch{showToast('Clipboard unavailable')}});
-$('#assetCount').textContent=symbols.length+' symbols · 7 packs · 5 layouts';
+$('#assetCount').textContent=symbols.length+' symbols · 14 packs · 5 layouts';
 renderIcons();renderLogos();renderLayouts();renderThemes();renderConfig();
 })();
