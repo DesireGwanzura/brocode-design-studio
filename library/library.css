@@ -108,3 +108,48 @@
 @keyframes confetti-fly{0%{transform:rotate(0) translate(0,0) scale(1);opacity:1}80%{opacity:1}100%{transform:rotate(520deg) translateY(calc(-1 * var(--distance))) translateX(calc(cos(var(--angle)) * var(--distance))) scale(.4);opacity:0}}
 .feedback-icon.success-pop{animation:emoji-success .65s ease both}
 @media(prefers-reduced-motion:reduce){.emoji-art *,.confetti-bit,.success-pop{animation:none!important;transition:none!important}}
+
+/* The remaining character symbols each get a motion cue tied to their meaning. */
+.asset-card:hover .emoji-home .emoji-body{animation:emoji-home-welcome .75s ease both}
+.asset-card:hover .emoji-grid .emoji-body{animation:emoji-grid-pop .65s ease both}
+.asset-card:hover .emoji-layers .emoji-body{animation:emoji-layers-stack .7s ease both}
+.asset-card:hover .emoji-settings .emoji-body{animation:emoji-settings-turn .8s ease both}
+.asset-card:hover .emoji-one .emoji-body,.asset-card:hover .emoji-gaia .emoji-body{animation:emoji-orbit .9s ease both}
+.asset-card:hover .emoji-lead .emoji-body,.asset-card:hover .emoji-chart .emoji-body{animation:emoji-growth .8s ease both}
+.asset-card:hover .emoji-apply .emoji-body{animation:emoji-target .7s ease both}
+.asset-card:hover .emoji-fx .emoji-body,.asset-card:hover .emoji-wallet .emoji-body{animation:emoji-exchange .85s ease both}
+.asset-card:hover .emoji-mail .emoji-body{animation:emoji-send .75s ease both}
+.asset-card:hover .emoji-chat .emoji-body{animation:emoji-chat-pop .7s ease both}
+.asset-card:hover .emoji-user .emoji-body{animation:emoji-user-wave .7s ease both}
+.asset-card:hover .emoji-file .emoji-body,.asset-card:hover .emoji-folder .emoji-body{animation:emoji-file-open .75s ease both}
+.asset-card:hover .emoji-cloud .emoji-body{animation:emoji-cloud-float .9s ease both}
+.asset-card:hover .emoji-database .emoji-body{animation:emoji-database-pulse .8s ease both}
+.asset-card:hover .emoji-plus .emoji-body{animation:emoji-plus-pop .6s ease both}
+.asset-card:hover .emoji-arrow .emoji-body{animation:emoji-arrow-dash .7s ease both}
+.asset-card:hover .emoji-filter .emoji-body{animation:emoji-filter-drop .7s ease both}
+.asset-card:hover .emoji-menu .emoji-body{animation:emoji-menu-stagger .7s ease both}
+.asset-card:hover .emoji-close .emoji-body{animation:emoji-close-cross .6s ease both}
+.asset-card:hover .emoji-alert .emoji-body{animation:emoji-alert-shake .65s ease both}
+.asset-card:hover .emoji-spark .emoji-body{animation:emoji-sparkle .85s ease both}
+.asset-card:hover .emoji-globe .emoji-body{animation:emoji-orbit .9s ease both}
+@keyframes emoji-home-welcome{0%,100%{transform:translateY(0)}40%{transform:translateY(-7px) rotate(-5deg)}70%{transform:translateY(1px) rotate(3deg)}}
+@keyframes emoji-grid-pop{0%,100%{transform:scale(1)}45%{transform:scale(1.13)}}
+@keyframes emoji-layers-stack{0%,100%{transform:translateY(0)}35%{transform:translateY(-6px)}65%{transform:translateY(3px)}}
+@keyframes emoji-settings-turn{to{transform:rotate(90deg)}}
+@keyframes emoji-orbit{0%{transform:rotate(0) scale(1)}55%{transform:rotate(180deg) scale(1.12)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes emoji-growth{0%,100%{transform:scaleY(1)}40%{transform:scaleY(1.2) translateY(-4px)}}
+@keyframes emoji-target{0%,100%{transform:scale(1)}45%{transform:scale(.85)}70%{transform:scale(1.16)}}
+@keyframes emoji-exchange{0%,100%{transform:translateX(0) rotate(0)}35%{transform:translateX(5px) rotate(8deg)}70%{transform:translateX(-5px) rotate(-8deg)}}
+@keyframes emoji-send{0%{transform:translate(0,0) rotate(0)}55%{transform:translate(9px,-8px) rotate(12deg)}100%{transform:translate(0,0) rotate(0)}}
+@keyframes emoji-chat-pop{0%,100%{transform:scale(1)}45%{transform:scale(1.13) translateY(-4px)}}
+@keyframes emoji-user-wave{0%,100%{transform:rotate(0)}30%{transform:rotate(-8deg)}60%{transform:rotate(8deg)}}
+@keyframes emoji-file-open{0%,100%{transform:rotateY(0)}45%{transform:rotateY(45deg) scale(1.05)}}
+@keyframes emoji-cloud-float{0%,100%{transform:translateY(0)}45%{transform:translateY(-8px)}}
+@keyframes emoji-database-pulse{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.12)}}
+@keyframes emoji-plus-pop{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(90deg) scale(1.18)}}
+@keyframes emoji-arrow-dash{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+@keyframes emoji-filter-drop{0%,100%{transform:translateY(0)}55%{transform:translateY(7px)}}
+@keyframes emoji-menu-stagger{0%,100%{transform:scaleX(1)}45%{transform:scaleX(.78)}70%{transform:scaleX(1.1)}}
+@keyframes emoji-close-cross{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(90deg) scale(1.15)}}
+@keyframes emoji-alert-shake{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-9deg)}40%,80%{transform:rotate(9deg)}}
+@keyframes emoji-sparkle{0%,100%{transform:scale(1) rotate(0)}45%{transform:scale(1.2) rotate(25deg)}75%{transform:scale(.95) rotate(-12deg)}}
