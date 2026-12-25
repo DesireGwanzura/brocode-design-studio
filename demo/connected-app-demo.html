@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connected App Demo — BroCode Ecosystem Style SDK</title>
+  <link rel="stylesheet" href="../sdk/v1/brocode-ui.css" />
+  <script src="../sdk/v1/brocode-ui.js" data-app="gaia" data-style-url="../sdk/v1/ecosystem-style.json" defer></script>
+  <style>
+    body { margin: 0; padding: 32px; min-height: 100vh; }
+    .wrap { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--bc-gap-grid); }
+    .muted { color: #A1A6B8; font-size: 13px; margin: 4px 0 0; }
+    .btn { padding: 8px 14px; font-size: 12px; }
+  </style>
+</head>
+<body class="bc-theme-root">
+  <div class="bc-backdrop"></div>
+  <div class="bc-pattern"></div>
+
+  <div class="wrap">
+    <header class="bc-card bc-aura row">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <bc-icon name="shield" size="22" box="44" idle></bc-icon>
+        <div>
+          <h1 class="bc-display" style="margin:0;font-size:20px;">GAIA Oversight — Connected App Demo</h1>
+          <p class="muted">Inherits global ecosystem style from sdk/v1/ecosystem-style.json while keeping GAIA Emerald (#10B981).</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="bc-btn-ghost btn" onclick="BroCodeUI.applyEcosystemStyle({surface:'cartoon',icon_pack:'cartoon',element_skin:'comic-offset',motion:'bouncy',idle_motion:true},'gaia')">Preview Cartoon</button>
+        <button type="button" class="bc-btn-ghost btn" onclick="BroCodeUI.applyEcosystemStyle({surface:'clay',icon_pack:'clay',element_skin:'clay-plush',motion:'bouncy',idle_motion:true},'gaia')">Preview Clay</button>
+        <button type="button" class="bc-btn-primary btn" onclick="BroCodeUI.applyEcosystemStyle(BroCodeUI.DEFAULT_ECOSYSTEM_STYLE,'gaia')">Original Matte</button>
+      </div>
+    </header>
+
+    <div class="grid3">
+      <div class="bc-card bc-card-hover bc-aura group" data-bc-reveal>
+        <bc-icon name="layers" size="20" box="40"></bc-icon>
+        <h2 class="bc-display" style="margin:12px 0 4px;font-size:16px;">Global Style Sync</h2>
+        <p class="muted">Change once in BroCode Design Studio and every connected app adopts the new look automatically.</p>
+      </div>
+      <div class="bc-card bc-card-hover bc-aura group" data-bc-reveal>
+        <bc-icon name="orb" size="20" box="40"></bc-icon>
+        <h2 class="bc-display" style="margin:12px 0 4px;font-size:16px;">Palette Always Preserved</h2>
+        <p class="muted">GAIA stays Emerald, ONE stays Violet, BroCode Studio stays Gold—no matter which style is active.</p>
+      </div>
+      <div class="bc-card bc-card-hover bc-aura group" data-bc-reveal>
+        <bc-icon name="bolt" size="20" box="40"></bc-icon>
+        <h2 class="bc-display" style="margin:12px 0 4px;font-size:16px;">Plain HTML &amp; CSS</h2>
+        <p class="muted">Works identically on Netlify, Node.js, Spring Boot, Java 25, and FastAPI with zero build step.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

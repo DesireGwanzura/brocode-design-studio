@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BroCode Intellect — Ecosystem Design Studio &amp; UI Control Plane</title>
+  <link rel="stylesheet" href="./sdk/v1/brocode-ui.css" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100vh; }
+    body { overflow-x: hidden; line-height: 1.5; }
+
+    /* Layout Shell */
+    .st-shell { max-width: 1380px; margin: 0 auto; padding: 20px 20px 64px; }
+    .st-header {
+      position: sticky; top: 12px; z-index: 40;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 14px 20px; margin-bottom: 20px;
+    }
+    .st-brand { display: flex; align-items: center; gap: 12px; }
+    .st-brand-title { font-size: 1.05rem; font-weight: 800; margin: 0; line-height: 1.15; }
+    .st-brand-sub { font-size: 0.76rem; opacity: 0.68; margin: 2px 0 0; }
+
+    .st-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .st-btn-sm { padding: 8px 13px; font-size: 0.8rem; font-weight: 600; }
+    .st-badge { padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; }
+
+    /* Preset Strip */
+    .st-presets-bar { margin-bottom: 18px; padding: 16px 18px; }
+    .st-section-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 12px;
+    }
+    .st-section-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; opacity: 0.68; margin: 0; }
+    .st-preset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 10px; }
+    .st-preset-btn {
+      text-align: left; padding: 11px 13px; border-radius: var(--bc-radius-sm);
+      background: var(--bc-surface-well); border: 1px solid rgba(255,255,255,0.08);
+      color: var(--bc-text-main); cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .st-preset-btn:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--bc-accent) 55%, rgba(255,255,255,0.14)); }
+    .st-preset-btn.active {
+      border-color: var(--bc-accent);
+      background: color-mix(in srgb, var(--bc-accent) 14%, var(--bc-surface-well));
+      box-shadow: 0 0 22px -10px var(--bc-glow);
+    }
+    .st-preset-name { font-size: 0.82rem; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .st-preset-meta { font-size: 0.69rem; opacity: 0.65; margin-top: 3px; font-family: var(--bc-font-mono); }
+
+    /* Customizer Axes */
+    .st-customizer { margin-bottom: 20px; padding: 16px 18px; }
+    .st-axes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .st-axis-box { padding: 12px; }
+    .st-axis-title { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.72; margin: 0 0 9px; }
+    .st-chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+    .st-chip {
+      padding: 6px 10px; font-size: 0.75rem; font-weight: 600; border-radius: 9px;
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09);
+      color: #D9DBE6; cursor: pointer; transition: all 0.18s ease;
+    }
+    .st-chip:hover { border-color: color-mix(in srgb, var(--bc-accent) 50%, rgba(255,255,255,0.16)); color: #FFF; }
+    .st-chip.active {
+      background: var(--bc-accent); color: #090A0F; border-color: var(--bc-accent); font-weight: 700;
+    }
+
+    /* Main Tabs */
+    .st-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .st-tab {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 16px; border-radius: var(--bc-radius-sm);
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      color: #D5D7E2; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .st-tab:hover { border-color: color-mix(in srgb, var(--bc-accent) 45%, rgba(255,255,255,0.14)); color: #FFF; }
+    .st-tab.active {
+      background: color-mix(in srgb, var(--bc-accent) 18%, rgba(20,22,30,0.85));
+      border-color: var(--bc-accent); color: var(--bc-accent-2);
+      box-shadow: 0 0 24px -10px var(--bc-glow);
+    }
+    .st-panel { display: none; }
+    .st-panel.active { display: block; }
+
+    /* Ecosystem 6-App Matrix */
+    .st-app-matrix { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: var(--bc-gap-grid); }
+    .st-mini-app { display: flex; flex-direction: column; gap: 14px; }
+    .st-mini-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .st-mini-id { display: flex; align-items: center; gap: 11px; }
+    .st-mini-title { font-size: 0.98rem; font-weight: 700; margin: 0; }
+    .st-mini-domain { font-size: 0.71rem; opacity: 0.62; font-family: var(--bc-font-mono); margin: 2px 0 0; }
+    .st-swatch { width: 11px; height: 11px; border-radius: 999px; display: inline-block; box-shadow: 0 0 10px var(--bc-glow); background: var(--bc-accent); }
+    .st-mini-nav { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; }
+    .st-mini-nav-item {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px;
+      border-radius: var(--bc-radius-sm); font-size: 0.72rem; font-weight: 600;
+      background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.06);
+    }
+    .st-mini-nav-item.is-active {
+      background: color-mix(in srgb, var(--bc-accent) 18%, transparent);
+      border-color: color-mix(in srgb, var(--bc-accent) 48%, transparent);
+      color: var(--bc-accent-2);
+    }
+    .st-mini-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .st-kpi-cell { padding: 10px; }
+    .st-kpi-lbl { font-size: 0.67rem; opacity: 0.62; text-transform: uppercase; letter-spacing: 0.05em; }
+    .st-kpi-val { font-size: 1rem; font-weight: 800; margin-top: 3px; font-family: var(--bc-font-display); }
+    .st-mini-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 4px; }
+
+    /* Full App Preview */
+    .st-app-switcher { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .st-app-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px;
+      border-radius: 999px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09);
+      color: #E2E4EE; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .st-app-pill.active { border-color: var(--bc-accent); background: color-mix(in srgb, var(--bc-accent) 18%, rgba(16,18,24,0.85)); color: #FFF; }
+    .st-preview-shell { display: grid; grid-template-columns: 240px 1fr; gap: var(--bc-gap-grid); align-items: start; }
+    @media (max-width: 860px) { .st-preview-shell { grid-template-columns: 1fr; } }
+    .st-sidebar { display: flex; flex-direction: column; gap: 8px; }
+    .st-nav-btn {
+      display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 11px;
+      border-radius: var(--bc-radius-sm); background: transparent; border: 1px solid transparent;
+      color: #D7D9E4; font-size: 0.84rem; font-weight: 600; text-align: left; cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .st-nav-btn:hover { background: rgba(255,255,255,0.045); border-color: rgba(255,255,255,0.08); }
+    .st-nav-btn.active {
+      background: color-mix(in srgb, var(--bc-accent) 16%, rgba(255,255,255,0.03));
+      border-color: color-mix(in srgb, var(--bc-accent) 44%, transparent);
+      color: var(--bc-accent-2);
+    }
+    .st-preview-main { display: flex; flex-direction: column; gap: var(--bc-gap-grid); }
+    .st-stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--bc-gap-grid); }
+    .st-form-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-top: 12px; }
+    .st-input-pad { width: 100%; padding: 10px 13px; font-size: 0.86rem; }
+
+    /* Icon & Motion Lab */
+    .st-icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 12px; }
+    .st-icon-tile {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+      padding: 18px 12px; text-align: center; cursor: pointer;
+    }
+    .st-icon-name { font-size: 0.78rem; font-weight: 700; font-family: var(--bc-font-mono); }
+    .st-pack-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 18px; }
+
+    /* Connect & Publish */
+    .st-connect-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: var(--bc-gap-grid); }
+    .st-code {
+      margin: 10px 0 0; padding: 14px; overflow-x: auto; font-size: 0.76rem; line-height: 1.55;
+      color: #DCE3F5; white-space: pre-wrap; word-break: break-all;
+    }
+    .st-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .st-field label { font-size: 0.75rem; font-weight: 600; opacity: 0.75; }
+    .st-toast {
+      position: fixed; right: 20px; bottom: 20px; z-index: 90;
+      padding: 11px 16px; border-radius: 12px; font-size: 0.82rem; font-weight: 600;
+      background: rgba(16, 18, 26, 0.96); border: 1px solid var(--bc-accent); color: #FFF;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.65), 0 0 24px -8px var(--bc-glow);
+      opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.24s ease;
+    }
+    .st-toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body class="bc-theme-root" data-bc-surface="velvet" data-bc-icon="3d-outline" data-bc-element="matte-float" data-bc-motion="spring" data-bc-idle="false">
+  <div class="bc-backdrop"></div>
+  <div class="bc-pattern"></div>
+
+  <div class="st-shell">
+    <!-- TOP CONTROL BAR -->
+    <header class="bc-card bc-aura st-header">
+      <div class="st-brand">
+        <bc-icon name="layers" size="22" box="44" idle></bc-icon>
+        <div>
+          <h1 class="st-brand-title">BroCode Ecosystem Design Studio</h1>
+          <p class="st-brand-sub">One global UI style across all 6 apps &middot; Locked per-app brand palettes &middot; SDK v1.1</p>
+        </div>
+      </div>
+
+      <div class="st-actions">
+        <span id="activeStyleBadge" class="bc-pill st-badge">Original Matte Velvet</span>
+        <button id="idleToggleBtn" type="button" class="bc-btn-ghost st-btn-sm">Idle Motion: OFF</button>
+        <button id="savePresetBtn" type="button" class="bc-btn-ghost st-btn-sm">Save Custom Preset</button>
+        <button id="exportJsonBtn" type="button" class="bc-btn-primary st-btn-sm">Download ecosystem-style.json</button>
+      </div>
+    </header>
+
+    <!-- 8 READY-MADE PRESETS + CUSTOM PRESETS -->
+    <section class="bc-card st-presets-bar">
+      <div class="st-section-head">
+        <h2 class="st-section-label">Ready-Made Ecosystem Presets (Applies Globally to All 6 Apps)</h2>
+        <button id="toggleCustomizerBtn" type="button" class="bc-btn-ghost st-btn-sm">Hide 5-Axis Customizer</button>
+      </div>
+      <div id="presetGrid" class="st-preset-grid"></div>
+    </section>
+
+    <!-- 5-AXIS CUSTOMIZER -->
+    <section id="customizerPanel" class="bc-card st-customizer">
+      <div class="st-section-head">
+        <h2 class="st-section-label">5-Axis Mix &amp; Match Customizer</h2>
+        <span id="axisSummary" class="bc-mono" style="font-size:0.73rem;opacity:0.72;">velvet &middot; 3d-outline &middot; matte-float &middot; spring</span>
+      </div>
+      <div class="st-axes-grid">
+        <div class="bc-well st-axis-box">
+          <div class="st-axis-title">1. Surface World (10)</div>
+          <div id="surfaceChips" class="st-chip-wrap"></div>
+        </div>
+        <div class="bc-well st-axis-box">
+          <div class="st-axis-title">2. &lt;bc-icon&gt; Pack (6)</div>
+          <div id="iconPackChips" class="st-chip-wrap"></div>
+        </div>
+        <div class="bc-well st-axis-box">
+          <div class="st-axis-title">3. Element Look (6)</div>
+          <div id="elementChips" class="st-chip-wrap"></div>
+        </div>
+        <div class="bc-well st-axis-box">
+          <div class="st-axis-title">4. Motion Engine (5)</div>
+          <div id="motionChips" class="st-chip-wrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDIO NAVIGATION TABS -->
+    <nav class="st-tabs" aria-label="Studio sections">
+      <button type="button" class="st-tab active" data-tab="matrix">
+        <bc-icon name="layers" size="16" box="28"></bc-icon> All 6 Apps (Live Matrix)
+      </button>
+      <button type="button" class="st-tab" data-tab="preview">
+        <bc-icon name="home" size="16" box="28"></bc-icon> Full App Preview
+      </button>
+      <button type="button" class="st-tab" data-tab="lab">
+        <bc-icon name="bolt" size="16" box="28"></bc-icon> Icon &amp; Motion Lab
+      </button>
+      <button type="button" class="st-tab" data-tab="connect">
+        <bc-icon name="shield" size="16" box="28"></bc-icon> Connect &amp; Publish SDK
+      </button>
+    </nav>
+
+    <!-- TAB 1: ALL 6 APPS LIVE MATRIX -->
+    <section id="tab-matrix" class="st-panel active">
+      <div id="appMatrix" class="st-app-matrix"></div>
+    </section>
+
+    <!-- TAB 2: FULL APP PREVIEW -->
+    <section id="tab-preview" class="st-panel">
+      <div id="appSwitcher" class="st-app-switcher"></div>
+      <div id="fullAppStage"></div>
+    </section>
+
+    <!-- TAB 3: ICON & MOTION LAB -->
+    <section id="tab-lab" class="st-panel">
+      <div class="bc-card bc-aura" style="margin-bottom:20px;">
+        <div class="st-section-head">
+          <div>
+            <h2 class="bc-display" style="margin:0;font-size:1.25rem;">Interactive &lt;bc-icon&gt; Set (Click any icon to trigger burst)</h2>
+            <p style="margin:4px 0 0;font-size:0.82rem;opacity:0.7;">Hover to test pack-specific physics (3D lift, cartoon squash &amp; wiggle, clay jelly, neon bloom, minimal stroke-draw, pixel hop).</p>
+          </div>
+          <span id="labPackBadge" class="bc-pill st-badge">Pack: 3d-outline</span>
+        </div>
+        <div id="iconLabGrid" class="st-icon-grid"></div>
+      </div>
+
+      <div class="bc-card">
+        <h3 class="bc-display" style="margin:0 0 6px;font-size:1.05rem;">All 6 Icon Packs Side-by-Side</h3>
+        <p style="margin:0;font-size:0.8rem;opacity:0.68;">Click any pack card to switch the entire ecosystem to that icon pack.</p>
+        <div id="packCompareGrid" class="st-pack-compare"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CONNECT & PUBLISH SDK -->
+    <section id="tab-connect" class="st-panel">
+      <div class="st-connect-grid">
+        <div class="bc-card bc-aura">
+          <h2 class="bc-display" style="margin:0 0 6px;font-size:1.2rem;">1. Drop-In 2-Line HTML SDK</h2>
+          <p style="margin:0 0 14px;font-size:0.82rem;opacity:0.72;">Paste into the &lt;head&gt; of any BroCode app. Change <code>data-app</code> to lock that app's brand palette.</p>
+          <div class="st-field">
+            <label for="sdkOriginInput">Hosted Studio Base URL (defaults to current origin)</label>
+            <input id="sdkOriginInput" class="bc-input st-input-pad bc-mono" type="text" />
+          </div>
+          <div class="st-field">
+            <label for="snippetAppSelect">Target BroCode App</label>
+            <select id="snippetAppSelect" class="bc-input st-input-pad"></select>
+          </div>
+          <pre id="embedSnippet" class="bc-well st-code bc-mono"></pre>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="copySnippetBtn" type="button" class="bc-btn-primary st-btn-sm">Copy 2-Line Snippet</button>
+            <a href="./demo/connected-app-demo.html" class="bc-btn-ghost st-btn-sm" style="text-decoration:none;">Open Connected GAIA Demo</a>
+          </div>
+        </div>
+
+        <div class="bc-card bc-aura">
+          <h2 class="bc-display" style="margin:0 0 6px;font-size:1.2rem;">2. Active Global Style JSON</h2>
+          <p style="margin:0 0 10px;font-size:0.82rem;opacity:0.72;">Commit this payload to <code>sdk/v1/ecosystem-style.json</code> (or push to Supabase) to update all 6 apps simultaneously.</p>
+          <pre id="jsonPayloadBox" class="bc-well st-code bc-mono"></pre>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="copyJsonBtn" type="button" class="bc-btn-primary st-btn-sm">Copy JSON</button>
+            <button id="downloadJsonBtn2" type="button" class="bc-btn-ghost st-btn-sm">Download JSON</button>
+          </div>
+        </div>
+
+        <div class="bc-card bc-aura" style="grid-column: 1 / -1;">
+          <h2 class="bc-display" style="margin:0 0 6px;font-size:1.2rem;">3. Optional: One-Click Supabase Publish (Zero-Redeploy Live Updates)</h2>
+          <p style="margin:0 0 14px;font-size:0.82rem;opacity:0.72;">Run <code>supabase/001_ecosystem_style.sql</code> once in Supabase SQL Editor, then enter your Project URL &amp; Publishable/Service Key below to push live style updates straight from this browser.</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+            <div class="st-field">
+              <label for="sbUrlInput">Supabase Project URL</label>
+              <input id="sbUrlInput" class="bc-input st-input-pad bc-mono" type="text" placeholder="your-project.supabase.co" />
+            </div>
+            <div class="st-field">
+              <label for="sbKeyInput">Supabase API Key (stored only in your browser localStorage)</label>
+              <input id="sbKeyInput" class="bc-input st-input-pad bc-mono" type="password" placeholder="eyJ..." />
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button id="publishSupabaseBtn" type="button" class="bc-btn-primary st-btn-sm">Publish Active Style to Supabase</button>
+            <span id="sbStatusText" class="bc-mono" style="font-size:0.75rem;opacity:0.72;"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="st-toast"></div>
+
+  <script src="./sdk/v1/brocode-ui.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const SURFACES = [
+        { id: 'velvet',    label: 'Matte Velvet ★' },
+        { id: 'anodized',  label: 'Anodized Matte' },
+        { id: 'editorial', label: 'Editorial Luxury' },
+        { id: 'swiss',     label: 'Swiss Terminal' },
+        { id: 'bento',     label: 'Frosted Bento' },
+        { id: 'carbon',    label: 'Obsidian Carbon' },
+        { id: 'cartoon',   label: 'Cartoon Pop' },
+        { id: 'clay',      label: 'Soft 3D Clay' },
+        { id: 'retro',     label: 'Retro Arcade' },
+        { id: 'sketch',    label: 'Blueprint Sketch' }
+      ];
+
+      const ICON_PACKS = [
+        { id: '3d-outline', label: '3D-Outline ★', desc: 'Original matte bevel & 32x32 outline glow' },
+        { id: 'cartoon',    label: 'Cartoon Pop',  desc: 'Bold ink strokes, squash & wiggle physics' },
+        { id: 'clay',       label: '3D Clay',      desc: 'Plush molded pillows & jelly bounce' },
+        { id: 'neon',       label: 'Neon Pulse',   desc: 'High-contrast luminous wireframe bloom' },
+        { id: 'minimal',    label: 'Minimal Line', desc: 'Precision stroke-draw hairline animation' },
+        { id: 'pixel',      label: '8-Bit Pixel',  desc: 'Crisp arcade blocks & stepped hop' }
+      ];
+
+      const ELEMENTS = [
+        { id: 'matte-float',  label: 'Matte Float ★' },
+        { id: 'comic-offset', label: 'Comic Offset' },
+        { id: 'clay-plush',   label: 'Clay Plush' },
+        { id: 'bento-wells',  label: 'Bento Wells' },
+        { id: 'beveled-hw',   label: 'Beveled HW' },
+        { id: 'pill-island',  label: 'Pill Island' }
+      ];
+
+      const MOTIONS = [
+        { id: 'spring', label: 'Spring ★' },
+        { id: 'bouncy', label: 'Bouncy' },
+        { id: 'float',  label: 'Smooth Float' },
+        { id: 'arcade', label: 'Arcade Snap' },
+        { id: 'calm',   label: 'Calm Pro' }
+      ];
+
+      const BUILTIN_PRESETS = [
+        { preset_name: 'Original Matte Velvet ★', surface: 'velvet',    icon_pack: '3d-outline', element_skin: 'matte-float',  motion: 'spring', idle_motion: false },
+        { preset_name: 'Deep Anodized Pro',       surface: 'anodized',  icon_pack: '3d-outline', element_skin: 'beveled-hw',   motion: 'calm',   idle_motion: false },
+        { preset_name: 'Editorial Atelier',       surface: 'editorial', icon_pack: 'minimal',    element_skin: 'matte-float',  motion: 'float',  idle_motion: false },
+        { preset_name: 'Swiss Precision',         surface: 'swiss',     icon_pack: 'minimal',    element_skin: 'bento-wells',  motion: 'calm',   idle_motion: false },
+        { preset_name: 'Frosted Bento',           surface: 'bento',     icon_pack: '3d-outline', element_skin: 'pill-island',  motion: 'spring', idle_motion: true  },
+        { preset_name: 'Obsidian Carbon',         surface: 'carbon',    icon_pack: 'neon',       element_skin: 'beveled-hw',   motion: 'spring', idle_motion: false },
+        { preset_name: 'Saturday Cartoon',        surface: 'cartoon',   icon_pack: 'cartoon',    element_skin: 'comic-offset', motion: 'bouncy', idle_motion: true  },
+        { preset_name: 'Soft 3D Clay',            surface: 'clay',      icon_pack: 'clay',       element_skin: 'clay-plush',   motion: 'bouncy', idle_motion: true  }
+      ];
+
+      const ICON_NAMES = ['home', 'layers', 'orb', 'kanban', 'target', 'chart', 'shield', 'bolt'];
+      const APP_ICONS = {
+        studio:    ['home', 'layers', 'target', 'chart', 'shield'],
+        one:       ['layers', 'home', 'kanban', 'shield', 'bolt'],
+        gaia:      ['orb', 'shield', 'layers', 'bolt', 'chart'],
+        leadforge: ['kanban', 'target', 'bolt', 'layers', 'chart'],
+        applyos:   ['target', 'layers', 'chart', 'shield', 'bolt'],
+        fxengine:  ['chart', 'bolt', 'shield', 'orb', 'layers']
+      };
+      const APP_METRICS = {
+        studio:    [['Active Clients', '14'], ['Avg Delivery', '18d'], ['IP Ownership', '100%']],
+        one:       [['Tenants', 'BUS-001'], ['Drive Sync', 'Live'], ['PDF Engine', 'v1.4']],
+        gaia:      [['L2 Gates', '3 Open'], ['HMAC Auth', 'Valid'], ['Policy Score', '98%']],
+        leadforge: [['Pipeline', 'R1.4M'], ['Active Leads', '42'], ['Outbox Sync', '0 Lag']],
+        applyos:   [['HCE Match', '94.2%'], ['Weights', '5 Axis'], ['PDF Bytes', '0 B']],
+        fxengine:  [['12-Gate Lock', 'Armed'], ['Sharpe Sim', '2.18'], ['Latency', '14ms']]
+      };
+
+      const STORAGE_STYLE = 'bc_studio_active_style_v1';
+      const STORAGE_CUSTOM = 'bc_studio_custom_presets_v1';
+      const STORAGE_SB = 'bc_studio_supabase_cfg_v1';
+
+      let state = Object.assign({}, window.BroCodeUI.DEFAULT_ECOSYSTEM_STYLE);
+      let selectedAppId = 'gaia';
+      let activeNavIndex = 0;
+
+      function loadSavedState() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_STYLE) || 'null');
+          if (saved && saved.surface) state = Object.assign({}, state, saved);
+        } catch (_) {}
+      }
+
+      function getCustomPresets() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_CUSTOM) || '[]'); } catch (_) { return []; }
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2400);
+      }
+
+      function persistAndApply() {
+        try { localStorage.setItem(STORAGE_STYLE, JSON.stringify(state)); } catch (_) {}
+        window.BroCodeUI.applyEcosystemStyle(state, 'studio', document.body);
+        document.getElementById('activeStyleBadge').textContent = state.preset_name || 'Custom Mix';
+        document.getElementById('idleToggleBtn').textContent = 'Idle Motion: ' + (state.idle_motion ? 'ON' : 'OFF');
+        document.getElementById('axisSummary').textContent =
+          state.surface + ' · ' + state.icon_pack + ' · ' + state.element_skin + ' · ' + state.motion;
+        document.getElementById('labPackBadge').textContent = 'Pack: ' + state.icon_pack;
+        renderPresets();
+        renderCustomizerChips();
+        renderMatrix();
+        renderFullAppPreview();
+        renderIconLab();
+        renderConnectTab();
+      }
+
+      function renderPresets() {
+        const grid = document.getElementById('presetGrid');
+        const all = BUILTIN_PRESETS.concat(getCustomPresets());
+        grid.innerHTML = '';
+        all.forEach((p) => {
+          const isMatch = p.surface === state.surface && p.icon_pack === state.icon_pack && p.element_skin === state.element_skin && p.motion === state.motion && !!p.idle_motion === !!state.idle_motion;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'st-preset-btn' + (isMatch ? ' active' : '');
+          btn.innerHTML =
+            '<div class="st-preset-name"><span>' + p.preset_name + '</span></div>' +
+            '<div class="st-preset-meta">' + p.surface + ' · ' + p.icon_pack + ' · ' + p.motion + '</div>';
+          btn.addEventListener('click', () => {
+            state = Object.assign({}, p);
+            persistAndApply();
+            showToast('Applied "' + p.preset_name + '" across all 6 apps');
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function renderChipGroup(containerId, items, currentVal, key) {
+        const wrap = document.getElementById(containerId);
+        wrap.innerHTML = '';
+        items.forEach((item) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'st-chip' + (item.id === currentVal ? ' active' : '');
+          btn.textContent = item.label;
+          btn.addEventListener('click', () => {
+            state[key] = item.id;
+            state.preset_name = 'Custom Mix';
+            persistAndApply();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderCustomizerChips() {
+        renderChipGroup('surfaceChips', SURFACES, state.surface, 'surface');
+        renderChipGroup('iconPackChips', ICON_PACKS, state.icon_pack, 'icon_pack');
+        renderChipGroup('elementChips', ELEMENTS, state.element_skin, 'element_skin');
+        renderChipGroup('motionChips', MOTIONS, state.motion, 'motion');
+      }
+
+      function renderMatrix() {
+        const grid = document.getElementById('appMatrix');
+        grid.innerHTML = '';
+        const palettes = window.BroCodeUI.APP_PALETTES;
+        Object.keys(palettes).forEach((appId) => {
+          const app = palettes[appId];
+          const icons = APP_ICONS[appId] || ICON_NAMES;
+          const metrics = APP_METRICS[appId] || [];
+
+          const card = document.createElement('article');
+          card.className = 'bc-card bc-card-hover bc-aura st-mini-app';
+          card.innerHTML =
+            '<div class="st-mini-top">' +
+              '<div class="st-mini-id">' +
+                '<bc-icon name="' + icons[0] + '" size="20" box="40" idle></bc-icon>' +
+                '<div>' +
+                  '<h3 class="st-mini-title">' + app.name + '</h3>' +
+                  '<p class="st-mini-domain">' + app.domain + '</p>' +
+                '</div>' +
+              '</div>' +
+              '<span class="bc-pill st-badge"><span class="st-swatch"></span> ' + app.stack + '</span>' +
+            '</div>' +
+            '<div class="bc-well st-mini-nav">' +
+              app.nav.slice(0, 4).map((label, idx) =>
+                '<span class="st-mini-nav-item' + (idx === 0 ? ' is-active' : '') + '">' +
+                  '<bc-icon name="' + (icons[idx] || 'layers') + '" size="14" box="24"></bc-icon>' + label +
+                '</span>'
+              ).join('') +
+            '</div>' +
+            '<div class="st-mini-kpis">' +
+              metrics.map((m) =>
+                '<div class="bc-well st-kpi-cell">' +
+                  '<div class="st-kpi-lbl">' + m[0] + '</div>' +
+                  '<div class="st-kpi-val bc-accent-text">' + m[1] + '</div>' +
+                '</div>'
+              ).join('') +
+            '</div>' +
+            '<div class="st-mini-foot">' +
+              '<span class="bc-mono" style="font-size:0.72rem;opacity:0.65;">Locked Accent: ' + app.accent + '</span>' +
+              '<button type="button" class="bc-btn-primary st-btn-sm" data-open-app="' + appId + '">Inspect App</button>' +
+            '</div>';
+
+          window.BroCodeUI.applyEcosystemStyle(state, appId, card);
+          card.querySelector('[data-open-app]').addEventListener('click', () => {
+            selectedAppId = appId;
+            activeNavIndex = 0;
+            switchTab('preview');
+            renderFullAppPreview();
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      function renderFullAppPreview() {
+        const palettes = window.BroCodeUI.APP_PALETTES;
+        const switcher = document.getElementById('appSwitcher');
+        switcher.innerHTML = '';
+        Object.keys(palettes).forEach((appId) => {
+          const app = palettes[appId];
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'st-app-pill' + (appId === selectedAppId ? ' active' : '');
+          btn.innerHTML = '<span style="width:9px;height:9px;border-radius:999px;background:' + app.accent + ';display:inline-block;"></span>' + app.name;
+          btn.addEventListener('click', () => {
+            selectedAppId = appId;
+            activeNavIndex = 0;
+            renderFullAppPreview();
+          });
+          switcher.appendChild(btn);
+        });
+
+        const app = palettes[selectedAppId] || palettes.gaia;
+        const icons = APP_ICONS[selectedAppId] || ICON_NAMES;
+        const metrics = APP_METRICS[selectedAppId] || [];
+        const stage = document.getElementById('fullAppStage');
+        stage.innerHTML = '';
+
+        const shell = document.createElement('div');
+        shell.className = 'st-preview-shell';
+        shell.innerHTML =
+          '<aside class="bc-card st-sidebar">' +
+            '<div style="display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.08);margin-bottom:4px;">' +
+              '<bc-icon name="' + icons[0] + '" size="21" box="42" idle></bc-icon>' +
+              '<div><div class="bc-display" style="font-weight:800;font-size:0.95rem;">' + app.name + '</div><div class="bc-mono" style="font-size:0.68rem;opacity:0.65;">' + app.stack + '</div></div>' +
+            '</div>' +
+            app.nav.map((label, idx) =>
+              '<button type="button" class="st-nav-btn group' + (idx === activeNavIndex ? ' active' : '') + '" data-nav-idx="' + idx + '">' +
+                '<bc-icon name="' + (icons[idx % icons.length]) + '" size="17" box="32"></bc-icon>' +
+                '<span>' + label + '</span>' +
+              '</button>'
+            ).join('') +
+          '</aside>' +
+          '<div class="st-preview-main">' +
+            '<div class="bc-card bc-card-elevated bc-aura">' +
+              '<span class="bc-pill st-badge" style="margin-bottom:10px;">' + app.nav[activeNavIndex] + ' &middot; ' + app.domain + '</span>' +
+              '<h2 class="bc-display" style="margin:6px 0 8px;font-size:1.7rem;line-height:1.15;">' + app.headline + '</h2>' +
+              '<p style="margin:0 0 16px;font-size:0.9rem;opacity:0.76;max-width:640px;">' + app.sub + '</p>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:10px;">' +
+                '<button type="button" class="bc-btn-primary st-btn-sm" id="previewPrimaryBtn">Run Primary Action</button>' +
+                '<button type="button" class="bc-btn-ghost st-btn-sm">Export Audit PDF</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="st-stat-row">' +
+              metrics.map((m, i) =>
+                '<div class="bc-card bc-card-hover bc-aura">' +
+                  '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">' +
+                    '<span style="font-size:0.75rem;opacity:0.68;text-transform:uppercase;letter-spacing:0.06em;">' + m[0] + '</span>' +
+                    '<bc-icon name="' + icons[(i + 1) % icons.length] + '" size="17" box="34" idle></bc-icon>' +
+                  '</div>' +
+                  '<div class="bc-display bc-accent-text" style="font-size:1.65rem;font-weight:800;">' + m[1] + '</div>' +
+                '</div>'
+              ).join('') +
+            '</div>' +
+            '<div class="bc-card bc-aura">' +
+              '<h3 class="bc-display" style="margin:0 0 4px;font-size:1.02rem;">Interactive Component &amp; Input Check</h3>' +
+              '<p style="margin:0;font-size:0.8rem;opacity:0.68;">Test focus rings, button spring physics, and surface contrast inside ' + app.name + '.</p>' +
+              '<div class="st-form-row">' +
+                '<input type="text" class="bc-input st-input-pad" placeholder="Search ' + app.name + ' records or type a command..." />' +
+                '<button type="button" class="bc-btn-primary st-btn-sm">Execute</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+
+        window.BroCodeUI.applyEcosystemStyle(state, selectedAppId, shell);
+        shell.querySelectorAll('[data-nav-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeNavIndex = Number(btn.getAttribute('data-nav-idx'));
+            renderFullAppPreview();
+          });
+        });
+        const primaryBtn = shell.querySelector('#previewPrimaryBtn');
+        if (primaryBtn) {
+          primaryBtn.addEventListener('click', () => showToast(app.name + ' action triggered with ' + state.motion + ' motion'));
+        }
+        stage.appendChild(shell);
+      }
+
+      function renderIconLab() {
+        const grid = document.getElementById('iconLabGrid');
+        grid.innerHTML = '';
+        ICON_NAMES.forEach((name) => {
+          const tile = document.createElement('button');
+          tile.type = 'button';
+          tile.className = 'bc-card bc-card-hover bc-aura st-icon-tile group';
+          tile.innerHTML =
+            '<bc-icon name="' + name + '" size="26" box="56" idle></bc-icon>' +
+            '<span class="st-icon-name">&lt;bc-icon name="' + name + '"&gt;</span>';
+          tile.addEventListener('click', () => window.BroCodeUI.triggerBurst(tile));
+          grid.appendChild(tile);
+        });
+
+        const compare = document.getElementById('packCompareGrid');
+        compare.innerHTML = '';
+        ICON_PACKS.forEach((pack) => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'bc-well st-preset-btn' + (pack.id === state.icon_pack ? ' active' : '');
+          card.style.padding = '14px';
+          card.innerHTML =
+            '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">' +
+              '<strong style="font-size:0.86rem;">' + pack.label + '</strong>' +
+              '<span class="bc-mono" style="font-size:0.7rem;opacity:0.65;">' + pack.id + '</span>' +
+            '</div>' +
+            '<div style="display:flex;gap:8px;margin-bottom:10px;">' +
+              ['home', 'orb', 'kanban', 'bolt'].map((ic) => '<bc-icon name="' + ic + '" pack="' + pack.id + '" size="18" box="36"></bc-icon>').join('') +
+            '</div>' +
+            '<div style="font-size:0.74rem;opacity:0.68;">' + pack.desc + '</div>';
+          card.addEventListener('click', () => {
+            state.icon_pack = pack.id;
+            state.preset_name = 'Custom Mix';
+            persistAndApply();
+            showToast('Switched ecosystem icons to ' + pack.label);
+          });
+          compare.appendChild(card);
+        });
+      }
+
+      function getCleanStylePayload() {
+        return {
+          preset_name: state.preset_name || 'Custom Mix',
+          surface: state.surface,
+          icon_pack: state.icon_pack,
+          element_skin: state.element_skin,
+          motion: state.motion,
+          idle_motion: !!state.idle_motion
+        };
+      }
+
+      function renderConnectTab() {
+        const originInput = document.getElementById('sdkOriginInput');
+        if (!originInput.value) {
+          originInput.value = (window.location.origin && window.location.origin !== 'null') ? window.location.origin : '.';
+        }
+        const appSelect = document.getElementById('snippetAppSelect');
+        if (!appSelect.options.length) {
+          Object.keys(window.BroCodeUI.APP_PALETTES).forEach((id) => {
+            const opt = document.createElement('option');
+            opt.value = id;
+            opt.textContent = window.BroCodeUI.APP_PALETTES[id].name + ' (data-app="' + id + '")';
+            appSelect.appendChild(opt);
+          });
+          appSelect.value = 'gaia';
+        }
+        const base = originInput.value.replace(/\/$/, '');
+        const targetApp = appSelect.value || 'gaia';
+        const snippet =
+          '<link rel="stylesheet" href="' + base + '/sdk/v1/brocode-ui.css" />\n' +
+          '<script src="' + base + '/sdk/v1/brocode-ui.js" data-app="' + targetApp + '" data-style-url="' + base + '/sdk/v1/ecosystem-style.json" defer></' + 'script>';
+        document.getElementById('embedSnippet').textContent = snippet;
+        document.getElementById('jsonPayloadBox').textContent = JSON.stringify(getCleanStylePayload(), null, 2);
+      }
+
+      function downloadJson() {
+        const blob = new Blob([JSON.stringify(getCleanStylePayload(), null, 2) + '\n'], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'ecosystem-style.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Downloaded ecosystem-style.json');
+      }
+
+      function switchTab(tabName) {
+        document.querySelectorAll('.st-tab').forEach((t) => t.classList.toggle('active', t.getAttribute('data-tab') === tabName));
+        document.querySelectorAll('.st-panel').forEach((p) => p.classList.toggle('active', p.id === 'tab-' + tabName));
+      }
+
+      // Wire events
+      document.querySelectorAll('.st-tab').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      });
+
+      document.getElementById('idleToggleBtn').addEventListener('click', () => {
+        state.idle_motion = !state.idle_motion;
+        persistAndApply();
+      });
+
+      document.getElementById('toggleCustomizerBtn').addEventListener('click', (e) => {
+        const panel = document.getElementById('customizerPanel');
+        const hidden = panel.style.display === 'none';
+        panel.style.display = hidden ? 'block' : 'none';
+        e.currentTarget.textContent = hidden ? 'Hide 5-Axis Customizer' : 'Show 5-Axis Customizer';
+      });
+
+      document.getElementById('savePresetBtn').addEventListener('click', () => {
+        const name = window.prompt('Name your custom ecosystem preset:', 'BroCode Custom ' + (getCustomPresets().length + 1));
+        if (!name || !name.trim()) return;
+        const next = getCustomPresets();
+        const entry = Object.assign(getCleanStylePayload(), { preset_name: name.trim() });
+        next.push(entry);
+        try { localStorage.setItem(STORAGE_CUSTOM, JSON.stringify(next)); } catch (_) {}
+        state = Object.assign({}, entry);
+        persistAndApply();
+        showToast('Saved preset "' + entry.preset_name + '"');
+      });
+
+      document.getElementById('exportJsonBtn').addEventListener('click', downloadJson);
+      document.getElementById('downloadJsonBtn2').addEventListener('click', downloadJson);
+
+      document.getElementById('sdkOriginInput').addEventListener('input', renderConnectTab);
+      document.getElementById('snippetAppSelect').addEventListener('change', renderConnectTab);
+
+      document.getElementById('copySnippetBtn').addEventListener('click', () => {
+        navigator.clipboard.writeText(document.getElementById('embedSnippet').textContent).then(() => showToast('Copied 2-line SDK snippet'));
+      });
+      document.getElementById('copyJsonBtn').addEventListener('click', () => {
+        navigator.clipboard.writeText(document.getElementById('jsonPayloadBox').textContent).then(() => showToast('Copied ecosystem-style.json'));
+      });
+
+      // Restore Supabase config if saved
+      try {
+        const sb = JSON.parse(localStorage.getItem(STORAGE_SB) || 'null');
+        if (sb) {
+          document.getElementById('sbUrlInput').value = sb.url || '';
+          document.getElementById('sbKeyInput').value = sb.key || '';
+        }
+      } catch (_) {}
+
+      document.getElementById('publishSupabaseBtn').addEventListener('click', async () => {
+        const urlVal = document.getElementById('sbUrlInput').value.trim().replace(/\/$/, '');
+        const keyVal = document.getElementById('sbKeyInput').value.trim();
+        const statusEl = document.getElementById('sbStatusText');
+        if (!urlVal || !keyVal) {
+          statusEl.textContent = 'Enter both Supabase URL and API key first.';
+          return;
+        }
+        try { localStorage.setItem(STORAGE_SB, JSON.stringify({ url: urlVal, key: keyVal })); } catch (_) {}
+        const endpoint = (urlVal.indexOf('://') === -1 ? 'https://' + urlVal : urlVal) + '/rest/v1/ecosystem_active_style?id=eq.global';
+        statusEl.textContent = 'Publishing...';
+        try {
+          const res = await fetch(endpoint, {
+            method: 'PATCH',
+            headers: {
+              'Content-Type': 'application/json',
+              apikey: keyVal,
+              Authorization: 'Bearer ' + keyVal,
+              Prefer: 'return=representation'
+            },
+            body: JSON.stringify(getCleanStylePayload())
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          statusEl.textContent = 'Published live to Supabase at ' + new Date().toLocaleTimeString();
+          showToast('Live ecosystem style updated in Supabase');
+        } catch (err) {
+          statusEl.textContent = 'Publish failed: ' + err.message;
+        }
+      });
+
+      // Initialize
+      loadSavedState();
+      persistAndApply();
+    })();
+  </script>
+</body>
+</html>
