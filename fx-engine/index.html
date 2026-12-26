@@ -3,32 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FX Engine — Complete Matte Glass &amp; 3D-Outline UI v2</title>
+  <title>FX Engine — Matte Glass &amp; 3D-Outline UI v2</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
-    :root { --bg-canvas:#090A0F; --surface-matte:rgba(20,22,30,0.78); --surface-well:rgba(11,13,19,0.78); --border-matte:rgba(255,255,255,0.075); --rim-top:rgba(255,255,255,0.055); --app-accent:#F59E0B; --app-accent-2:#FDE68A; --app-glow:rgba(245,158,11,0.34); }
+    :root { --bg-canvas:#090A0F; --surface-matte:rgba(20,22,30,0.8); --surface-well:rgba(11,13,19,0.78); --border-matte:rgba(255,255,255,0.08); --rim-top:rgba(255,255,255,0.06); --app-accent:#F59E0B; --app-accent-2:#FDE68A; --app-glow:rgba(245,158,11,0.34); }
     * { box-sizing:border-box; }
     body { margin:0; background:#090A0F; color:#EFEFF3; font-family:'Inter',sans-serif; overflow-x:hidden; }
     .matte-backdrop { position:fixed; inset:0; z-index:-3; pointer-events:none; background:radial-gradient(680px circle at 12% 10%, rgba(245,158,11,0.16), transparent 62%), radial-gradient(580px circle at 88% 84%, rgba(253,230,138,0.1), transparent 64%), #090A0F; }
     .matte-grain { position:fixed; inset:0; z-index:-2; pointer-events:none; opacity:0.038; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-    .matte-glass { background:var(--surface-matte); backdrop-filter:blur(22px) saturate(135%); -webkit-backdrop-filter:blur(22px) saturate(135%); border:1px solid var(--border-matte); box-shadow:inset 0 1px 0 var(--rim-top), 0 18px 42px -18px rgba(0,0,0,0.84), 0 0 34px -16px var(--app-glow); }
+    .matte-glass { background:var(--surface-matte); backdrop-filter:blur(22px) saturate(135%); -webkit-backdrop-filter:blur(22px) saturate(135%); border:1px solid var(--border-matte); box-shadow:inset 0 1px 0 var(--rim-top), 0 18px 42px -18px rgba(0,0,0,0.84), 0 0 34px -16px var(--app-glow); transition:transform 0.22s ease, border-color 0.2s ease; }
+    .matte-glass-hover:hover { transform:translateY(-2px); border-color:rgba(245,158,11,0.44); }
     .matte-well { background:var(--surface-well); border:1px solid rgba(255,255,255,0.06); box-shadow:inset 0 2px 10px rgba(0,0,0,0.45); }
     .matte-btn-accent { background:linear-gradient(180deg,#FBBF24,#F59E0B); color:#191003; font-weight:600; box-shadow:inset 0 1px 0 rgba(255,255,255,0.3), 0 10px 24px -10px var(--app-glow); }
+    .matte-btn-accent:hover { filter:brightness(1.06); transform:translateY(-1px); }
     .matte-btn-ghost { background:rgba(255,255,255,0.045); border:1px solid rgba(255,255,255,0.095); color:#E4E4EA; }
-    .icon-3d-wrap { display:inline-flex; align-items:center; justify-content:center; border-radius:12px; background:linear-gradient(160deg,rgba(255,255,255,0.065),rgba(255,255,255,0.015)); border:1px solid rgba(255,255,255,0.085); box-shadow:inset 0 1px 0 rgba(255,255,255,0.09), 0 8px 18px -8px rgba(0,0,0,0.78), 0 0 18px -6px var(--app-glow); flex-shrink:0; }
+    .matte-btn-ghost:hover { background:rgba(255,255,255,0.085); border-color:rgba(245,158,11,0.45); }
+    .icon-3d-wrap { display:inline-flex; align-items:center; justify-content:center; border-radius:12px; background:linear-gradient(160deg,rgba(255,255,255,0.07),rgba(255,255,255,0.015)); border:1px solid rgba(255,255,255,0.09); box-shadow:inset 0 1px 0 rgba(255,255,255,0.1), 0 8px 18px -8px rgba(0,0,0,0.8), 0 0 18px -6px var(--app-glow); flex-shrink:0; transition:transform 0.2s ease; }
     .nav-item-3d { border:1px solid transparent; transition:all 0.2s ease; }
-    .nav-item-3d.active { background:linear-gradient(90deg,rgba(245,158,11,0.16),rgba(255,255,255,0.02)); border-color:rgba(245,158,11,0.4); }
+    .nav-item-3d:hover { background:rgba(255,255,255,0.035); }
+    .nav-item-3d.active { background:linear-gradient(90deg,rgba(245,158,11,0.18),rgba(255,255,255,0.02)); border-color:rgba(245,158,11,0.42); }
+    .nav-item-3d.active .icon-3d-wrap, .nav-item-3d:hover .icon-3d-wrap { transform:scale(1.05); }
     .accent-pill { background:rgba(245,158,11,0.15); border:1px solid rgba(245,158,11,0.38); color:#FDE68A; }
-    /* FX Engine Arrow Slowly Climbing Up Then Shooting Sharply Up at Finish */
-    @keyframes fxSlowClimbThenShoot {
-      0%   { transform:translate(-10px, 12px) scale(0.92); opacity:0.5; }
-      68%  { transform:translate(2px, 0px) scale(1); opacity:1; }
-      86%  { transform:translate(10px, -13px) scale(1.14); opacity:1; filter:drop-shadow(0 0 14px #F59E0B); }
-      100% { transform:translate(12px, -16px) scale(1.1); opacity:0; }
-    }
+    @keyframes fxSlowClimbThenShoot { 0% { transform:translate(-10px,12px) scale(0.92); opacity:0.5; } 68% { transform:translate(2px,0px) scale(1); opacity:1; } 86% { transform:translate(10px,-13px) scale(1.14); opacity:1; filter:drop-shadow(0 0 14px #F59E0B); } 100% { transform:translate(12px,-16px) scale(1.1); opacity:0; } }
     .fx-arrow-shoot { animation:fxSlowClimbThenShoot 2.3s cubic-bezier(0.22,1,0.36,1) infinite; }
     @keyframes viewEnter { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
     .view-enter { animation:viewEnter 0.24s ease both; }
@@ -37,6 +36,7 @@
 <body class="min-h-screen antialiased">
   <div class="matte-backdrop"></div>
   <div class="matte-grain"></div>
+
   <div id="boot-splash" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#090A0F]/95 backdrop-blur-xl transition-opacity duration-500">
     <div class="matte-glass rounded-3xl p-8 flex flex-col items-center gap-5 border border-amber-400/30">
       <div class="w-24 h-24 rounded-2xl matte-well flex items-center justify-center border border-amber-400/25 shadow-[0_0_40px_-8px_rgba(245,158,11,0.55)] overflow-hidden">
@@ -52,6 +52,7 @@
       <button onclick="dismissSplash()" class="text-xs text-zinc-400 hover:text-amber-300 cursor-pointer">Skip intro →</button>
     </div>
   </div>
+
   <div class="sticky top-0 z-40 border-b border-white/10 bg-[#090A0F]/85 backdrop-blur-xl">
     <div class="max-w-[1600px] mx-auto px-4 h-11 flex items-center justify-between gap-2 overflow-x-auto">
       <div class="flex items-center gap-2 shrink-0"><span class="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_10px_#F59E0B]"></span><span class="text-xs font-semibold">FX Engine Full UI · <span class="text-amber-300 font-mono">branch: fx-engine</span></span></div>
@@ -63,34 +64,196 @@
       </div>
     </div>
   </div>
+
   <div id="app-root"></div>
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden matte-glass px-4 py-2.5 rounded-xl border border-amber-400/35 text-xs font-medium text-amber-200"></div>
+
 <script>
-const FX_SVG = `<svg width="18" height="18" viewBox="0 0 32 32" fill="none"><rect x="4.5" y="6.5" width="23" height="19" rx="5.5" fill="rgba(245,158,11,0.22)" stroke="#FBBF24" stroke-width="1.75"/><path d="M9.5 19.5L13.5 14.5L17.2 17L22.5 11.5" stroke="#FEF3C7" stroke-width="1.75" stroke-linecap="round"/><circle cx="22.5" cy="11.5" r="1.7" fill="#FEF3C7"/></svg>`;
-function ic(sz='sm'){ const c=sz==='lg'?'w-11 h-11 rounded-2xl':sz==='md'?'w-9 h-9 rounded-xl':'w-7 h-7 rounded-lg'; return `<span class="icon-3d-wrap ${c}">${FX_SVG}</span>`; }
+// === BESPOKE 3D-OUTLINE ICON SET (UNIQUE ICON PER DECK, CHART-ARROW ONLY FOR BRAND) ===
+const ICONS = {
+  brand: `<svg width="19" height="19" viewBox="0 0 32 32" fill="none"><rect x="4.5" y="6.5" width="23" height="19" rx="5.5" fill="rgba(245,158,11,0.22)" stroke="#FBBF24" stroke-width="1.75"/><path d="M9.5 19.5L13.5 14.5L17.2 17L22.5 11.5" stroke="#FEF3C7" stroke-width="1.75" stroke-linecap="round"/><circle cx="22.5" cy="11.5" r="1.7" fill="#FEF3C7"/></svg>`,
+  command: `<svg width="18" height="18" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10.5" fill="rgba(245,158,11,0.2)" stroke="#FBBF24" stroke-width="1.75"/><path d="M16 16L22 10" stroke="#FEF3C7" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="16" r="2.5" fill="#FDE68A"/></svg>`,
+  markets: `<svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M9 7V25M16 9V23M23 6V24" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round"/><rect x="7" y="12" width="4" height="8" rx="1" fill="#34D399"/><rect x="14" y="13" width="4" height="6" rx="1" fill="#F87171"/><rect x="21" y="9" width="4" height="9" rx="1" fill="#34D399"/></svg>`,
+  intelligence: `<svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M16 4.5L19 13L27.5 16L19 19L16 27.5L13 19L4.5 16L13 13L16 4.5Z" fill="rgba(56,189,248,0.24)" stroke="#7DD3FC" stroke-width="1.7" stroke-linejoin="round"/></svg>`,
+  strategies: `<svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M11 8L6 16L11 24M21 8L26 16L21 24M18 6L14 26" stroke="#C4B5FD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  portfolio: `<svg width="18" height="18" viewBox="0 0 32 32" fill="none"><rect x="4.5" y="7.5" width="23" height="17" rx="4.5" fill="rgba(245,158,11,0.22)" stroke="#FDE68A" stroke-width="1.75"/><path d="M4.5 13H27.5M18 19H23" stroke="#FEF3C7" stroke-width="1.65" stroke-linecap="round"/></svg>`,
+  ops: `<svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M16 4.5L25.5 8.5V15.5C25.5 21.5 21.5 25.8 16 27.5C10.5 25.8 6.5 21.5 6.5 15.5V8.5L16 4.5Z" fill="rgba(16,185,129,0.24)" stroke="#6EE7B7" stroke-width="1.75" stroke-linejoin="round"/><path d="M12.5 16L15 18.5L20 13.5" stroke="#ECFDF5" stroke-width="1.8" stroke-linecap="round"/></svg>`
+};
+function ic(n, sz='sm'){ const c=sz==='lg'?'w-11 h-11 rounded-2xl':sz==='md'?'w-9 h-9 rounded-xl':'w-7 h-7 rounded-lg'; return `<span class="icon-3d-wrap ${c}">${ICONS[n]||ICONS.brand}</span>`; }
+
 const NAV = [['command','Command Deck'],['markets','Markets Terminal'],['intelligence','Intelligence & Macro'],['strategies','Strategies & Risk'],['portfolio','Portfolio & Ledger'],['ops','12-Gate Safety & ML']];
-const S = { surface:'console', page:'command', mcRuns:1000, mcWinRate:62 };
+const S = {
+  surface:'console', page:'command', pair:'XAUUSD', mcWinRate:62,
+  pairs:{
+    XAUUSD:{price:'2,648.40',chg:'+0.82%',candles:[[95,70,62,104,1],[72,58,50,82,1],[60,68,54,76,0],[68,46,38,74,1],[48,54,42,64,0],[54,36,28,60,1],[38,26,18,46,1],[28,34,24,42,0],[34,18,12,40,1]]},
+    USDZAR:{price:'17.8420',chg:'-0.34%',candles:[[35,48,28,55,0],[48,62,40,70,0],[62,54,46,68,1],[54,74,48,82,0],[74,66,58,80,1],[66,84,60,92,0],[84,78,70,90,1],[78,92,74,98,0],[92,86,80,96,1]]},
+    EURUSD:{price:'1.0842',chg:'+0.21%',candles:[[80,72,64,88,1],[72,64,56,78,1],[64,70,58,76,0],[70,56,48,74,1],[56,50,42,62,1],[50,58,46,64,0],[58,44,36,62,1],[44,38,30,50,1],[38,32,24,44,1]]}
+  },
+  gates:Array(12).fill(true)
+};
 function toast(m){ const e=document.getElementById('toast'); e.textContent=m; e.classList.remove('hidden'); clearTimeout(window._tt); window._tt=setTimeout(()=>e.classList.add('hidden'),2400); }
 function dismissSplash(){ const e=document.getElementById('boot-splash'); e.classList.add('opacity-0','pointer-events-none'); setTimeout(()=>e.classList.add('hidden'),400); }
 function replaySplash(){ const e=document.getElementById('boot-splash'); e.classList.remove('hidden','opacity-0','pointer-events-none'); clearTimeout(window._st); window._st=setTimeout(dismissSplash,2100); }
 function switchSurface(s){ S.surface=s; render(); }
 function goPage(p){ S.surface='console'; S.page=p; render(); }
+
+function gateGauge(){
+  const passed = S.gates.filter(Boolean).length;
+  const pct = passed/12;
+  const r=42, c=2*Math.PI*r, off=c*(1-pct);
+  return `<div class="relative w-28 h-28 mx-auto flex items-center justify-center"><svg class="w-28 h-28 -rotate-90" viewBox="0 0 100 100"><circle cx="50" cy="50" r="${r}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8"/><circle cx="50" cy="50" r="${r}" fill="none" stroke="${passed===12?'#34D399':'#F59E0B'}" stroke-width="8" stroke-dasharray="${c}" stroke-dashoffset="${off}" stroke-linecap="round"/></svg><div class="absolute text-center"><div class="text-xl font-extrabold font-mono">${passed}/12</div><div class="text-[9px] font-mono text-zinc-400">GATES</div></div></div>`;
+}
+
+function candlesSvg(list){
+  return `<svg viewBox="0 0 460 150" class="w-full h-44">${list.map((c,i)=>{
+    const x=26+i*48, col=c[4]?'#34D399':'#F87171', top=Math.min(c[0],c[1]), h=Math.max(6,Math.abs(c[1]-c[0]));
+    return `<line x1="${x}" y1="${c[2]}" x2="${x}" y2="${c[3]}" stroke="${col}" stroke-width="2"/><rect x="${x-10}" y="${top}" width="20" height="${h}" rx="3" fill="${col}" fill-opacity="0.85"/>`;
+  }).join('')}</svg>`;
+}
+
 function pageBody(){
+  const passed = S.gates.filter(Boolean).length;
   switch(S.page){
-    case 'command': return `<div class="space-y-6 view-enter"><div class="flex flex-wrap justify-between gap-3"><div><h1 class="text-2xl font-bold">Command Deck</h1><p class="text-xs text-zinc-400">Portfolio Capital, Cost Basis, PnL Decomposition &amp; 12-Gate Live-Trading Safety Lock</p></div><button onclick="toast('Deterministic proof verified · 0 ledger drift')" class="matte-btn-accent px-4 py-2 rounded-xl text-xs cursor-pointer">Run Empirical Proof</button></div><div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">${[['Net Liquidation','R1,284,420'],['Realised PnL (30d)','+R86,910 (+7.2%)'],['12-Gate Safety Lock','12 / 12 GREEN'],['Active Positions','4 Open']].map(([l,v])=>`<div class="matte-glass rounded-2xl p-5"><div class="text-xs text-zinc-400">${l}</div><div class="text-xl font-extrabold font-mono text-amber-300 mt-1">${v}</div></div>`).join('')}</div><div class="grid lg:grid-cols-2 gap-5"><div class="matte-glass rounded-2xl p-5 space-y-3"><h2 class="text-sm font-semibold">Active Positions</h2>${[['XAUUSD','LONG · 0.40 lots','+R14,220'],['USDZAR','SHORT · 1.00 lot','+R8,640'],['EURUSD','LONG · 0.60 lots','+R4,110'],['NAS100','LONG · 0.25 lots','-R1,240']].map(([s,d,p])=>`<div class="matte-well rounded-xl px-4 py-3 flex justify-between text-xs font-mono"><span><strong class="text-amber-200">${s}</strong> · ${d}</span><span class="${p.startsWith('+')?'text-emerald-300':'text-rose-300'}">${p}</span></div>`).join('')}</div><div class="matte-glass rounded-2xl p-5 space-y-3"><h2 class="text-sm font-semibold">Latest Trade Intents &amp; Forecasts</h2>${[['XAUUSD Breakout Momentum','Confidence 0.84 · Approved by CRA'],['USDZAR Mean-Reversion Hedge','Confidence 0.79 · Paper Executed']].map(([t,s])=>`<div class="matte-well rounded-xl p-3.5 text-xs"><div class="font-semibold">${t}</div><div class="text-amber-300/90 font-mono text-[11px] mt-1">${s}</div></div>`).join('')}</div></div></div>`;
-    case 'markets': return `<div class="space-y-5 view-enter"><h1 class="text-2xl font-bold">Markets Terminal &amp; G8 Currency Strength</h1><div class="grid lg:grid-cols-12 gap-5"><div class="lg:col-span-7 matte-glass rounded-2xl p-5 space-y-3"><div class="flex justify-between text-xs"><span class="font-semibold">XAUUSD · 1H OHLCV</span><span class="font-mono text-amber-300">2,648.40 (+0.82%)</span></div><div class="matte-well rounded-xl p-4 h-44 flex items-end gap-2">${[42,48,45,56,62,59,68,74,70,79,84,88,82,91].map(h=>`<div class="flex-1 rounded-t bg-amber-400/75" style="height:${h}%"></div>`).join('')}</div></div><div class="lg:col-span-5 matte-glass rounded-2xl p-5 space-y-2.5"><h2 class="text-sm font-semibold">G8 Currency Strength Meter</h2>${[['USD',84],['JPY',71],['EUR',62],['GBP',58],['AUD',44],['ZAR',52]].map(([c,v])=>`<div class="text-xs flex items-center gap-3"><span class="w-10 font-mono font-bold text-amber-300">${c}</span><div class="flex-1 h-2 rounded-full bg-white/5"><div class="h-full bg-amber-400 rounded-full" style="width:${v}%"></div></div><span class="w-8 font-mono text-right">${v}</span></div>`).join('')}</div></div></div>`;
-    case 'intelligence': return `<div class="space-y-5 view-enter"><h1 class="text-2xl font-bold">Market Intelligence &amp; Monte Carlo Simulator</h1><div class="grid lg:grid-cols-2 gap-5 text-xs"><div class="matte-glass rounded-2xl p-5 space-y-3"><h2 class="text-sm font-semibold">Macro Economic Calendar</h2>${[['14:30 SAST','US Core PCE Price Index','High Impact'],['16:00 SAST','SARB Quarterly Bulletin','Medium Impact']].map(([t,e,i])=>`<div class="matte-well rounded-xl p-3 flex justify-between"><span class="font-mono text-amber-300">${t}</span><span>${e}</span><span class="accent-pill px-2 py-0.5 rounded">${i}</span></div>`).join('')}</div><div class="matte-glass rounded-2xl p-5 space-y-4"><h2 class="text-sm font-semibold">Analytical Monte Carlo Equity &amp; Drawdown</h2><div><div class="flex justify-between mb-1"><span>Assumed Win Rate</span><span class="font-mono text-amber-300">${S.mcWinRate}%</span></div><input type="range" min="45" max="75" value="${S.mcWinRate}" oninput="S.mcWinRate=Number(this.value);render()" class="w-full accent-amber-400 cursor-pointer"/></div><div class="matte-well rounded-xl p-4 font-mono">Median 12m Return: <strong class="text-emerald-300">+${((S.mcWinRate-48)*2.4).toFixed(1)}%</strong> · 95% Max DD: <strong class="text-amber-300">-${(18 - (S.mcWinRate-45)*0.32).toFixed(1)}%</strong></div></div></div></div>`;
-    case 'strategies': return `<div class="space-y-4 view-enter"><h1 class="text-2xl font-bold">Registered Strategies, Backtests &amp; Central Risk Authority</h1><div class="matte-glass rounded-2xl p-5 space-y-2.5 text-xs">${[['RegimeTrend_XAU_v4','Sharpe 2.18 · MaxDD -4.2%','CRA Approved'],['CarryMeanRev_ZAR_v2','Sharpe 1.74 · MaxDD -5.8%','CRA Approved']].map(([n,m,s])=>`<div class="matte-well rounded-xl p-4 flex justify-between items-center"><div><strong class="text-sm">${n}</strong><div class="font-mono text-zinc-400 mt-0.5">${m}</div></div><span class="accent-pill px-2.5 py-1 rounded-full">${s}</span></div>`).join('')}</div></div>`;
-    case 'portfolio': return `<div class="space-y-4 view-enter"><h1 class="text-2xl font-bold">Paper Execution Orders &amp; Append-Only Double-Entry Ledger</h1><div class="matte-glass rounded-2xl overflow-hidden"><table class="w-full text-left text-xs font-mono"><thead class="border-b border-white/10 text-zinc-400"><tr><th class="p-4">Entry ID</th><th class="p-4">Account</th><th class="p-4">Debit / Credit</th><th class="p-4">Hash</th></tr></thead><tbody class="divide-y divide-white/5"><tr><td class="p-4 text-amber-300">LED-99214</td><td class="p-4">REALIZED_PNL_ZAR</td><td class="p-4 text-emerald-300">+R14,220.00</td><td class="p-4 text-zinc-500">sha256:9f82…a1</td></tr><tr><td class="p-4 text-amber-300">LED-99213</td><td class="p-4">MARGIN_ESCROW</td><td class="p-4 text-zinc-200">-R45,000.00</td><td class="p-4 text-zinc-500">sha256:4c11…e9</td></tr></tbody></table></div></div>`;
-    case 'ops': return `<div class="space-y-4 view-enter"><h1 class="text-2xl font-bold">12-Gate Live-Trading Safety Lock &amp; ML Drift Firewall</h1><div class="grid sm:grid-cols-3 lg:grid-cols-4 gap-3 text-xs">${['1. Capital Cap','2. Daily Loss Limit','3. Drawdown Breaker','4. Slippage Guard','5. Spread Ceiling','6. Broker Heartbeat','7. Double-Entry Hash','8. Drift Firewall','9. News Blackout','10. Correlation Cap','11. GAIA Audit Stream','12. Owner Kill-Switch'].map(g=>`<div class="matte-glass rounded-xl p-3.5 flex items-center justify-between"><span>${g}</span><span class="text-emerald-300 font-mono">PASS</span></div>`).join('')}</div></div>`;
+    case 'command': return `
+    <div class="space-y-6 view-enter">
+      <div class="flex flex-wrap justify-between items-center gap-3">
+        <div><h1 class="text-2xl font-bold">Command Deck</h1><p class="text-xs text-zinc-400">Portfolio Capital, Cost Basis, PnL Decomposition &amp; 12-Gate Live-Trading Safety Lock</p></div>
+        <button onclick="toast('Deterministic proof verified · 0 ledger drift')" class="matte-btn-accent px-4 py-2 rounded-xl text-xs cursor-pointer">Run Empirical Proof</button>
+      </div>
+
+      <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        ${[['Net Liquidation','R1,284,420','+7.2% 30d return','portfolio'],['Realised PnL','+R86,910','Sharpe 2.18 · MaxDD -4.2%','markets'],['12-Gate Safety',passed+' / 12 PASS',passed===12?'Live Armed':'Halted','ops'],['Active Positions','4 Open','Net Exposure 24.6%','command']].map(([l,v,s,k])=>`
+          <div class="matte-glass matte-glass-hover rounded-2xl p-5 flex items-start justify-between"><div><div class="text-xs text-zinc-400">${l}</div><div class="text-xl font-extrabold font-mono text-amber-300 mt-1.5">${v}</div><div class="text-[11px] text-zinc-400 mt-1">${s}</div></div>${ic(k,'md')}</div>`).join('')}
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-8 matte-glass rounded-2xl p-5 space-y-3">
+          <div class="flex justify-between items-center"><div><h2 class="text-sm font-semibold">Portfolio Equity Curve &amp; Cost Basis</h2><p class="text-[11px] text-zinc-400">30-day cumulative ZAR equity vs. R1,197,510 cost basis</p></div><span class="accent-pill px-2.5 py-1 rounded-lg text-[11px] font-mono">+R86,910</span></div>
+          <div class="matte-well rounded-xl p-4">
+            <svg viewBox="0 0 600 175" class="w-full h-44" preserveAspectRatio="none">
+              <defs><linearGradient id="fxEq" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F59E0B" stop-opacity="0.42"/><stop offset="100%" stop-color="#F59E0B" stop-opacity="0.02"/></linearGradient></defs>
+              <line x1="0" y1="128" x2="600" y2="128" stroke="rgba(255,255,255,0.14)" stroke-dasharray="5 5"/>
+              <path d="M0,128 L60,118 L120,122 L180,104 L240,94 L300,102 L360,82 L420,68 L480,52 L540,42 L600,24 L600,175 L0,175 Z" fill="url(#fxEq)"/>
+              <path d="M0,128 L60,118 L120,122 L180,104 L240,94 L300,102 L360,82 L420,68 L480,52 L540,42 L600,24" fill="none" stroke="#FBBF24" stroke-width="2.6"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 matte-glass rounded-2xl p-5 flex flex-col justify-between text-center space-y-3">
+          <div><h2 class="text-sm font-semibold">12-Gate Safety Readiness</h2><p class="text-[11px] text-zinc-400">Institutional pre-trade firewall</p></div>
+          ${gateGauge()}
+          <button onclick="goPage('ops')" class="matte-btn-ghost w-full py-2 rounded-xl text-xs text-amber-300 cursor-pointer">Inspect 12-Gate Matrix →</button>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        ${[['XAUUSD','LONG','0.40 lots','+R14,220','Entry 2,618.20','Mark 2,648.40',true],['USDZAR','SHORT','1.00 lot','+R8,640','Entry 17.9450','Mark 17.8420',true],['EURUSD','LONG','0.60 lots','+R4,110','Entry 1.0802','Mark 1.0842',true],['NAS100','LONG','0.25 lots','-R1,240','Entry 21,490','Mark 21,452',false]].map(([sym,dir,lot,pnl,e,m,pos])=>`
+          <div class="matte-glass matte-glass-hover rounded-2xl p-4 space-y-2.5 text-xs">
+            <div class="flex justify-between items-center"><strong class="text-sm font-mono text-amber-200">${sym}</strong><span class="px-2 py-0.5 rounded font-mono text-[10px] ${dir==='LONG'?'bg-emerald-500/15 text-emerald-300':'bg-rose-500/15 text-rose-300'}">${dir} · ${lot}</span></div>
+            <div class="text-xl font-extrabold font-mono ${pos?'text-emerald-300':'text-rose-300'}">${pnl}</div>
+            <div class="flex justify-between text-[10px] font-mono text-zinc-400 pt-2 border-t border-white/5"><span>${e}</span><span>${m}</span></div>
+          </div>`).join('')}
+      </div>
+    </div>`;
+
+    case 'markets':
+      const cur=S.pairs[S.pair];
+      return `
+      <div class="space-y-6 view-enter">
+        <div class="flex flex-wrap justify-between items-center gap-3">
+          <h1 class="text-2xl font-bold">Markets Terminal &amp; Correlation Heatmap</h1>
+          <div class="matte-well p-1 rounded-xl flex gap-1 text-xs">
+            ${Object.keys(S.pairs).map(p=>`<button onclick="S.pair='${p}';render()" class="px-3 py-1.5 rounded-lg font-mono cursor-pointer ${S.pair===p?'matte-btn-accent':'text-zinc-400'}">${p}</button>`).join('')}
+          </div>
+        </div>
+        <div class="grid lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 matte-glass rounded-2xl p-5 space-y-3">
+            <div class="flex justify-between items-center text-xs"><span class="font-bold font-mono text-amber-200 text-sm">${S.pair} · 1H OHLCV Candlesticks</span><span class="font-mono text-emerald-300">${cur.price} (${cur.chg})</span></div>
+            <div class="matte-well rounded-xl p-4">${candlesSvg(cur.candles)}</div>
+          </div>
+          <div class="lg:col-span-5 matte-glass rounded-2xl p-5 space-y-3">
+            <h2 class="text-sm font-semibold">G8 + ZAR Currency Strength Meter</h2>
+            ${[['USD',84,'#F59E0B'],['JPY',71,'#38BDF8'],['EUR',62,'#8B5CF6'],['GBP',58,'#34D399'],['ZAR',52,'#FBBF24'],['AUD',44,'#F87171']].map(([c,v,col])=>`
+              <div class="text-xs flex items-center gap-3"><span class="w-10 font-mono font-bold text-amber-200">${c}</span><div class="flex-1 h-2.5 rounded-full bg-white/5 overflow-hidden"><div class="h-full rounded-full" style="width:${v}%;background:${col}"></div></div><span class="w-8 font-mono text-right">${v}</span></div>`).join('')}
+          </div>
+        </div>
+        <div class="matte-glass rounded-2xl p-5 space-y-3">
+          <h2 class="text-sm font-semibold">FX Pair Correlation Matrix</h2>
+          <div class="grid grid-cols-5 gap-2 text-center font-mono text-xs">
+            <div></div><div class="text-zinc-400">XAUUSD</div><div class="text-zinc-400">USDZAR</div><div class="text-zinc-400">EURUSD</div><div class="text-zinc-400">NAS100</div>
+            ${[['XAUUSD','1.00','-0.64','+0.71','+0.32'],['USDZAR','-0.64','1.00','-0.78','-0.41'],['EURUSD','+0.71','-0.78','1.00','+0.28']].map(r=>`<div class="text-zinc-400 text-left py-2">${r[0]}</div>`+r.slice(1).map(v=>`<div class="py-2 rounded-lg ${v==='1.00'?'bg-white/10':v.startsWith('+')?'bg-emerald-500/20 text-emerald-300':'bg-rose-500/20 text-rose-300'}">${v}</div>`).join('')).join('')}
+          </div>
+        </div>
+      </div>`;
+
+    case 'intelligence':
+      const med = ((S.mcWinRate-48)*2.4).toFixed(1);
+      const p95 = ((S.mcWinRate-44)*3.6).toFixed(1);
+      const dd = (18 - (S.mcWinRate-45)*0.32).toFixed(1);
+      return `
+      <div class="space-y-6 view-enter">
+        <h1 class="text-2xl font-bold">Market Intelligence &amp; Monte Carlo Fan</h1>
+        <div class="grid lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 matte-glass rounded-2xl p-5 space-y-4">
+            <div class="flex justify-between items-center text-xs"><h2 class="text-sm font-semibold">Monte Carlo 1,000-Path Equity Fan</h2><span class="font-mono text-emerald-300">Median +${med}% · P95 +${p95}%</span></div>
+            <div class="matte-well rounded-xl p-4">
+              <svg viewBox="0 0 500 150" class="w-full h-40" preserveAspectRatio="none">
+                <polygon points="0,115 250,${Math.max(25,95-(S.mcWinRate-50)*2.2)} 500,${Math.max(10,65-(S.mcWinRate-50)*2.6)} 500,${Math.min(140,125-(S.mcWinRate-50)*0.8)} 250,122 0,115" fill="rgba(245,158,11,0.18)"/>
+                <polyline points="0,115 250,${Math.max(40,105-(S.mcWinRate-50)*1.5)} 500,${Math.max(20,88-(S.mcWinRate-50)*1.9)}" fill="none" stroke="#34D399" stroke-width="2.5"/>
+                <polyline points="0,115 250,122 500,${Math.min(140,125-(S.mcWinRate-50)*0.8)}" fill="none" stroke="#F87171" stroke-width="1.6" stroke-dasharray="4 4"/>
+              </svg>
+            </div>
+            <div class="text-xs"><div class="flex justify-between mb-1"><span>Assumed Strategy Win Rate</span><span class="font-mono text-amber-300">${S.mcWinRate}% · 95% Max DD -${dd}%</span></div><input type="range" min="45" max="75" value="${S.mcWinRate}" oninput="S.mcWinRate=Number(this.value);render()" class="w-full accent-amber-400 cursor-pointer"/></div>
+          </div>
+          <div class="lg:col-span-5 matte-glass rounded-2xl p-5 space-y-3 text-xs">
+            <h2 class="text-sm font-semibold">Macro Economic Calendar</h2>
+            ${[['14:30 SAST','US Core PCE Price Index','High'],['16:00 SAST','SARB Quarterly Bulletin','Medium'],['18:00 SAST','FOMC Liquidity Release','High']].map(([t,e,i])=>`<div class="matte-well rounded-xl p-3.5 flex justify-between items-center"><div><div class="font-semibold">${e}</div><div class="font-mono text-amber-300 text-[11px]">${t}</div></div><span class="px-2 py-0.5 rounded text-[10px] ${i==='High'?'bg-rose-500/20 text-rose-300':'bg-amber-500/20 text-amber-300'}">${i}</span></div>`).join('')}
+          </div>
+        </div>
+      </div>`;
+
+    case 'ops': return `
+    <div class="space-y-5 view-enter">
+      <div class="flex justify-between items-center"><div><h1 class="text-2xl font-bold">12-Gate Live-Trading Safety Matrix</h1><p class="text-xs text-zinc-400">Click any gate card to simulate a safety trip and watch the Command Deck lock.</p></div><span class="accent-pill px-3 py-1 rounded-full text-xs font-mono">${passed} / 12 PASS</span></div>
+      <div class="grid sm:grid-cols-3 lg:grid-cols-4 gap-3.5 text-xs">
+        ${['1. Capital Cap','2. Daily Loss Limit','3. Drawdown Breaker','4. Slippage Guard','5. Spread Ceiling','6. Broker Heartbeat','7. Double-Entry Hash','8. ML Drift Firewall','9. News Blackout','10. Correlation Cap','11. GAIA Audit Stream','12. Owner Kill-Switch'].map((g,i)=>`
+          <button onclick="S.gates[${i}]=!S.gates[${i}];toast('${g} toggled');render()" class="matte-glass matte-glass-hover rounded-2xl p-4 text-left space-y-2 cursor-pointer ${S.gates[i]?'border-emerald-400/25':'border-rose-500/50 bg-rose-500/10'}">
+            <div class="flex justify-between items-center">${ic('ops','sm')}<span class="font-mono font-bold ${S.gates[i]?'text-emerald-300':'text-rose-300'}">${S.gates[i]?'PASS':'TRIPPED'}</span></div>
+            <div class="font-semibold">${g}</div>
+          </button>`).join('')}
+      </div>
+    </div>`;
+
+    default: return `
+    <div class="space-y-5 view-enter">
+      <div class="flex items-center gap-3">${ic(S.page,'md')}<div><h1 class="text-2xl font-bold capitalize">${S.page}</h1><p class="text-xs text-zinc-400">Institutional FX Engine Matte Glass v2 deck</p></div></div>
+      <div class="grid md:grid-cols-3 gap-4">
+        ${[['RegimeTrend_XAU_v4','Sharpe 2.18 · MaxDD -4.2%','CRA Approved'],['CarryMeanRev_ZAR_v2','Sharpe 1.74 · MaxDD -5.8%','CRA Approved'],['Double-Entry Hash','LED-99214 Verified','0 Reconciliation Drift']].map(([t,v,s])=>`
+          <div class="matte-glass rounded-2xl p-5 space-y-2 text-xs"><div class="text-zinc-400">${s}</div><div class="text-base font-bold text-amber-300">${t}</div><div class="font-mono text-zinc-300">${v}</div></div>`).join('')}
+      </div>
+    </div>`;
   }
 }
+
 function render(){
   document.querySelectorAll('.surf-btn').forEach(b=>{ const a=b.id==='surf-'+S.surface; b.className=`surf-btn px-2.5 py-1 rounded-lg cursor-pointer ${a?'matte-btn-accent':'text-zinc-400 hover:bg-white/5'}`; });
   const root=document.getElementById('app-root');
-  if(S.surface==='login'){ root.innerHTML=`<div class="min-h-[calc(100vh-44px)] flex items-center justify-center p-6 view-enter"><div class="matte-glass max-w-md w-full rounded-3xl p-8 space-y-5 text-center"><div class="flex justify-center">${ic('lg')}</div><h1 class="text-2xl font-bold">FX Engine Terminal Auth</h1><button onclick="switchSurface('console')" class="matte-btn-accent w-full py-2.5 rounded-xl text-xs cursor-pointer">Unlock Command Deck</button></div></div>`; return; }
-  if(S.surface==='logout'){ root.innerHTML=`<div class="min-h-[calc(100vh-44px)] flex items-center justify-center p-6 view-enter"><div class="matte-glass max-w-md w-full rounded-3xl p-8 space-y-5 text-center"><div class="flex justify-center">${ic('lg')}</div><h1 class="text-2xl font-bold">FX Engine Session Closed</h1><button onclick="switchSurface('login')" class="matte-btn-accent px-6 py-2.5 rounded-xl text-xs cursor-pointer">Sign in again</button></div></div>`; return; }
-  root.innerHTML=`<div class="flex min-h-[calc(100vh-44px)] max-w-[1600px] mx-auto"><aside class="w-60 shrink-0 hidden md:flex flex-col justify-between p-4 border-r border-white/10 bg-[#0C0E14]/90 backdrop-blur-2xl"><div class="space-y-4"><div class="flex items-center gap-3 px-2">${ic('md')}<div><div class="font-bold">FX Engine</div><div class="text-[10px] font-mono text-amber-300">QUANT TERMINAL v2</div></div></div><nav class="space-y-1">${NAV.map(([id,label])=>`<button onclick="goPage('${id}')" class="nav-item-3d ${S.page===id?'active text-white':'text-zinc-400'} w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-medium cursor-pointer">${ic('sm')}<span>${label}</span></button>`).join('')}</nav></div><div class="matte-well rounded-xl p-3 text-[11px] flex justify-between"><span class="text-emerald-300 font-mono">● 12/12 Gates</span><span class="text-zinc-500">Paper Live</span></div></aside><div class="flex-1 flex flex-col min-w-0"><header class="h-14 px-5 border-b border-white/10 bg-[#090A0F]/75 backdrop-blur-xl flex items-center justify-between"><span class="text-xs font-mono text-zinc-400">FX Engine · Institutional Quantitative Desk</span><button onclick="switchSurface('logout')" class="matte-btn-ghost px-3 py-1.5 rounded-xl text-xs cursor-pointer">Sign out</button></header><main class="p-6 flex-1">${pageBody()}</main></div></div>`;
+  if(S.surface==='login'){ root.innerHTML=`<div class="min-h-[calc(100vh-44px)] flex items-center justify-center p-6 view-enter"><div class="matte-glass max-w-md w-full rounded-3xl p-8 space-y-5 text-center"><div class="flex justify-center">${ic('brand','lg')}</div><h1 class="text-2xl font-bold">FX Engine Terminal Auth</h1><button onclick="switchSurface('console')" class="matte-btn-accent w-full py-2.5 rounded-xl text-xs cursor-pointer">Unlock Command Deck</button></div></div>`; return; }
+  if(S.surface==='logout'){ root.innerHTML=`<div class="min-h-[calc(100vh-44px)] flex items-center justify-center p-6 view-enter"><div class="matte-glass max-w-md w-full rounded-3xl p-8 space-y-5 text-center"><div class="flex justify-center">${ic('brand','lg')}</div><h1 class="text-2xl font-bold">FX Engine Session Closed</h1><button onclick="switchSurface('login')" class="matte-btn-accent px-6 py-2.5 rounded-xl text-xs cursor-pointer">Sign in again</button></div></div>`; return; }
+  root.innerHTML=`
+  <div class="flex min-h-[calc(100vh-44px)] max-w-[1600px] mx-auto">
+    <aside class="w-60 shrink-0 hidden md:flex flex-col justify-between p-4 border-r border-white/10 bg-[#0C0E14]/90 backdrop-blur-2xl">
+      <div class="space-y-4">
+        <div class="flex items-center gap-3 px-2">${ic('brand','md')}<div><div class="font-bold">FX Engine</div><div class="text-[10px] font-mono text-amber-300">QUANT TERMINAL v2</div></div></div>
+        <nav class="space-y-1">${NAV.map(([id,label])=>`<button onclick="goPage('${id}')" class="nav-item-3d ${S.page===id?'active text-white':'text-zinc-400'} w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-medium cursor-pointer">${ic(id,'sm')}<span>${label}</span></button>`).join('')}</nav>
+      </div>
+      <div class="matte-well rounded-xl p-3 text-[11px] flex justify-between"><span class="text-emerald-300 font-mono">● ${S.gates.filter(Boolean).length}/12 Gates</span><span class="text-zinc-500">Paper Live</span></div>
+    </aside>
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-14 px-5 border-b border-white/10 bg-[#090A0F]/75 backdrop-blur-xl flex items-center justify-between"><span class="text-xs font-mono text-zinc-400">FX Engine · Institutional Quantitative Desk</span><button onclick="switchSurface('logout')" class="matte-btn-ghost px-3 py-1.5 rounded-xl text-xs cursor-pointer">Sign out</button></header>
+      <main class="p-6 flex-1">${pageBody()}</main>
+    </div>
+  </div>`;
 }
 render();
 setTimeout(dismissSplash, 1900);
