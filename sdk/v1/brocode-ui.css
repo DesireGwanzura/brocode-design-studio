@@ -1,7 +1,8 @@
 /* ============================================================================
-   BroCode Intellect — Unified Ecosystem Design System & <bc-icon> SDK (v2.0.0)
-   11 Surface Worlds · 7 Icon Packs · 6 Element Skins · 6 Button Styles · 5 Motions
-   One global style propagates across all 6 apps; each app retains its palette.
+   BroCode Intellect — Unified Ecosystem Design System & <bc-icon> SDK (v2.1.0)
+   11 Surface Worlds · 10 Icon Packs (incl. Interactive Live Emojis!) ·
+   5 Logo Styles · 6 Element Skins · 6 Button Styles · 5 Motions · Per-App Layouts
+   Zero AI Credits — 100% Deterministic CSS/SVG/JS Runtime
    ============================================================================ */
 :root {
   --bc-font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -51,16 +52,14 @@
   --bc-glow: rgba(197, 160, 89, 0.34);
 }
 
-/* ==================== FINISH & GLOW MODIFIERS (FROM PROTOTYPE 1) ==================== */
+/* ==================== FINISH & GLOW MODIFIERS ==================== */
 [data-bc-finish="deep-matte"] {
   --bc-surface-card: rgba(19, 21, 28, 0.95);
   --bc-surface-elevated: rgba(24, 27, 36, 0.98);
   --bc-rim-top: rgba(255, 255, 255, 0.035);
   --bc-blur: 12px;
 }
-[data-bc-glow="off"] {
-  --bc-glow-strength: 0;
-}
+[data-bc-glow="off"] { --bc-glow-strength: 0; }
 
 /* ==================== 11 SURFACE WORLDS ==================== */
 [data-bc-surface="anodized"] {
@@ -229,6 +228,56 @@
 [data-bc-motion="arcade"] { --bc-ease: steps(4, end);                     --bc-dur-fast: 110ms; --bc-dur-med: 180ms; }
 [data-bc-motion="calm"]   { --bc-ease: ease-out;                          --bc-dur-fast: 180ms; --bc-dur-med: 260ms; }
 
+/* ==================== HOST APP LIVE THEME BRIDGE ====================
+   When the SDK resolves eligible=true on ONE, GAIA, ApplyOS, LeadForge, or FX Engine,
+   it sets [data-bc-connected="true"] on <html>, propagating the Studio look cleanly
+   onto each app's native tokens while respecting app-specific layout profiles.
+   ==================================================================== */
+html[data-bc-connected="true"] {
+  --bg-canvas: var(--bc-bg-canvas);
+  --bg-surface: var(--bc-surface-card);
+  --bg-surface-elevated: var(--bc-surface-elevated);
+  --border-subtle: var(--bc-border-card);
+  --radius-lg: var(--bc-radius-lg);
+  --radius-md: var(--bc-radius-md);
+  --radius-sm: var(--bc-radius-sm);
+}
+html[data-bc-connected="true"] body {
+  background-color: var(--bc-bg-canvas);
+  transition: background-color 0.35s ease;
+}
+html[data-bc-connected="true"] .k-card,
+html[data-bc-connected="true"] .card,
+html[data-bc-connected="true"] .panel {
+  border-radius: var(--bc-radius-md);
+  border-width: var(--bc-border-width);
+  border-style: var(--bc-border-style);
+  box-shadow: var(--bc-shadow-card);
+}
+/* Per-app structural layout geometry helpers */
+[data-bc-layout="telemetry-cockpit"] .bc-stage-layout { grid-template-columns: 1fr 340px; }
+[data-bc-layout="ops-rail-split"] .bc-stage-layout    { grid-template-columns: 260px 1fr; }
+[data-bc-layout="kanban-wide"] .bc-stage-layout       { grid-template-columns: 1fr; }
+[data-bc-layout="dual-pane-match"] .bc-stage-layout   { grid-template-columns: 360px 1fr; }
+[data-bc-layout="quant-terminal"] .bc-stage-layout    { grid-template-columns: 1.45fr 320px; }
+[data-bc-layout="editorial-showcase"] .bc-stage-layout{ grid-template-columns: 1.2fr 0.9fr; }
+[data-bc-layout="command-rail"] .bc-stage-layout      { grid-template-columns: 300px 1fr; }
+[data-bc-layout="focus-zen"] .bc-stage-layout         { grid-template-columns: minmax(0, 920px); justify-content: center; }
+@media (max-width: 960px) { .bc-stage-layout { grid-template-columns: 1fr !important; } }
+
+/* Owner-only floating launcher pill on connected apps */
+.bc-owner-studio-fab {
+  position: fixed; left: 1rem; bottom: 1rem; z-index: 9990;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 12px; border-radius: 999px; text-decoration: none;
+  background: rgba(14, 16, 24, 0.92); color: #F6E2AE;
+  border: 1px solid rgba(197, 160, 89, 0.55);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65), 0 0 20px -6px rgba(197, 160, 89, 0.45);
+  font-family: var(--bc-font-body); font-size: 12px; font-weight: 700;
+  backdrop-filter: blur(12px); transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.bc-owner-studio-fab:hover { transform: translateY(-2px); border-color: #E6C987; }
+
 /* ==================== BASE SURFACE, ORBS & TYPOGRAPHY ==================== */
 .bc-theme-root {
   background-color: var(--bc-bg-canvas);
@@ -341,60 +390,42 @@
 .bc-btn-primary:hover { filter: brightness(1.07); transform: translateY(-1px); }
 .bc-btn-primary:active { transform: scale(0.96); }
 
-/* Button Style 2: Comic Hard-Offset */
 [data-bc-button="comic-hard"] .bc-btn-primary,
 [data-bc-element="comic-offset"] .bc-btn-primary,
-[data-bc-surface="cartoon"] .bc-btn-primary {
-  border: 2.5px solid #06060D;
-  box-shadow: 4px 4px 0 #06060D;
-}
+[data-bc-surface="cartoon"] .bc-btn-primary { border: 2.5px solid #06060D; box-shadow: 4px 4px 0 #06060D; }
 [data-bc-button="comic-hard"] .bc-btn-primary:hover,
 [data-bc-element="comic-offset"] .bc-btn-primary:hover,
-[data-bc-surface="cartoon"] .bc-btn-primary:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0 #06060D;
-}
+[data-bc-surface="cartoon"] .bc-btn-primary:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #06060D; }
 [data-bc-button="comic-hard"] .bc-btn-primary:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #06060D; }
 
-/* Button Style 3: Pill Capsule */
 [data-bc-button="pill-capsule"] .bc-btn-primary,
 [data-bc-button="pill-capsule"] .bc-btn-ghost { border-radius: 9999px; }
 
-/* Button Style 4: Neon Outline */
 [data-bc-button="neon-outline"] .bc-btn-primary {
   background: color-mix(in srgb, var(--bc-accent) 14%, rgba(9,10,15,0.85));
-  color: var(--bc-accent-2);
-  border: 1.5px solid var(--bc-accent);
+  color: var(--bc-accent-2); border: 1.5px solid var(--bc-accent);
   box-shadow: inset 0 0 14px color-mix(in srgb, var(--bc-accent) 26%, transparent), 0 0 22px -4px var(--bc-glow);
 }
 [data-bc-button="neon-outline"] .bc-btn-primary:hover {
   background: color-mix(in srgb, var(--bc-accent) 26%, rgba(9,10,15,0.9));
   box-shadow: inset 0 0 20px color-mix(in srgb, var(--bc-accent) 40%, transparent), 0 0 30px 0 var(--bc-glow);
 }
-
-/* Button Style 5: Beveled Metal Hardware */
 [data-bc-button="beveled-metal"] .bc-btn-primary {
   background: linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0.03)), var(--bc-surface-elevated);
-  color: var(--bc-accent-2);
-  border: 1.5px solid color-mix(in srgb, var(--bc-accent) 55%, rgba(255,255,255,0.16));
+  color: var(--bc-accent-2); border: 1.5px solid color-mix(in srgb, var(--bc-accent) 55%, rgba(255,255,255,0.16));
   box-shadow: inset 0 2px 0 rgba(255,255,255,0.16), inset 0 -2px 0 rgba(0,0,0,0.65), 0 8px 20px -8px rgba(0,0,0,0.9);
 }
-
-/* Button Style 6: Soft Translucent Glass */
 [data-bc-button="glass-soft"] .bc-btn-primary {
   background: color-mix(in srgb, var(--bc-accent) 24%, rgba(255,255,255,0.06));
-  color: #FFFFFF;
-  backdrop-filter: blur(16px);
+  color: #FFFFFF; backdrop-filter: blur(16px);
   border: 1px solid color-mix(in srgb, var(--bc-accent-2) 48%, rgba(255,255,255,0.18));
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 10px 26px -10px var(--bc-glow);
 }
-
 [data-bc-motion="bouncy"] .bc-btn-primary:hover { animation: bcRubberPop 0.48s var(--bc-ease); }
 
 .bc-btn-ghost {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
-  background: rgba(255,255,255,0.045);
-  border: var(--bc-border-width) var(--bc-border-style) rgba(255,255,255,0.095);
+  background: rgba(255,255,255,0.045); border: var(--bc-border-width) var(--bc-border-style) rgba(255,255,255,0.095);
   color: #E5E5EC; border-radius: var(--bc-radius-sm);
   transition: background var(--bc-dur-fast) ease, border-color var(--bc-dur-fast) ease, transform var(--bc-dur-fast) var(--bc-ease), border-radius 0.35s ease;
   cursor: pointer;
@@ -416,8 +447,7 @@
 [data-bc-surface="cartoon"] .bc-pill { border: 2px solid #06060D; box-shadow: 2px 2px 0 #06060D; }
 
 .bc-input {
-  background: var(--bc-surface-well);
-  border: var(--bc-border-width) var(--bc-border-style) rgba(255,255,255,0.09);
+  background: var(--bc-surface-well); border: var(--bc-border-width) var(--bc-border-style) rgba(255,255,255,0.09);
   border-radius: var(--bc-radius-sm); color: #F4F4F8;
   transition: border-color var(--bc-dur-fast) ease, box-shadow var(--bc-dur-fast) ease;
 }
@@ -427,47 +457,95 @@
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--bc-accent) 18%, transparent);
 }
 
-/* Matte Range Slider (Prototype 1) */
 input[type="range"].bc-slider {
-  -webkit-appearance: none; appearance: none;
-  height: 6px; border-radius: 999px;
+  -webkit-appearance: none; appearance: none; height: 6px; border-radius: 999px;
   background: rgba(255,255,255,0.10); outline: none;
 }
 input[type="range"].bc-slider::-webkit-slider-thumb {
-  -webkit-appearance: none; appearance: none;
-  width: 16px; height: 16px; border-radius: 999px;
+  -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 999px;
   background: var(--bc-accent-2); border: 2px solid #090A0F;
   box-shadow: 0 0 12px var(--bc-glow); cursor: pointer;
 }
 
-/* ==================== <bc-icon> WEB COMPONENT & 7 PACKS ==================== */
-bc-icon { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; }
+/* ==================== <bc-icon> WEB COMPONENT & 10 PACKS ==================== */
+bc-icon { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; position: relative; }
 .bc-icon-box {
   display: inline-flex; align-items: center; justify-content: center; position: relative; flex-shrink: 0;
   border-radius: var(--bc-radius-sm);
   transition: transform var(--bc-dur-fast) var(--bc-ease), border-color var(--bc-dur-fast) ease, box-shadow var(--bc-dur-fast) ease, border-radius 0.35s ease;
+  user-select: none;
 }
 .bc-icon-box svg { display: block; overflow: visible; }
 
-/* Pack 1 & 2: Signature 3D-Outline (Proto 1) & Adaptive 3D-Outline */
-.bc-pack-3d-outline-signature,
-.bc-pack-3d-outline {
+/* 5 Logo Styles modifier classes */
+[data-bc-logo="glass-medallion"] .bc-logo-box { border-radius: 999px !important; backdrop-filter: blur(18px); border: 1.5px solid color-mix(in srgb, var(--bc-accent-2) 55%, rgba(255,255,255,0.22)) !important; }
+[data-bc-logo="split-monogram"] .bc-logo-box  { border-radius: 10px 22px 10px 22px !important; }
+[data-bc-logo="neon-circuit"] .bc-logo-box    { box-shadow: 0 0 0 1px var(--bc-accent), 0 0 24px -2px var(--bc-glow) !important; }
+[data-bc-logo="live-totem"] .bc-logo-box      { border-radius: 18px !important; }
+
+/* Pack 1 & 2: Signature 3D-Outline & Adaptive 3D-Outline */
+.bc-pack-3d-outline-signature, .bc-pack-3d-outline {
   background: linear-gradient(160deg, rgba(255,255,255,0.065) 0%, rgba(255,255,255,0.015) 100%);
   border: 1px solid rgba(255,255,255,0.085);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.09),
-    0 8px 18px -8px rgba(0,0,0,0.78),
-    0 0 calc(20px * var(--bc-glow-mult) * var(--bc-glow-strength)) -6px var(--bc-icon-glow, var(--bc-glow));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.09), 0 8px 18px -8px rgba(0,0,0,0.78), 0 0 calc(20px * var(--bc-glow-mult) * var(--bc-glow-strength)) -6px var(--bc-icon-glow, var(--bc-glow));
 }
 .bc-pack-3d-outline-signature:hover, .group:hover .bc-pack-3d-outline-signature,
 .bc-pack-3d-outline:hover, .group:hover .bc-pack-3d-outline {
   transform: translateY(-2px) scale(1.06);
   border-color: color-mix(in srgb, var(--bc-icon-color, var(--bc-accent)) 55%, rgba(255,255,255,0.12));
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.14),
-    0 12px 24px -8px rgba(0,0,0,0.88),
-    0 0 calc(26px * var(--bc-glow-mult) * var(--bc-glow-strength)) -4px var(--bc-icon-glow, var(--bc-glow));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 12px 24px -8px rgba(0,0,0,0.88), 0 0 calc(26px * var(--bc-glow-mult) * var(--bc-glow-strength)) -4px var(--bc-icon-glow, var(--bc-glow));
 }
+
+/* Pack 3: INTERACTIVE LIVE EMOJI (NON-FACE OBJECTS + POP/HOVER/CLICK PHYSICS) */
+.bc-pack-live-emoji {
+  background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--bc-accent) 24%, rgba(255,255,255,0.10)), rgba(18,20,30,0.88));
+  border: 1px solid color-mix(in srgb, var(--bc-accent) 34%, rgba(255,255,255,0.14));
+  border-radius: 15px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 10px 22px -10px rgba(0,0,0,0.82), 0 0 calc(22px * var(--bc-glow-strength)) -8px var(--bc-glow);
+  cursor: pointer;
+}
+.bc-emoji-glyph {
+  display: inline-block; line-height: 1; transform-origin: center center;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45));
+  animation: bcEmojiPop 0.52s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  transition: transform 0.22s var(--bc-ease), filter 0.22s ease;
+}
+/* Bespoke hover action per emoji object category */
+.bc-pack-live-emoji:hover, .group:hover .bc-pack-live-emoji {
+  border-color: var(--bc-accent-2);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 14px 28px -8px rgba(0,0,0,0.9), 0 0 28px -4px var(--bc-glow);
+}
+.bc-pack-live-emoji:hover .bc-emoji-glyph[data-fx="launch"], .group:hover .bc-emoji-glyph[data-fx="launch"] { animation: bcEmojiLaunch 0.62s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.bc-pack-live-emoji:hover .bc-emoji-glyph[data-fx="spin"],   .group:hover .bc-emoji-glyph[data-fx="spin"]   { animation: bcEmojiSpin 0.72s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.bc-pack-live-emoji:hover .bc-emoji-glyph[data-fx="ring"],   .group:hover .bc-emoji-glyph[data-fx="ring"]   { animation: bcEmojiRing 0.58s ease-in-out both; }
+.bc-pack-live-emoji:hover .bc-emoji-glyph[data-fx="flip"],   .group:hover .bc-emoji-glyph[data-fx="flip"]   { animation: bcEmojiFlip 0.62s ease-in-out both; }
+.bc-pack-live-emoji:hover .bc-emoji-glyph[data-fx="zap"],    .group:hover .bc-emoji-glyph[data-fx="zap"]    { animation: bcEmojiZap 0.45s ease-in-out both; }
+.bc-pack-live-emoji:hover .bc-emoji-glyph[data-fx="pulse"],  .group:hover .bc-emoji-glyph[data-fx="pulse"]  { animation: bcEmojiPulse 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.bc-pack-live-emoji:hover .bc-emoji-glyph[data-fx="bounce"], .group:hover .bc-emoji-glyph[data-fx="bounce"] { animation: bcCartoonSquash 0.54s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.bc-pack-live-emoji:hover .bc-emoji-glyph[data-fx="gleam"],  .group:hover .bc-emoji-glyph[data-fx="gleam"]  { animation: bcEmojiGleam 0.6s ease-in-out both; }
+
+/* Click particle burst sparks */
+.bc-particle {
+  position: fixed; pointer-events: none; z-index: 99999; font-size: 13px; line-height: 1;
+  animation: bcParticleFly 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Pack 4: Glass Prism */
+.bc-pack-glass-prism {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--bc-accent) 26%, rgba(255,255,255,0.16)), rgba(255,255,255,0.04));
+  backdrop-filter: blur(18px) saturate(180%); -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255,255,255,0.22);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.35), 0 10px 24px -10px rgba(0,0,0,0.8), 0 0 22px -6px var(--bc-glow);
+}
+.bc-pack-glass-prism:hover, .group:hover .bc-pack-glass-prism { transform: translateY(-2px) rotate(-3deg) scale(1.07); border-color: var(--bc-accent-2); }
+
+/* Pack 5: Monoline Brushed Gold */
+.bc-pack-monoline-gold {
+  background: linear-gradient(160deg, #1E1F24, #141519);
+  border: 1px solid color-mix(in srgb, #C5A059 42%, rgba(255,255,255,0.08));
+  box-shadow: inset 0 1px 0 rgba(230,201,135,0.18), 0 8px 18px -8px rgba(0,0,0,0.85);
+}
+.bc-pack-monoline-gold:hover, .group:hover .bc-pack-monoline-gold { transform: translateY(-2px); border-color: #E6C987; box-shadow: 0 0 20px -4px rgba(197,160,89,0.55); }
 
 .bc-pack-cartoon {
   background: linear-gradient(160deg, color-mix(in srgb, var(--bc-accent) 34%, #2B264F), #1B1836);
@@ -512,6 +590,17 @@ bc-icon { display: inline-flex; align-items: center; justify-content: center; ve
 @keyframes bcStrokeDraw    { from{stroke-dashoffset:70} to{stroke-dashoffset:0} }
 @keyframes bcBurstSpin     { 0%{transform:scale(1) rotate(0)} 35%{transform:scale(1.24) rotate(-12deg)} 70%{transform:scale(0.92) rotate(10deg)} 100%{transform:scale(1) rotate(0)} }
 
+/* Live Emoji Keyframes */
+@keyframes bcEmojiPop    { 0%{opacity:0;transform:scale(0.35) rotate(-16deg)} 65%{opacity:1;transform:scale(1.18) rotate(6deg)} 100%{opacity:1;transform:scale(1) rotate(0)} }
+@keyframes bcEmojiLaunch { 0%{transform:translate(0,0) scale(1)} 20%{transform:translate(-1px,2px) scale(0.92)} 55%{transform:translate(3px,-7px) scale(1.22) rotate(6deg)} 100%{transform:translate(0,0) scale(1.08)} }
+@keyframes bcEmojiSpin   { 0%{transform:rotate(0) scale(1)} 55%{transform:rotate(210deg) scale(1.18)} 100%{transform:rotate(360deg) scale(1.06)} }
+@keyframes bcEmojiRing   { 0%,100%{transform:rotate(0)} 15%{transform:rotate(20deg) scale(1.15)} 35%{transform:rotate(-18deg) scale(1.15)} 55%{transform:rotate(14deg)} 75%{transform:rotate(-10deg)} }
+@keyframes bcEmojiFlip   { 0%{transform:perspective(220px) rotateY(0) scale(1)} 50%{transform:perspective(220px) rotateY(180deg) scale(1.2)} 100%{transform:perspective(220px) rotateY(360deg) scale(1.05)} }
+@keyframes bcEmojiZap    { 0%,100%{transform:scale(1);filter:brightness(1)} 25%{transform:scale(1.25) rotate(-8deg);filter:brightness(1.6) drop-shadow(0 0 10px var(--bc-accent-2))} 55%{transform:scale(0.96) rotate(8deg);filter:brightness(1.25)} 80%{transform:scale(1.14);filter:brightness(1.45)} }
+@keyframes bcEmojiPulse  { 0%{transform:scale(1)} 40%{transform:scale(1.26)} 70%{transform:scale(0.94)} 100%{transform:scale(1.08)} }
+@keyframes bcEmojiGleam  { 0%{transform:scale(1) rotate(0);filter:brightness(1)} 50%{transform:scale(1.2) rotate(-6deg);filter:brightness(1.55) drop-shadow(0 0 12px var(--bc-accent-2))} 100%{transform:scale(1.06) rotate(0);filter:brightness(1.1)} }
+@keyframes bcParticleFly { 0%{opacity:1;transform:translate(0,0) scale(0.7) rotate(0)} 100%{opacity:0;transform:translate(var(--px,0px), var(--py,-32px)) scale(1.15) rotate(140deg)} }
+
 .bc-anim-stagger { animation: bcStaggerIn 0.42s var(--bc-ease) both; }
 .bc-anim-pulse   { animation: bcPulseGlow 2.8s ease-in-out infinite; }
 .bc-anim-burst   { animation: bcBurstSpin 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) !important; }
@@ -519,11 +608,7 @@ bc-icon { display: inline-flex; align-items: center; justify-content: center; ve
 [data-bc-idle="true"] .bc-idle-target { animation: bcFloatIdle 3.2s ease-in-out infinite; }
 [data-bc-idle="true"][data-bc-icon="cartoon"] .bc-idle-target { animation: bcCartoonBob 2.5s ease-in-out infinite; }
 [data-bc-idle="true"][data-bc-icon="pixel"] .bc-idle-target { animation: bcPixelHop 1.1s steps(2, end) infinite; }
-
-::-webkit-scrollbar { width: 7px; height: 7px; }
-::-webkit-scrollbar-track { background: #07080B; }
-::-webkit-scrollbar-thumb { background: #232634; border-radius: 999px; }
-::-webkit-scrollbar-thumb:hover { background: var(--bc-accent); }
+[data-bc-idle="true"][data-bc-icon="live-emoji"] .bc-idle-target { animation: bcCartoonBob 2.8s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }

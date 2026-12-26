@@ -2,11 +2,21 @@
   "preset_name": "Original Matte Velvet ★",
   "surface": "velvet",
   "icon_pack": "3d-outline-signature",
+  "logo_style": "emblem-badge",
   "element_skin": "matte-float",
   "button_style": "matte-tactile",
   "motion": "spring",
+  "layout_combo": "ecosystem-signature",
   "finish": "satin",
   "glow": "on",
   "orbs": "on",
-  "idle_motion": false
+  "idle_motion": false,
+  "app_layouts": {
+    "studio": "editorial-showcase",
+    "one": "ops-rail-split",
+    "gaia": "telemetry-cockpit",
+    "leadforge": "kanban-wide",
+    "applyos": "dual-pane-match",
+    "fxengine": "quant-terminal"
+  }
 }
