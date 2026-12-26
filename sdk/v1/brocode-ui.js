@@ -37,7 +37,7 @@
      ========================================================================== */
   const ICON_CATALOG = [
     // Brand & Apps (8)
-    { id: 'brandCube',   label: 'BroCode Cube',   cat: 'Brand & Apps' },
+    { id: 'brandCube',   label: 'BroCode Emblem', cat: 'Brand & Apps' },
     { id: 'studio',      label: 'Studio Diamond', cat: 'Brand & Apps' },
     { id: 'one',         label: 'ONE Stack',      cat: 'Brand & Apps' },
     { id: 'gaia',        label: 'GAIA Orb',       cat: 'Brand & Apps' },
@@ -87,7 +87,7 @@
   ];
 
   const SHAPES_32 = {
-    brandCube:   { back: '<path d="M16 4L27 10.2V21.8L16 28L5 21.8V10.2L16 4Z"/>', front: '<path d="M16 16L27 10.2M16 16L5 10.2M16 16V28"/><circle cx="16" cy="16" r="2.2"/>' },
+    brandCube:   { back: '<path d="M5 14.1V9.6L16 3.3L27 9.6V14.1M5 17.9V22.4L16 28.7L27 22.4V17.9"/>', front: '<path d="M12.2 10.6Q7.8 12.2 5 16Q7.8 19.8 12.2 21.4M19.8 10.6Q24.2 12.2 27 16Q24.2 19.8 19.8 21.4M17.9 11.05A5.3 5.3 0 0 0 12.5 20.05M14.1 20.95A5.3 5.3 0 0 0 19.5 11.95M20.3 8.5L17.2 13.9M14.8 18.1L11.7 23.5"/><circle cx="16" cy="16" r="1.45" fill="currentColor"/>' },
     studio:      { back: '<path d="M16 4L27 11L16 28L5 11L16 4Z"/>', front: '<path d="M5 11H27M16 4L11.5 11L16 28L20.5 11L16 4Z"/>' },
     one:         { back: '<path d="M16 5L27 11L16 17L5 11L16 5Z"/>', front: '<path d="M5 16.5L16 22.5L27 16.5M5 21.5L16 27.5L27 21.5"/>' },
     gaia:        { back: '<circle cx="16" cy="16" r="10.5"/>', front: '<ellipse cx="16" cy="16" rx="10.5" ry="4.5"/><circle cx="16" cy="16" r="2.7"/>' },
@@ -139,6 +139,19 @@
   function buildSignature3dSvg(name, c1, c2, size) {
     const gid = 'gsig_' + name + '_' + Math.random().toString(36).slice(2, 6);
     const s = SHAPES_32[name] || SHAPES_32.layers;
+    // Official BroCode Intellect Emblem (Open Hex + Curved <> + Split Aperture + Core Dot)
+    if (name === 'brandCube') {
+      return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 32 32" fill="none">' +
+        '<defs><linearGradient id="' + gid + '" x1="4" y1="3" x2="28" y2="29" gradientUnits="userSpaceOnUse">' +
+        '<stop offset="0%" stop-color="' + c2 + '" stop-opacity="0.38"/>' +
+        '<stop offset="100%" stop-color="' + c1 + '" stop-opacity="0.08"/></linearGradient></defs>' +
+        '<path d="M16 3.3L27 9.6V22.4L16 28.7L5 22.4V9.6Z" fill="url(#' + gid + ')"/>' +
+        '<path d="M5 14.1V9.6L16 3.3L27 9.6V14.1M5 17.9V22.4L16 28.7L27 22.4V17.9" stroke="' + c2 + '" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M12.2 10.6Q7.8 12.2 5 16Q7.8 19.8 12.2 21.4M19.8 10.6Q24.2 12.2 27 16Q24.2 19.8 19.8 21.4" stroke="#FAF6E8" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.95"/>' +
+        '<path d="M17.9 11.05A5.3 5.3 0 0 0 12.5 20.05M14.1 20.95A5.3 5.3 0 0 0 19.5 11.95" stroke="' + c2 + '" stroke-width="1.5" stroke-linecap="round"/>' +
+        '<path d="M20.3 8.5L17.2 13.9M14.8 18.1L11.7 23.5" stroke="#FAF6E8" stroke-width="1.6" stroke-linecap="round"/>' +
+        '<circle cx="16" cy="16" r="1.5" fill="#FAF6E8"/></svg>';
+    }
     // Exact Prototype 1 signature multi-tone treatment for tokens orb & brand cube
     if (name === 'tokens') {
       return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 32 32" fill="none">' +
