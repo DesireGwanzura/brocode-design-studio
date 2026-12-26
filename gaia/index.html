@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GAIA — Complete Operational Intelligence UI (Matte Glass v2)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-canvas: #090A0F;
+      --surface-matte: rgba(20, 22, 30, 0.78);
+      --surface-matte-elevated: rgba(25, 28, 38, 0.86);
+      --surface-well: rgba(11, 13, 19, 0.78);
+      --border-matte: rgba(255, 255, 255, 0.075);
+      --border-matte-hover: rgba(255, 255, 255, 0.14);
+      --rim-top: rgba(255, 255, 255, 0.055);
+      --app-accent: #10B981;
+      --app-accent-2: #6EE7B7;
+      --app-glow: rgba(16, 185, 129, 0.34);
+      --app-glow-soft: rgba(16, 185, 129, 0.12);
+      --glow-strength: 1;
+    }
+
+    body.deep-matte {
+      --surface-matte: rgba(17, 19, 26, 0.94);
+      --surface-matte-elevated: rgba(23, 26, 35, 0.97);
+      --rim-top: rgba(255, 255, 255, 0.035);
+    }
+
+    body.glow-off { --glow-strength: 0; }
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-canvas);
+      color: #EFEFF3;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .matte-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      pointer-events: none;
+      background:
+        radial-gradient(680px circle at 12% 10%, color-mix(in srgb, var(--app-accent) 16%, transparent), transparent 62%),
+        radial-gradient(580px circle at 88% 84%, color-mix(in srgb, var(--app-accent-2) 11%, transparent), transparent 64%),
+        #090A0F;
+      transition: background 0.5s ease;
+    }
+
+    .matte-grain {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      opacity: 0.038;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(110px);
+      pointer-events: none;
+      z-index: -2;
+      opacity: calc(0.24 * var(--glow-strength));
+      background: var(--app-accent);
+      animation: driftMatte 22s ease-in-out infinite alternate;
+    }
+    .ambient-orb-1 { width: 420px; height: 420px; top: -140px; right: -80px; }
+    .ambient-orb-2 { width: 340px; height: 340px; bottom: -100px; left: 16%; animation-delay: -9s; opacity: calc(0.16 * var(--glow-strength)); }
+
+    @keyframes driftMatte {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(24px, 30px, 0) scale(1.07); }
+    }
+
+    .matte-glass {
+      position: relative;
+      background: var(--surface-matte);
+      backdrop-filter: blur(22px) saturate(135%);
+      -webkit-backdrop-filter: blur(22px) saturate(135%);
+      border: 1px solid var(--border-matte);
+      box-shadow:
+        inset 0 1px 0 0 var(--rim-top),
+        0 18px 42px -18px rgba(0, 0, 0, 0.84),
+        0 0 calc(34px * var(--glow-strength)) -16px var(--app-glow);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.3s ease;
+    }
+
+    .matte-glass-hover:hover {
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--app-accent) 38%, rgba(255, 255, 255, 0.1));
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+        0 24px 52px -18px rgba(0, 0, 0, 0.92),
+        0 0 calc(42px * var(--glow-strength)) -12px var(--app-glow);
+    }
+
+    .matte-well {
+      background: var(--surface-well);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .matte-btn-accent {
+      background: linear-gradient(180deg, color-mix(in srgb, var(--app-accent) 92%, white 8%), var(--app-accent));
+      color: #06140E;
+      font-weight: 600;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 24px -10px var(--app-glow);
+      transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.22s ease;
+    }
+    .matte-btn-accent:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .matte-btn-accent:active { transform: scale(0.97); }
+
+    .matte-btn-ghost {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.095);
+      color: #E4E4EA;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+    .matte-btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.085);
+      border-color: color-mix(in srgb, var(--app-accent) 44%, rgba(255, 255, 255, 0.12));
+    }
+
+    .icon-3d-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.015) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.085);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.09),
+        0 8px 18px -8px rgba(0, 0, 0, 0.78),
+        0 0 calc(18px * var(--glow-strength)) -6px var(--app-glow);
+      flex-shrink: 0;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .nav-item-3d {
+      border: 1px solid transparent;
+      transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.22s ease;
+    }
+    .nav-item-3d:hover { background: rgba(255, 255, 255, 0.04); }
+    .nav-item-3d.active {
+      background: linear-gradient(90deg, color-mix(in srgb, var(--app-accent) 15%, rgba(255,255,255,0.02)) 0%, rgba(255,255,255,0.02) 100%);
+      border-color: color-mix(in srgb, var(--app-accent) 36%, rgba(255,255,255,0.06));
+      box-shadow: 0 0 calc(22px * var(--glow-strength)) -12px var(--app-glow);
+    }
+    .nav-item-3d:hover .icon-3d-wrap, .nav-item-3d.active .icon-3d-wrap {
+      transform: translateY(-1px) scale(1.04);
+      border-color: color-mix(in srgb, var(--app-accent) 52%, rgba(255,255,255,0.12));
+    }
+
+    .accent-pill {
+      background: color-mix(in srgb, var(--app-accent) 14%, rgba(16,18,24,0.68));
+      border: 1px solid color-mix(in srgb, var(--app-accent) 36%, transparent);
+      color: var(--app-accent-2);
+    }
+
+    /* GAIA Eye Spin -> Emerald Glow Boot Animation */
+    @keyframes gaiaRingSpin {
+      0%   { transform: rotate(0deg); }
+      56%  { transform: rotate(360deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes gaiaCoreBloom {
+      0%, 52% { transform: scale(1); filter: drop-shadow(0 0 3px #10B981); }
+      74%     { transform: scale(1.26); filter: drop-shadow(0 0 16px #6EE7B7) drop-shadow(0 0 30px #10B981); }
+      100%    { transform: scale(1); filter: drop-shadow(0 0 5px #10B981); }
+    }
+    .gaia-spin-ring { transform-origin: 32px 32px; animation: gaiaRingSpin 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+    .gaia-glow-core { transform-origin: 32px 32px; animation: gaiaCoreBloom 2.4s ease-in-out infinite; }
+
+    @keyframes viewEnter {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .view-enter { animation: viewEnter 0.25s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(16,185,129,0.45); }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-100">
+  <div class="matte-backdrop"></div>
+  <div class="matte-grain"></div>
+  <div class="ambient-orb ambient-orb-1"></div>
+  <div class="ambient-orb ambient-orb-2"></div>
+
+  <!-- 1. GAIA Eye Spin -> Emerald Glow Boot Splash -->
+  <div id="boot-splash" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#090A0F]/95 backdrop-blur-xl transition-opacity duration-500">
+    <div class="matte-glass rounded-3xl p-8 flex flex-col items-center gap-5 border border-emerald-400/30">
+      <div class="w-24 h-24 rounded-2xl matte-well flex items-center justify-center border border-emerald-400/25 shadow-[0_0_40px_-8px_rgba(16,185,129,0.55)]">
+        <svg width="68" height="68" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <radialGradient id="gaiaSplashG" cx="40%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#6EE7B7" stop-opacity="0.52" />
+              <stop offset="100%" stop-color="#10B981" stop-opacity="0.08" />
+            </radialGradient>
+          </defs>
+          <circle cx="32" cy="32" r="20" fill="url(#gaiaSplashG)" stroke="#34D399" stroke-width="2.2" />
+          <g class="gaia-spin-ring">
+            <ellipse cx="32" cy="32" rx="20" ry="8.5" stroke="#A7F3D0" stroke-width="2.2" />
+            <circle cx="52" cy="32" r="2.5" fill="#ECFDF5" />
+          </g>
+          <circle class="gaia-glow-core" cx="32" cy="32" r="5.5" fill="#ECFDF5" stroke="#10B981" stroke-width="2" />
+        </svg>
+      </div>
+      <div class="text-center">
+        <div class="text-sm font-semibold tracking-[0.22em] uppercase text-emerald-300">GAIA Oversight Engine</div>
+        <div id="boot-stage-text" class="text-xs font-mono text-zinc-400 mt-1.5">Spinning orbital telemetry ring…</div>
+      </div>
+      <div class="w-56 h-1.5 rounded-full bg-white/5 overflow-hidden">
+        <div id="boot-bar" class="h-full bg-gradient-to-r from-emerald-500 to-emerald-200 transition-all duration-300" style="width: 18%"></div>
+      </div>
+      <button onclick="dismissSplash()" class="text-xs text-zinc-400 hover:text-emerald-300 transition cursor-pointer">Skip intro →</button>
+    </div>
+  </div>
+
+  <!-- Surface Switcher Ribbon (lets user jump between Public, Auth, Console, Logout, Blocked) -->
+  <div class="sticky top-0 z-40 border-b border-white/10 bg-[#090A0F]/85 backdrop-blur-xl">
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-5 h-11 flex items-center justify-between gap-2 overflow-x-auto">
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#10B981]"></span>
+        <span class="text-xs font-semibold tracking-wide text-zinc-200">GAIA Full UI · <span class="text-emerald-300 font-mono">branch: gaia</span></span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0 text-xs">
+        <button onclick="switchSurface('console')" id="surf-console" class="surf-btn px-2.5 py-1 rounded-lg font-medium transition cursor-pointer">Console (12 pages)</button>
+        <button onclick="switchSurface('landing')" id="surf-landing" class="surf-btn px-2.5 py-1 rounded-lg font-medium transition cursor-pointer">Public Landing</button>
+        <button onclick="switchSurface('auth')" id="surf-auth" class="surf-btn px-2.5 py-1 rounded-lg font-medium transition cursor-pointer">Split Auth</button>
+        <button onclick="switchSurface('logout')" id="surf-logout" class="surf-btn px-2.5 py-1 rounded-lg font-medium transition cursor-pointer">Logout</button>
+        <button onclick="switchSurface('blocked')" id="surf-blocked" class="surf-btn px-2.5 py-1 rounded-lg font-medium transition cursor-pointer">Blocked</button>
+        <button onclick="replaySplash()" class="px-2.5 py-1 rounded-lg matte-btn-ghost text-emerald-300 text-xs cursor-pointer">Replay Eye Loader</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP ROOT -->
+  <div id="app-root"></div>
+
+  <!-- Command Palette Modal (Cmd+K) -->
+  <div id="cmd-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-start justify-center pt-20 px-4" onclick="if(event.target===this) closeCmd()">
+    <div class="matte-glass w-full max-w-xl rounded-2xl overflow-hidden border border-emerald-400/25">
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-white/10">
+        <span id="cmd-icon"></span>
+        <input id="cmd-input" type="text" placeholder="Jump to page, rule, incident, or action…" class="w-full bg-transparent text-sm text-zinc-100 placeholder-zinc-500 outline-none" oninput="renderCmdList(this.value)" />
+        <kbd class="px-2 py-0.5 text-[11px] font-mono rounded bg-white/10 text-zinc-400">ESC</kbd>
+      </div>
+      <div id="cmd-list" class="max-h-80 overflow-y-auto p-2 space-y-1"></div>
+    </div>
+  </div>
+
+  <!-- Call Modal (Team Voice/Video War-Room) -->
+  <div id="call-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="matte-glass w-full max-w-lg rounded-3xl p-6 border border-emerald-400/30 text-center space-y-5">
+      <div class="flex items-center justify-between">
+        <span class="accent-pill px-2.5 py-1 rounded-full text-xs font-mono">ENCRYPTED WAR-ROOM CALL</span>
+        <span id="call-timer" class="font-mono text-xs text-emerald-300">00:00</span>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="matte-well rounded-2xl p-5 flex flex-col items-center gap-2">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-lg font-bold text-emerald-200">DG</div>
+          <div class="text-sm font-semibold">Desire Gwanzura</div>
+          <div class="text-[11px] text-emerald-300 font-mono">Host · Speaking</div>
+        </div>
+        <div class="matte-well rounded-2xl p-5 flex flex-col items-center gap-2">
+          <div class="w-14 h-14 rounded-2xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-lg font-bold text-sky-200">TM</div>
+          <div class="text-sm font-semibold">Thabo Mokoena</div>
+          <div class="text-[11px] text-zinc-400 font-mono">On-call SRE · Connected</div>
+        </div>
+      </div>
+      <div class="flex items-center justify-center gap-3 pt-2">
+        <button id="btn-mute" onclick="toggleCallFlag('muted')" class="matte-btn-ghost px-4 py-2 rounded-xl text-xs font-medium cursor-pointer">Mic: On</button>
+        <button id="btn-cam" onclick="toggleCallFlag('cam')" class="matte-btn-ghost px-4 py-2 rounded-xl text-xs font-medium cursor-pointer">Video: On</button>
+        <button onclick="endCall()" class="px-5 py-2 rounded-xl bg-rose-500/90 hover:bg-rose-500 text-white text-xs font-semibold cursor-pointer">Leave Call</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden matte-glass px-4 py-2.5 rounded-xl border border-emerald-400/35 text-xs font-medium text-emerald-200 shadow-2xl"></div>
+
+<script>
+// === 3D-OUTLINE SVG ICON LIBRARY (ZERO RAW EMOJIS) ===
+const ICONS = {
+  gaia: `<svg width="19" height="19" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10.5" fill="rgba(16,185,129,0.24)" stroke="#34D399" stroke-width="1.75"/><ellipse cx="16" cy="16" rx="10.5" ry="4.5" stroke="#A7F3D0" stroke-width="1.35"/><circle cx="16" cy="16" r="2.7" fill="#ECFDF5" stroke="#10B981" stroke-width="1.2"/></svg>`,
+  overview: `<svg width="19" height="19" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10.5" fill="rgba(16,185,129,0.24)" stroke="#34D399" stroke-width="1.75"/><ellipse cx="16" cy="16" rx="10.5" ry="4.5" stroke="#A7F3D0" stroke-width="1.35"/><circle cx="16" cy="16" r="2.7" fill="#ECFDF5" stroke="#10B981" stroke-width="1.2"/></svg>`,
+  journeys: `<svg width="19" height="19" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10.5" fill="rgba(56,189,248,0.22)" stroke="#38BDF8" stroke-width="1.75"/><path d="M21 11L18.2 18.2L11 21L13.8 13.8L21 11Z" fill="rgba(224,242,254,0.34)" stroke="#E0F2FE" stroke-width="1.5" stroke-linejoin="round"/></svg>`,
+  incidents: `<svg width="19" height="19" viewBox="0 0 32 32" fill="none"><path d="M16 5.5L27 24.5H5L16 5.5Z" fill="rgba(248,113,113,0.26)" stroke="#FCA5A5" stroke-width="1.75" stroke-linejoin="round"/><path d="M16 12.5V18" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round"/><circle cx="16" cy="21.5" r="1.3" fill="#FFFFFF"/></svg>`,
+  rules: `<svg width="19" height="19" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="9.5" fill="rgba(245,158,11,0.2)" stroke="#FBBF24" stroke-width="1.75" stroke-dasharray="4 3"/><circle cx="16" cy="16" r="4" fill="rgba(254,243,199,0.28)" stroke="#FEF3C7" stroke-width="1.6"/></svg>`,
+  sources: `<svg width="19" height="19" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="3" fill="#6EE7B7"/><path d="M11.5 11.5A6.5 6.5 0 0 0 11.5 20.5M20.5 11.5A6.5 6.5 0 0 1 20.5 20.5M8 8A11.3 11.3 0 0 0 8 24M24 8A11.3 11.3 0 0 1 24 24" stroke="#34D399" stroke-width="1.7" stroke-linecap="round"/></svg>`,
+  webhooks: `<svg width="19" height="19" viewBox="0 0 32 32" fill="none"><path d="M13 19L19 13M10.5 15.5L8.5 17.5A4.2 4.2 0 1 0 14.5 23.5L16.5 21.5M21.5 16.5L23.5 14.5A4.2 4.2 0 1 0 17.5 8.5L15.5 10.5" stroke="#C4B5FD" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+  explorer: `<svg width="19" height="19" viewBox="0 0 32 32" fill="none"><circle cx="14.5" cy="14.5" r="7.5" fill="rgba(16,185,129,0.22)" stroke="#6EE7B7" stroke-width="1.75"/><path d="M20.2 20.2L26 26" stroke="#ECFDF5" stroke-width="2" stroke-linecap="round"/></svg>`,
+  chat: `<svg width="19" height="19" viewBox="0 0 32 32" fill="none"><path d="M6 8.5C6 6.8 7.3 5.5 9 5.5H23C24.7 5.5 26 6.8 26 8.5V19.5C26 21.2 24.7 22.5 23 22.5H13.5L8 27V22.5H9C7.3 22.5 6 21.2 6 19.5V8.5Z" fill="rgba(139,92,246,0.25)" stroke="#C4B5FD" stroke-width="1.75" stroke-linejoin="round"/><circle cx="12" cy="14" r="1.4" fill="#FFF"/><circle cx="16" cy="14" r="1.4" fill="#FFF"/><circle cx="20" cy="14" r="1.4" fill="#FFF"/></svg>`,
+  docs: `<svg width="19" height="19" viewBox="0 0 32 32" fill="none"><path d="M8 5.5H19L24.5 11V26.5H8V5.5Z" fill="rgba(16,185,129,0.22)" stroke="#6EE7B7" stroke-width="1.75" stroke-linejoin="round"/><path d="M18.5 5.5V11.5H24.5M12 16H20M12 20.5H18" stroke="#ECFDF5" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+  billing: `<svg width="19" height="19" viewBox="0 0 32 32" fill="none"><rect x="4.5" y="7.5" width="23" height="17" rx="4.5" fill="rgba(197,160,89,0.24)" stroke="#E6C987" stroke-width="1.75"/><path d="M4.5 13H27.5M9 19H14" stroke="#FAF0CA" stroke-width="1.65" stroke-linecap="round"/></svg>`,
+  account: `<svg width="19" height="19" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="11.5" r="4.8" fill="rgba(110,231,183,0.24)" stroke="#6EE7B7" stroke-width="1.75"/><path d="M7.5 25.5C7.5 21.2 11.2 18.5 16 18.5C20.8 18.5 24.5 21.2 24.5 25.5" stroke="#6EE7B7" stroke-width="1.75" stroke-linecap="round"/></svg>`,
+  owner: `<svg width="19" height="19" viewBox="0 0 32 32" fill="none"><path d="M5.5 22.5L8 10.5L13.5 15.5L16 8.5L18.5 15.5L24 10.5L26.5 22.5H5.5Z" fill="rgba(230,201,135,0.28)" stroke="#E6C987" stroke-width="1.75" stroke-linejoin="round"/><path d="M6 25.5H26" stroke="#FAF0CA" stroke-width="1.7" stroke-linecap="round"/></svg>`,
+  drive: `<svg width="19" height="19" viewBox="0 0 32 32" fill="none"><path d="M16 4L26 8V15.5C26 21.8 21.8 26.2 16 28C10.2 26.2 6 21.8 6 15.5V8L16 4Z" fill="rgba(230,201,135,0.24)" stroke="#E6C987" stroke-width="1.75" stroke-linejoin="round"/><path d="M12.5 16L15 18.5L20 13.5" stroke="#FAF0CA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  brain: `<svg width="19" height="19" viewBox="0 0 32 32" fill="none"><path d="M16 4.5L19 13L27.5 16L19 19L16 27.5L13 19L4.5 16L13 13L16 4.5Z" fill="rgba(110,231,183,0.28)" stroke="#6EE7B7" stroke-width="1.7" stroke-linejoin="round"/></svg>`,
+  one: `<svg width="19" height="19" viewBox="0 0 32 32" fill="none"><path d="M16 5L27 11L16 17L5 11L16 5Z" fill="rgba(196,181,253,0.34)" stroke="#C4B5FD" stroke-width="1.7" stroke-linejoin="round"/><path d="M5 16.5L16 22.5L27 16.5" stroke="#A78BFA" stroke-width="1.7" stroke-linecap="round"/><path d="M5 21.5L16 27.5L27 21.5" stroke="#E6C987" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+  leadforge: `<svg width="19" height="19" viewBox="0 0 32 32" fill="none"><path d="M17.5 4.5C21.5 8.5 23 12.5 23 17C23 21.8 19.6 26.5 16 27.5C12.4 26.5 9 21.8 9 17C9 14.5 9.8 12.2 11.2 10.3C11.6 12.3 13 13.5 14 13.5C14 9.5 15.6 6.5 17.5 4.5Z" fill="rgba(91,140,255,0.28)" stroke="#93C5FD" stroke-width="1.7" stroke-linejoin="round"/><path d="M16 23.5C17.8 22.8 19 21 19 19C19 17.4 18 16 16.7 15.2C16.3 17 15.2 17.8 14.3 17.8C13.5 18.8 13.2 19.8 13.4 21C13.8 22.4 14.8 23.2 16 23.5Z" fill="rgba(230,201,135,0.52)" stroke="#FAF0CA" stroke-width="1.2"/></svg>`,
+  applyos: `<svg width="19" height="19" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10.5" fill="rgba(56,189,248,0.25)" stroke="#38BDF8" stroke-width="1.75"/><circle cx="16" cy="16" r="5.5" stroke="#BAE6FD" stroke-width="1.4" stroke-dasharray="2.5 2.5"/><path d="M16 16L22.5 9.5M22.5 9.5H18.5M22.5 9.5V13.5" stroke="#E0F2FE" stroke-width="1.65" stroke-linecap="round"/></svg>`,
+  fxengine: `<svg width="19" height="19" viewBox="0 0 32 32" fill="none"><rect x="4.5" y="6.5" width="23" height="19" rx="5.5" fill="rgba(245,158,11,0.22)" stroke="#FBBF24" stroke-width="1.75"/><path d="M9.5 19.5L13.5 14.5L17.2 17L22.5 11.5" stroke="#FEF3C7" stroke-width="1.75" stroke-linecap="round"/><circle cx="22.5" cy="11.5" r="1.7" fill="#FEF3C7"/></svg>`,
+  bolt: `<svg width="19" height="19" viewBox="0 0 32 32" fill="none"><path d="M17.5 4L7.5 17.5H15.5L14 28L24.5 14.5H16.5L17.5 4Z" fill="rgba(16,185,129,0.26)" stroke="#6EE7B7" stroke-width="1.7" stroke-linejoin="round"/></svg>`
+};
+
+function icon3d(name, size = 'md') {
+  const cls = size === 'sm' ? 'w-7 h-7 rounded-lg' : size === 'lg' ? 'w-11 h-11 rounded-2xl' : 'w-9 h-9 rounded-xl';
+  return `<span class="icon-3d-wrap ${cls}">${ICONS[name] || ICONS.gaia}</span>`;
+}
+
+// === FULL APPLICATION STATE ===
+const STATE = {
+  surface: 'console', // console | landing | auth | logout | blocked
+  page: 'overview',
+  mobileNavOpen: false,
+  billingInterval: 'monthly',
+  authTab: 'signin',
+  authOtpSent: false,
+  selectedIncidentId: 'inc_904',
+  incidentFilter: 'all',
+  selectedDocSection: 'concepts',
+  ownerTab: 'engine', // engine | studio | drive
+  activeChannel: 'inc-driver-sos',
+  expandedEventId: 'evt_8841',
+  explorerQuery: '',
+  explorerSource: 'all',
+  explorerSev: 'all',
+  finish: 'balanced', // balanced | deep
+  glow: true,
+  activeWorld: 'Matte Glass v2 (Emerald)',
+  activePlan: 'Ops',
+  callActive: false,
+  callSeconds: 0,
+  callMuted: false,
+  callCam: true,
+  incidents: [
+    { id: 'inc_904', title: 'Driver SOS · driver_17 — panic button near Soweto', sev: 'critical', status: 'open', source: 'ONE', opened: '4m ago', summary: 'Immediate pattern match on driver.sos from ONE telemetry stream. Dispatch alerted and signed webhook delivered to ONE Operations in 118ms.', evidence: { event_id: 'evt_8841', type: 'driver.sos', subject: 'driver_17', lat: -26.2485, lng: 27.8540, zone: 'Soweto-West' }, timeline: ['10:08:12 · Event evt_8841 ingested from ONE', '10:08:12 · Pattern rule "Driver SOS Instant" fired', '10:08:13 · Signed HMAC webhook delivered (200 OK · 118ms)'] },
+    { id: 'inc_903', title: 'p95 latency on /checkout 2.4s (limit 800ms)', sev: 'critical', status: 'open', source: 'KasiMarket', opened: '19m ago', summary: 'Sliding 5-minute p95 latency breached 800ms threshold across 412 checkout requests. Correlates with Paystack gateway retry queue.', evidence: { metric: 'api.latency_ms', p95: 2410, limit: 800, samples: 412, route: '/checkout' }, timeline: ['09:53:00 · Rule "Checkout Latency SLO" breached (2,410ms)', '09:53:02 · Incident opened and grouped (4 samples)', '09:55:10 · Auto-attached to #inc-checkout-p95 war-room'] },
+    { id: 'inc_902', title: 'Order failures 8 in 5m at kota-king (limit > 5)', sev: 'warn', status: 'acknowledged', source: 'KasiMarket', opened: '42m ago', summary: 'Count of order.failed exceeded 5 in 5m for merchant kota-king. Primary decline reason: issuer_timeout.', evidence: { merchant: 'kota-king', failures_5m: 8, reason: 'issuer_timeout' }, timeline: ['09:30:14 · Threshold breached (8 > 5)', '09:34:00 · Acknowledged by Thabo Mokoena'] },
+    { id: 'inc_901', title: 'Signups 4.1σ above baseline — campaign or bots?', sev: 'warn', status: 'resolved', source: 'ONE', opened: '2h ago', summary: 'Z-score anomaly detector flagged a 4.1σ surge in tenant signups. Verified legitimate social launch spike.', evidence: { z_score: 4.12, baseline_hr: 14, observed_hr: 71 }, timeline: ['08:05:00 · Z-score anomaly triggered', '08:22:19 · Resolved by Desire Gwanzura (confirmed campaign)'] }
+  ],
+  rules: [
+    { id: 'rul_1', name: 'Driver SOS Instant', kind: 'pattern', expr: 'type == "driver.sos"', source: 'ONE', sev: 'critical', enabled: true, fires24h: 2 },
+    { id: 'rul_2', name: 'Checkout Latency SLO', kind: 'threshold', expr: 'p95(api.latency_ms, 5m) > 800', source: 'KasiMarket', sev: 'critical', enabled: true, fires24h: 3 },
+    { id: 'rul_3', name: 'Payment Webhook Heartbeat', kind: 'heartbeat', expr: 'missing(payment.webhook, 30m)', source: 'Paystack', sev: 'warn', enabled: true, fires24h: 1 },
+    { id: 'rul_4', name: 'Signup Surge Anomaly', kind: 'anomaly', expr: 'zscore(user.signup, 1h) > 3.5', source: 'ONE', sev: 'warn', enabled: true, fires24h: 1 },
+    { id: 'rul_5', name: 'FX Engine Slippage Guard', kind: 'threshold', expr: 'avg(fx.slippage_pips, 10m) > 2.4', source: 'FX Engine', sev: 'warn', enabled: false, fires24h: 0 }
+  ],
+  sources: [
+    { id: 'src_one', name: 'ONE Workspace', icon: 'one', key: 'gaia_live_one_9f82••••c41a', scope: 'events:write', events24h: '148,920', status: 'Streaming' },
+    { id: 'src_km', name: 'KasiMarket Core', icon: 'sources', key: 'gaia_live_km_3a19••••e08b', scope: 'events:write', events24h: '94,310', status: 'Streaming' },
+    { id: 'src_lf', name: 'LeadForge CRM', icon: 'leadforge', key: 'gaia_live_lf_7c04••••91dd', scope: 'events:write', events24h: '41,280', status: 'Streaming' },
+    { id: 'src_ao', name: 'ApplyOS + HCE', icon: 'applyos', key: 'gaia_live_ao_5b71••••22fa', scope: 'events:write', events24h: '28,640', status: 'Streaming' },
+    { id: 'src_fx', name: 'FX Engine', icon: 'fxengine', key: 'gaia_live_fx_1e44••••88c2', scope: 'events:write', events24h: '62,490', status: 'Streaming' }
+  ],
+  webhooks: [
+    { id: 'wh_1', url: 'https://one.brocodeintellect.co.za/api/gaia/hook', secret: 'whsec_9a82f4e1c0b3d7729e11', events: 'incident.opened, incident.resolved', status: 'Healthy', revealed: false },
+    { id: 'wh_2', url: 'https://ops.leadforge.co.za/webhooks/gaia', secret: 'whsec_4d71c2a9f0e58b123a64', events: 'incident.opened', status: 'Healthy', revealed: false }
+  ],
+  deliveries: [
+    { id: 'del_1', hook: 'one.brocodeintellect.co.za', event: 'incident.opened', code: 200, ms: 118, at: '4m ago' },
+    { id: 'del_2', hook: 'ops.leadforge.co.za', event: 'incident.opened', code: 200, ms: 164, at: '19m ago' },
+    { id: 'del_3', hook: 'one.brocodeintellect.co.za', event: 'incident.resolved', code: 200, ms: 92, at: '2h ago' }
+  ],
+  events: [
+    { id: 'evt_8841', type: 'driver.sos', source: 'ONE', subject: 'driver_17', sev: 'critical', at: '10:08:12', payload: { id: 'evt_8841', type: 'driver.sos', source: 'one', subject: 'driver_17', data: { panic: true, lat: -26.2485, lng: 27.8540, zone: 'Soweto-West' } } },
+    { id: 'evt_8840', type: 'api.latency_ms', source: 'KasiMarket', subject: '/checkout', sev: 'critical', at: '10:07:54', payload: { id: 'evt_8840', type: 'api.latency_ms', source: 'kasimarket', value: 2410, subject: '/checkout', data: { region: 'af-south-1', gateway: 'paystack' } } },
+    { id: 'evt_8839', type: 'lead.scored', source: 'LeadForge', subject: 'lead_4912', sev: 'info', at: '10:07:11', payload: { id: 'evt_8839', type: 'lead.scored', source: 'leadforge', subject: 'lead_4912', data: { score: 92, tier: 'enterprise' } } },
+    { id: 'evt_8838', type: 'hce.match_batch', source: 'ApplyOS', subject: 'job_882', sev: 'info', at: '10:06:33', payload: { id: 'evt_8838', type: 'hce.match_batch', source: 'applyos', subject: 'job_882', data: { candidates: 140, latency_ms: 194 } } },
+    { id: 'evt_8837', type: 'order.failed', source: 'KasiMarket', subject: 'kota-king', sev: 'warn', at: '10:05:48', payload: { id: 'evt_8837', type: 'order.failed', source: 'kasimarket', subject: 'kota-king', data: { reason: 'issuer_timeout', amount_zar: 245 } } },
+    { id: 'evt_8836', type: 'fx.signal_exec', source: 'FX Engine', subject: 'XAUUSD', sev: 'info', at: '10:05:10', payload: { id: 'evt_8836', type: 'fx.signal_exec', source: 'fx-engine', subject: 'XAUUSD', data: { slippage_pips: 0.4, status: 'filled' } } }
+  ],
+  channels: {
+    'inc-driver-sos': [
+      { author: 'GAIA Bot', role: 'system', time: '10:08', text: 'Opened Critical Incident inc_904: Driver SOS · driver_17 near Soweto-West. Signed webhook delivered to ONE Operations.' },
+      { author: 'Thabo Mokoena', role: 'sre', time: '10:09', text: 'Confirmed GPS lock on driver_17. Dispatching Centurion/Soweto response team now.' }
+    ],
+    'inc-checkout-p95': [
+      { author: 'GAIA Bot', role: 'system', time: '09:53', text: 'Opened Critical Incident inc_903: /checkout p95 latency at 2,410ms (SLO 800ms).' },
+      { author: 'Desire Gwanzura', role: 'owner', time: '09:56', text: 'Paystack webhook retry queue spiked. Enabling circuit breaker fallback.' }
+    ],
+    'ops-general': [
+      { author: 'Naledi Sithole', role: 'analyst', time: '09:15', text: 'Morning check-in: all 5 ecosystem keep-warm heartbeats green across af-south-1.' }
+    ]
+  },
+  sessions: [
+    { id: 'ses_1', device: 'MacBook Pro · Chrome 131', location: 'Centurion, ZA', current: true, active: 'Active now' },
+    { id: 'ses_2', device: 'iPhone 16 Pro · Safari', location: 'Johannesburg, ZA', current: false, active: '2h ago' }
+  ]
+};
+
+const NAV_ITEMS = [
+  { id: 'overview', label: 'Overview', icon: 'overview' },
+  { id: 'journeys', label: 'Journeys & Flow', icon: 'journeys' },
+  { id: 'incidents', label: 'Incidents', icon: 'incidents', badge: () => STATE.incidents.filter(i => i.status === 'open').length },
+  { id: 'rules', label: 'Rules', icon: 'rules' },
+  { id: 'sources', label: 'Sources & keys', icon: 'sources' },
+  { id: 'webhooks', label: 'Webhooks', icon: 'webhooks' },
+  { id: 'explorer', label: 'Explorer', icon: 'explorer' },
+  { id: 'chat', label: 'Team chat', icon: 'chat', badge: () => 2 },
+  { id: 'docs', label: 'Docs', icon: 'docs' },
+  { id: 'billing', label: 'Billing', icon: 'billing' },
+  { id: 'account', label: 'Account', icon: 'account' },
+  { id: 'owner', label: 'Owner', icon: 'owner' }
+];
+
+// === UTILITIES ===
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(window._toastT);
+  window._toastT = setTimeout(() => el.classList.add('hidden'), 2600);
+}
+
+function copyText(txt, label = 'Copied to clipboard') {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => toast(label)).catch(() => fallbackCopy(txt, label));
+  } else {
+    fallbackCopy(txt, label);
+  }
+}
+function fallbackCopy(txt, label) {
+  const ta = document.createElement('textarea');
+  ta.value = txt;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); toast(label); } catch (e) {}
+  document.body.removeChild(ta);
+}
+
+function sevPill(sev) {
+  if (sev === 'critical') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-rose-500/15 text-rose-300 border border-rose-500/35">critical</span>`;
+  if (sev === 'warn') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-amber-500/15 text-amber-300 border border-amber-500/35">warn</span>`;
+  return `<span class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">info</span>`;
+}
+
+function statusPill(st) {
+  if (st === 'open') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-rose-500/15 text-rose-300 border border-rose-500/30">open</span>`;
+  if (st === 'acknowledged') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-amber-500/15 text-amber-300 border border-amber-500/30">acknowledged</span>`;
+  return `<span class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">resolved</span>`;
+}
+
+// === SPLASH LOADER ===
+let splashTimer;
+function runSplash() {
+  const el = document.getElementById('boot-splash');
+  const bar = document.getElementById('boot-bar');
+  const txt = document.getElementById('boot-stage-text');
+  el.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+  bar.style.width = '20%';
+  txt.textContent = 'Spinning orbital telemetry ring…';
+  clearTimeout(splashTimer);
+  setTimeout(() => { bar.style.width = '68%'; txt.textContent = 'Syncing 5 ecosystem streams & HMAC keys…'; }, 650);
+  setTimeout(() => { bar.style.width = '100%'; txt.textContent = 'Emerald core locked · GAIA live'; }, 1350);
+  splashTimer = setTimeout(dismissSplash, 1950);
+}
+function dismissSplash() {
+  const el = document.getElementById('boot-splash');
+  el.classList.add('opacity-0', 'pointer-events-none');
+  setTimeout(() => el.classList.add('hidden'), 420);
+}
+function replaySplash() { runSplash(); }
+
+// === SURFACE & PAGE ROUTING ===
+function switchSurface(surf) {
+  STATE.surface = surf;
+  render();
+}
+function goPage(pg) {
+  STATE.surface = 'console';
+  STATE.page = pg;
+  STATE.mobileNavOpen = false;
+  render();
+}
+
+function applyAppearance() {
+  document.body.classList.toggle('deep-matte', STATE.finish === 'deep');
+  document.body.classList.toggle('glow-off', !STATE.glow);
+}
+
+// === RENDERERS FOR NON-CONSOLE SURFACES ===
+function renderLanding() {
+  const plans = [
+    { name: 'Sandbox', price: STATE.billingInterval === 'monthly' ? 'R0' : 'R0', sub: '5,000 events / mo', perks: ['1 source & API key', '3 alert rules', '7-day event retention', 'Signed webhooks'] },
+    { name: 'Ops', price: STATE.billingInterval === 'monthly' ? 'R1,490' : 'R1,240', sub: '250,000 events / mo', highlight: true, perks: ['Unlimited sources', 'Z-score anomalies & heartbeats', 'War-room chat & browser calls', '90-day retention & audit log'] },
+    { name: 'Scale', price: STATE.billingInterval === 'monthly' ? 'R4,990' : 'R4,150', sub: '2,000,000 events / mo', perks: ['Dedicated ingest throughput', 'Custom STD-SEC-001 manifests', 'Priority SLA & SSO/SAML', '365-day retention'] }
+  ];
+  const features = [
+    { icon: 'fxengine', title: 'Thresholds & rates', text: 'avg / sum / count / min / max over sliding windows, per subject, plus rate-of-change.' },
+    { icon: 'brain', title: 'Anomaly detection', text: 'z-score against a rolling baseline catches surges you never wrote a rule for.' },
+    { icon: 'gaia', title: 'Heartbeats', text: '“No payment webhook for 30 minutes” is often the first sign of trouble.' },
+    { icon: 'applyos', title: 'Pattern matches', text: 'driver.sos, data.amount > 5000, subject contains "vip" — fire on the event itself.' },
+    { icon: 'docs', title: 'Evidence & summaries', text: 'Every incident carries sample events, a metric snapshot and a plain-language summary.' },
+    { icon: 'webhooks', title: 'Signed webhooks', text: 'HMAC-SHA256 signatures, timestamps, retries with backoff and a delivery log.' },
+    { icon: 'chat', title: 'War rooms', text: 'One click opens an incident chat and calls your teammates in the browser.' },
+    { icon: 'drive', title: 'Secure by default', text: 'Tenant isolation, hashed keys, encrypted secrets, SSRF guard and a tamper-evident audit log.' }
+  ];
+  const bars = [28,36,42,35,48,54,44,39,65,78,52,46,40,34,58,72,84,61,49,42,38,55,66,48];
+  return `
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-20 view-enter">
+    <header class="matte-glass rounded-2xl px-5 py-3.5 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        ${icon3d('gaia', 'md')}
+        <span class="font-bold tracking-tight text-lg">GAIA</span>
+      </div>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-zinc-300">
+        <a href="#land-how" class="hover:text-emerald-300 transition">How it works</a>
+        <a href="#land-pricing" class="hover:text-emerald-300 transition">Pricing</a>
+        <button onclick="goPage('docs')" class="hover:text-emerald-300 transition cursor-pointer">Docs</button>
+      </nav>
+      <div class="flex items-center gap-2.5">
+        <button onclick="switchSurface('auth')" class="matte-btn-ghost px-3.5 py-2 rounded-xl text-xs font-medium cursor-pointer">Sign in</button>
+        <button onclick="switchSurface('console')" class="matte-btn-accent px-4 py-2 rounded-xl text-xs cursor-pointer">Open Console</button>
+      </div>
+    </header>
+
+    <section class="grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 accent-pill px-3 py-1 rounded-full text-xs font-medium">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Operational intelligence engine
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">
+          Plug in once.<br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-emerald-400 to-teal-200">GAIA watches everything.</span>
+        </h1>
+        <p class="text-zinc-400 text-base leading-relaxed max-w-xl">
+          Your apps stream events. GAIA evaluates rules, spots anomalies, opens incidents with evidence and tells your systems — via signed webhooks — the moment something goes wrong. Then it gets out of the way.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="switchSurface('auth')" class="matte-btn-accent px-5 py-3 rounded-xl text-sm cursor-pointer">Start free — no card</button>
+          <button onclick="goPage('docs')" class="matte-btn-ghost px-5 py-3 rounded-xl text-sm font-medium cursor-pointer">Read the quickstart →</button>
+        </div>
+        <div class="flex flex-wrap gap-5 text-xs text-zinc-400 pt-1">
+          <span>✓ 5,000 events/month free</span>
+          <span>✓ Works with ONE &amp; KasiMarket out of the box</span>
+          <span>✓ Priced in rand</span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 matte-glass rounded-3xl p-5 space-y-4 border border-emerald-400/20">
+        <div class="flex items-center justify-between text-xs">
+          <span class="inline-flex items-center gap-2 text-emerald-300 font-mono"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>Live</span>
+          <span class="text-zinc-400">events/min <strong class="text-zinc-100 font-mono ml-1">492</strong></span>
+        </div>
+        <div class="h-28 flex items-end gap-1.5 px-1">
+          ${bars.map(b => `<div class="flex-1 rounded-t ${b > 65 ? 'bg-rose-400/80' : 'bg-emerald-400/65'}" style="height:${b}%"></div>`).join('')}
+        </div>
+        <div class="space-y-2">
+          ${STATE.incidents.slice(0,3).map(inc => `
+            <div class="matte-well rounded-xl px-3 py-2.5 flex items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-2 min-w-0">${sevPill(inc.sev)}<span class="truncate text-zinc-200">${inc.title}</span></div>
+              <span class="text-[11px] font-mono text-zinc-500 shrink-0">${inc.source}</span>
+            </div>`).join('')}
+        </div>
+      </div>
+    </section>
+
+    <section id="land-how" class="space-y-8">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-bold">Plug in, then it runs in the background</h2>
+        <p class="text-sm text-zinc-400 mt-1">GAIA is an engine, not another dashboard you have to stare at.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-5">
+        ${[
+          ['01','Connect a source','Create a source in the console. You get an ingest API key scoped to events:write — shown once, stored hashed.'],
+          ['02','Paste & forget','BroCode apps: paste the key into Owner console → Integrations → GAIA. Anything else: three lines of the SDK or plain HTTP.'],
+          ['03','GAIA runs in the background','Rules evaluate every 15s, match rules fire instantly, incidents open with evidence and signed webhooks reach your app.']
+        ].map(([n,t,d]) => `
+          <div class="matte-glass matte-glass-hover rounded-2xl p-6 space-y-3">
+            <span class="font-mono text-xs text-emerald-300 accent-pill px-2.5 py-1 rounded-lg">${n}</span>
+            <h3 class="text-base font-semibold">${t}</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">${d}</p>
+          </div>`).join('')}
+      </div>
+      <div class="grid lg:grid-cols-2 gap-5">
+        <div class="matte-glass rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between"><span class="text-xs font-semibold text-emerald-300">Send events from any Node app</span><button onclick="copyText('npm i @kasi/gaia-sdk', 'SDK install command copied')" class="matte-btn-ghost px-2.5 py-1 rounded-lg text-[11px] cursor-pointer">Copy</button></div>
+          <pre class="matte-well rounded-xl p-4 text-xs font-mono text-emerald-100/90 overflow-x-auto">import { createGaia } from '@kasi/gaia-sdk'
+const gaia = createGaia({ url: 'https://gaia.brocodeintellect.co.za', apiKey: process.env.GAIA_KEY!, source: 'checkout' })
+gaia.track('order.failed', order.id, { data: { reason: 'card_declined', merchant: 'kota-king' } })
+gaia.metric('api.latency_ms', 412, '/checkout')</pre>
+        </div>
+        <div class="matte-glass rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between"><span class="text-xs font-semibold text-emerald-300">…or plain HTTP</span><button onclick="copyText('curl -X POST https://gaia.brocodeintellect.co.za/api/v1/events', 'cURL snippet copied')" class="matte-btn-ghost px-2.5 py-1 rounded-lg text-[11px] cursor-pointer">Copy</button></div>
+          <pre class="matte-well rounded-xl p-4 text-xs font-mono text-emerald-100/90 overflow-x-auto">curl -X POST https://gaia.brocodeintellect.co.za/api/v1/events \\
+  -H "Authorization: Bearer gaia_live_…" -H "Content-Type: application/json" \\
+  -d '{"events":[{"id":"evt_1","type":"driver.sos","source":"one","subject":"driver_17"}]}'</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-6">
+      <h2 class="text-2xl sm:text-3xl font-bold">Everything an on-call team needs</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        ${features.map(f => `
+          <div class="matte-glass matte-glass-hover rounded-2xl p-5 space-y-3">
+            ${icon3d(f.icon, 'md')}
+            <h3 class="text-sm font-semibold">${f.title}</h3>
+            <p class="text-xs text-zinc-400 leading-relaxed">${f.text}</p>
+          </div>`).join('')}
+      </div>
+    </section>
+
+    <section id="land-pricing" class="space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold">Simple pricing in rand</h2>
+          <p class="text-sm text-zinc-400 mt-1">Start in the sandbox. Upgrade when GAIA is paging your team.</p>
+        </div>
+        <div class="matte-well p-1 rounded-xl inline-flex gap-1 text-xs">
+          <button onclick="STATE.billingInterval='monthly';render()" class="px-3.5 py-1.5 rounded-lg cursor-pointer ${STATE.billingInterval==='monthly'?'matte-btn-accent':'text-zinc-400'}">Monthly</button>
+          <button onclick="STATE.billingInterval='annual';render()" class="px-3.5 py-1.5 rounded-lg cursor-pointer ${STATE.billingInterval==='annual'?'matte-btn-accent':'text-zinc-400'}">Annual · 2 months free</button>
+        </div>
+      </div>
+      <div class="grid md:grid-cols-3 gap-5">
+        ${plans.map(p => `
+          <div class="matte-glass rounded-3xl p-6 flex flex-col justify-between gap-6 ${p.highlight ? 'border-emerald-400/45 shadow-[0_0_40px_-14px_rgba(16,185,129,0.5)]' : ''}">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold">${p.name}</h3>
+                ${p.highlight ? '<span class="accent-pill px-2.5 py-0.5 rounded-full text-[11px] font-mono">Popular</span>' : ''}
+              </div>
+              <div><span class="text-3xl font-extrabold font-mono">${p.price}</span><span class="text-xs text-zinc-400"> / mo</span></div>
+              <div class="text-xs text-emerald-300 font-mono">${p.sub}</div>
+              <ul class="space-y-2 text-xs text-zinc-300 pt-2">
+                ${p.perks.map(k => `<li class="flex items-center gap-2"><span class="text-emerald-400">✓</span>${k}</li>`).join('')}
+              </ul>
+            </div>
+            <button onclick="switchSurface('auth')" class="${p.highlight ? 'matte-btn-accent' : 'matte-btn-ghost'} w-full py-2.5 rounded-xl text-xs font-semibold cursor-pointer">Get started with ${p.name}</button>
+          </div>`).join('')}
+      </div>
+    </section>
+
+    <footer class="border-t border-white/10 pt-6 pb-10 flex flex-wrap items-center justify-between gap-4 text-xs text-zinc-400">
+      <div class="flex items-center gap-2.5">${icon3d('gaia','sm')} <span>GAIA · BroCode Intellect Operational Intelligence Engine</span></div>
+      <div class="flex items-center gap-4">
+        <button onclick="goPage('docs')" class="hover:text-emerald-300 cursor-pointer">Docs</button>
+        <button onclick="goPage('owner')" class="hover:text-emerald-300 cursor-pointer">STD-SEC-001</button>
+      </div>
+    </footer>
+  </div>`;
+}
+
+function renderAuth() {
+  return `
+  <div class="min-h-[calc(100vh-44px)] grid lg:grid-cols-12 view-enter">
+    <div class="lg:col-span-6 p-8 sm:p-12 flex flex-col justify-between bg-gradient-to-br from-emerald-950/90 via-[#0C1915] to-[#090A0F] border-r border-emerald-400/15">
+      <div class="flex items-center gap-3">${icon3d('gaia','lg')}<div><div class="font-bold text-xl tracking-tight">GAIA</div><div class="text-xs text-emerald-300/80 font-mono">BroCode Intellect Oversight</div></div></div>
+      <div class="space-y-6 my-10">
+        <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight">Operational intelligence that runs in the background of every app you ship.</h1>
+        <div class="space-y-4">
+          ${[
+            ['sources','Plug in once','Stream events from ONE, KasiMarket or any system with a single API key.'],
+            ['brain','Rules & anomalies','Thresholds, heartbeats, pattern matches and z-score anomaly detection.'],
+            ['incidents','Incidents, not noise','Alerts are grouped into incidents with evidence, summaries and signed webhooks.']
+          ].map(([ic,t,d]) => `
+            <div class="flex items-start gap-3.5 matte-glass rounded-2xl p-4">
+              ${icon3d(ic,'md')}
+              <div><div class="text-sm font-semibold">${t}</div><div class="text-xs text-zinc-400 mt-0.5">${d}</div></div>
+            </div>`).join('')}
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/10">
+        <span class="text-xs text-zinc-400">Want to inspect the live console first?</span>
+        <button onclick="switchSurface('console')" class="matte-btn-ghost px-4 py-2 rounded-xl text-xs font-medium text-emerald-300 cursor-pointer">Explore Demo Console →</button>
+      </div>
+    </div>
+
+    <div class="lg:col-span-6 flex items-center justify-center p-6 sm:p-12">
+      <div class="matte-glass w-full max-w-md rounded-3xl p-7 space-y-6">
+        <div class="matte-well p-1 rounded-xl grid grid-cols-2 gap-1 text-xs">
+          <button onclick="STATE.authTab='signin';render()" class="py-2 rounded-lg font-medium cursor-pointer ${STATE.authTab==='signin'?'matte-btn-accent':'text-zinc-400'}">Sign in</button>
+          <button onclick="STATE.authTab='setup';render()" class="py-2 rounded-lg font-medium cursor-pointer ${STATE.authTab==='setup'?'matte-btn-accent':'text-zinc-400'}">Create workspace</button>
+        </div>
+        <div>
+          <h2 class="text-xl font-bold">${STATE.authTab==='signin' ? 'Sign in to GAIA' : 'Create your GAIA workspace'}</h2>
+          <p class="text-xs text-zinc-400 mt-1">WorkOS Magic Auth 6-digit code, Direct Google OAuth, or SSO.</p>
+        </div>
+
+        <button onclick="toast('Authenticated with Google OAuth');switchSurface('console')" class="matte-btn-ghost w-full py-2.5 px-4 rounded-xl text-xs font-semibold flex items-center justify-center gap-2.5 cursor-pointer">
+          <span class="w-4 h-4 rounded-full bg-white text-[#090A0F] font-bold text-[10px] flex items-center justify-center">G</span> Continue with Google
+        </button>
+
+        <div class="flex items-center gap-3 text-[11px] text-zinc-500"><div class="flex-1 h-px bg-white/10"></div><span>OR MAGIC AUTH OTP</span><div class="flex-1 h-px bg-white/10"></div></div>
+
+        <form onsubmit="event.preventDefault(); if(!STATE.authOtpSent){STATE.authOtpSent=true;toast('6-digit WorkOS code sent to email');render();}else{toast('Verified · Entering GAIA Console');switchSurface('console');}" class="space-y-3.5">
+          <div>
+            <label class="text-[11px] text-zinc-400 block mb-1">Work email</label>
+            <input type="email" required value="desire@brocodeintellect.co.za" class="w-full matte-well rounded-xl px-3.5 py-2.5 text-sm text-zinc-100 outline-none focus:border-emerald-400/50" />
+          </div>
+          ${STATE.authTab==='setup' ? `
+          <div>
+            <label class="text-[11px] text-zinc-400 block mb-1">Workspace name</label>
+            <input type="text" required value="BroCode Intellect Ops" class="w-full matte-well rounded-xl px-3.5 py-2.5 text-sm text-zinc-100 outline-none focus:border-emerald-400/50" />
+          </div>` : ''}
+          ${STATE.authOtpSent ? `
+          <div>
+            <label class="text-[11px] text-emerald-300 block mb-1">6-digit Magic Auth code</label>
+            <input type="text" maxlength="6" value="482910" class="w-full matte-well rounded-xl px-3.5 py-2.5 text-center font-mono tracking-[0.4em] text-base text-emerald-200 outline-none border border-emerald-400/40" />
+          </div>` : ''}
+          <button type="submit" class="matte-btn-accent w-full py-2.5 rounded-xl text-xs font-semibold cursor-pointer">
+            ${STATE.authOtpSent ? 'Verify 6-digit code & Enter' : 'Send 6-digit Magic Code'}
+          </button>
+        </form>
+
+        <button onclick="toast('Redirecting to WorkOS Dark SSO…');switchSurface('console')" class="w-full py-2 rounded-xl border border-white/10 bg-[#0D1017] hover:border-emerald-400/35 text-xs text-zinc-300 transition cursor-pointer">
+          Continue with WorkOS Enterprise SSO
+        </button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderLogout() {
+  return `
+  <div class="min-h-[calc(100vh-44px)] flex items-center justify-center p-6 view-enter">
+    <div class="matte-glass max-w-md w-full rounded-3xl p-8 text-center space-y-5">
+      <div class="flex justify-center">${icon3d('gaia','lg')}</div>
+      <h1 class="text-2xl font-bold">Signed out of GAIA</h1>
+      <p class="text-xs text-zinc-400 leading-relaxed">Your session token has been revoked across this browser. Background rules, heartbeats, and signed webhooks continue running uninterrupted.</p>
+      <div class="flex items-center justify-center gap-3 pt-2">
+        <button onclick="switchSurface('auth')" class="matte-btn-accent px-5 py-2.5 rounded-xl text-xs cursor-pointer">Sign in again</button>
+        <button onclick="switchSurface('landing')" class="matte-btn-ghost px-5 py-2.5 rounded-xl text-xs cursor-pointer">Back to home</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderBlocked() {
+  return `
+  <div class="min-h-[calc(100vh-44px)] flex items-center justify-center p-6 view-enter">
+    <div class="matte-glass max-w-lg w-full rounded-3xl p-8 text-center space-y-5 border border-rose-500/35">
+      <div class="flex justify-center">${icon3d('incidents','lg')}</div>
+      <div class="inline-block px-3 py-1 rounded-full text-[11px] font-mono bg-rose-500/15 text-rose-300 border border-rose-500/30">ACCOUNT SUSPENDED · QUOTA / BILLING</div>
+      <h1 class="text-2xl font-bold">Workspace ingestion paused</h1>
+      <p class="text-xs text-zinc-400 leading-relaxed">Your workspace exceeded its monthly event quota or has an overdue ZAR invoice. Update billing to immediately resume live ingestion and incident webhooks.</p>
+      <div class="flex items-center justify-center gap-3 pt-2">
+        <button onclick="goPage('billing')" class="matte-btn-accent px-5 py-2.5 rounded-xl text-xs cursor-pointer">Open Billing &amp; Resume</button>
+        <button onclick="switchSurface('console')" class="matte-btn-ghost px-5 py-2.5 rounded-xl text-xs cursor-pointer">Return to Console</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+// === CONSOLE PAGE RENDERERS (ALL 12 PAGES) ===
+function renderOverview() {
+  const openCount = STATE.incidents.filter(i => i.status === 'open').length;
+  const hourly = [12,15,14,18,22,26,31,29,34,42,38,44,49,53,47,62,78,66,58,52,61,72,68,74];
+  return `
+  <div class="space-y-6 view-enter">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight">Mission Control</h1>
+        <p class="text-xs text-zinc-400 mt-0.5">Live telemetry across 5 connected BroCode Intellect services · af-south-1</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="simulateIncident()" class="matte-btn-accent px-3.5 py-2 rounded-xl text-xs cursor-pointer">Simulate Incident</button>
+        <button onclick="goPage('sources')" class="matte-btn-ghost px-3.5 py-2 rounded-xl text-xs cursor-pointer">Connect Source</button>
+      </div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      ${[
+        ['Events (24h)','375,640','+14.2% vs yesterday','sources'],
+        ['Open Incidents', String(openCount), openCount > 0 ? 'Requires operator review' : 'All clear','incidents'],
+        ['Active Rules', `${STATE.rules.filter(r=>r.enabled).length} / ${STATE.rules.length}`, 'Evaluating every 15s','rules'],
+        ['Webhook Delivery','99.84%','p50 118ms · HMAC-SHA256','webhooks']
+      ].map(([l,v,s,ic]) => `
+        <div class="matte-glass matte-glass-hover rounded-2xl p-5 flex items-start justify-between gap-3">
+          <div>
+            <div class="text-xs text-zinc-400">${l}</div>
+            <div class="text-2xl font-extrabold font-mono mt-1.5">${v}</div>
+            <div class="text-[11px] text-emerald-300/90 mt-1">${s}</div>
+          </div>
+          ${icon3d(ic,'md')}
+        </div>`).join('')}
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-8 matte-glass rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-semibold">60-Minute Ingestion Throughput</h2>
+            <p class="text-[11px] text-zinc-400">Red bands indicate active rule-firing windows</p>
+          </div>
+          <span class="accent-pill px-2.5 py-1 rounded-lg text-[11px] font-mono">492 evt/min</span>
+        </div>
+        <div class="matte-well rounded-xl p-4">
+          <svg viewBox="0 0 600 170" class="w-full h-44" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="areaG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#10B981" stop-opacity="0.42"/>
+                <stop offset="100%" stop-color="#10B981" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
+            <rect x="285" y="0" width="54" height="170" fill="rgba(244,63,94,0.16)" />
+            <rect x="465" y="0" width="44" height="170" fill="rgba(244,63,94,0.16)" />
+            <path d="M0,130 L40,122 L80,114 L120,126 L160,104 L200,98 L240,108 L280,82 L310,36 L340,68 L380,94 L420,88 L460,64 L490,28 L530,74 L570,66 L600,58 L600,170 L0,170 Z" fill="url(#areaG)"/>
+            <path d="M0,130 L40,122 L80,114 L120,126 L160,104 L200,98 L240,108 L280,82 L310,36 L340,68 L380,94 L420,88 L460,64 L490,28 L530,74 L570,66 L600,58" fill="none" stroke="#34D399" stroke-width="2.5"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 matte-glass rounded-2xl p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-semibold">Top Sources (24h)</h2>
+          <button onclick="goPage('sources')" class="text-xs text-emerald-300 hover:underline cursor-pointer">Manage</button>
+        </div>
+        <div class="space-y-2.5">
+          ${STATE.sources.map(s => `
+            <div class="matte-well rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+              <div class="flex items-center gap-2.5">${icon3d(s.icon,'sm')}<span class="text-xs font-medium">${s.name}</span></div>
+              <span class="font-mono text-xs text-emerald-300">${s.events24h}</span>
+            </div>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-7 matte-glass rounded-2xl p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-semibold">Recent Incidents</h2>
+          <button onclick="goPage('incidents')" class="text-xs text-emerald-300 hover:underline cursor-pointer">View all →</button>
+        </div>
+        <div class="space-y-2">
+          ${STATE.incidents.map(inc => `
+            <button onclick="STATE.selectedIncidentId='${inc.id}';goPage('incidents')" class="w-full text-left matte-well hover:border-emerald-400/35 rounded-xl px-4 py-3 flex items-center justify-between gap-3 transition cursor-pointer">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">${sevPill(inc.sev)} ${statusPill(inc.status)} <span class="text-[11px] font-mono text-zinc-500">${inc.source}</span></div>
+                <div class="text-xs font-medium text-zinc-100 truncate mt-1">${inc.title}</div>
+              </div>
+              <span class="text-[11px] text-zinc-500 shrink-0">${inc.opened}</span>
+            </button>`).join('')}
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 matte-glass rounded-2xl p-5 space-y-3">
+        <h2 class="text-sm font-semibold">Events per Hour (24h)</h2>
+        <div class="matte-well rounded-xl p-4 h-52 flex items-end gap-1.5">
+          ${hourly.map((h, idx) => `<div title="${idx}:00 · ${h*250} events" class="flex-1 rounded-t bg-emerald-400/70 hover:bg-emerald-300 transition" style="height:${h}%"></div>`).join('')}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderJourneys() {
+  return `
+  <div class="space-y-6 view-enter">
+    <div>
+      <h1 class="text-2xl font-bold tracking-tight">Journeys &amp; Flow Integrity</h1>
+      <p class="text-xs text-zinc-400 mt-0.5">Cross-ecosystem causal chains, Little's Law queue stability, semantic translation contracts, and keep-warm heartbeats.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-4">
+      <div class="matte-glass rounded-2xl p-5 space-y-2">
+        <div class="flex items-center justify-between"><span class="text-xs text-zinc-400">Queue Stability (Little's Law)</span>${icon3d('journeys','sm')}</div>
+        <div class="font-mono text-xl font-bold text-emerald-300">L = λW · 0.64</div>
+        <p class="text-xs text-zinc-400">Arrival λ = 8.2/s · Mean dwell W = 78ms · Guardrail threshold &lt; 0.85</p>
+      </div>
+      <div class="matte-glass rounded-2xl p-5 space-y-2">
+        <div class="flex items-center justify-between"><span class="text-xs text-zinc-400">Decision vs. Action Latency</span>${icon3d('bolt','sm')}</div>
+        <div class="font-mono text-xl font-bold text-emerald-300">14ms / 118ms</div>
+        <p class="text-xs text-zinc-400">Rule evaluation p95 vs. signed downstream webhook dispatch</p>
+      </div>
+      <div class="matte-glass rounded-2xl p-5 space-y-2">
+        <div class="flex items-center justify-between"><span class="text-xs text-zinc-400">10-Min Keep-Warm Heartbeats</span>${icon3d('gaia','sm')}</div>
+        <div class="font-mono text-xl font-bold text-emerald-300">5 / 5 Warm</div>
+        <p class="text-xs text-zinc-400">Zero cold-start drops across ONE, GAIA, LeadForge, ApplyOS, FX Engine</p>
+      </div>
+    </div>
+
+    <div class="matte-glass rounded-2xl p-5 space-y-4">
+      <h2 class="text-sm font-semibold">Bounded-Context Semantic Translation Contracts</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="text-zinc-400 border-b border-white/10">
+            <tr><th class="py-2.5 pr-4">Upstream App</th><th class="py-2.5 pr-4">Event Contract</th><th class="py-2.5 pr-4">Downstream Compensating Action</th><th class="py-2.5">Drift Status</th></tr>
+          </thead>
+          <tbody class="divide-y divide-white/5">
+            <tr><td class="py-3 pr-4 font-semibold">ONE Workspace</td><td class="py-3 pr-4 font-mono text-emerald-300">driver.sos.v2</td><td class="py-3 pr-4 text-zinc-300">Dispatch escalation + War-Room auto-spawn</td><td class="py-3"><span class="accent-pill px-2 py-0.5 rounded-full text-[11px]">Verified</span></td></tr>
+            <tr><td class="py-3 pr-4 font-semibold">KasiMarket</td><td class="py-3 pr-4 font-mono text-emerald-300">order.failed.v1</td><td class="py-3 pr-4 text-zinc-300">Paystack fallback retry + Merchant SMS</td><td class="py-3"><span class="accent-pill px-2 py-0.5 rounded-full text-[11px]">Verified</span></td></tr>
+            <tr><td class="py-3 pr-4 font-semibold">LeadForge CRM</td><td class="py-3 pr-4 font-mono text-emerald-300">lead.sla_breach.v1</td><td class="py-3 pr-4 text-zinc-300">Reassign queue + Owner Slack/Chat ping</td><td class="py-3"><span class="accent-pill px-2 py-0.5 rounded-full text-[11px]">Verified</span></td></tr>
+            <tr><td class="py-3 pr-4 font-semibold">ApplyOS + HCE</td><td class="py-3 pr-4 font-mono text-emerald-300">hce.rank_timeout.v1</td><td class="py-3 pr-4 text-zinc-300">Degrade to cached 5-weight score</td><td class="py-3"><span class="accent-pill px-2 py-0.5 rounded-full text-[11px]">Verified</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderIncidents() {
+  const filtered = STATE.incidents.filter(i => STATE.incidentFilter === 'all' || i.status === STATE.incidentFilter);
+  const active = STATE.incidents.find(i => i.id === STATE.selectedIncidentId) || filtered[0] || STATE.incidents[0];
+  return `
+  <div class="space-y-5 view-enter">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight">Incidents</h1>
+        <p class="text-xs text-zinc-400 mt-0.5">Grouped alerts with evidence snapshots, timelines, and one-click war-rooms.</p>
+      </div>
+      <div class="matte-well p-1 rounded-xl flex gap-1 text-xs">
+        ${['all','open','acknowledged','resolved'].map(f => `
+          <button onclick="STATE.incidentFilter='${f}';render()" class="px-3 py-1.5 rounded-lg capitalize cursor-pointer ${STATE.incidentFilter===f?'matte-btn-accent':'text-zinc-400'}">${f}</button>`).join('')}
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-5 space-y-2.5">
+        ${filtered.map(inc => `
+          <button onclick="STATE.selectedIncidentId='${inc.id}';render()" class="w-full text-left matte-glass rounded-2xl p-4 transition cursor-pointer ${active && active.id===inc.id ? 'border-emerald-400/50 bg-emerald-500/10' : ''}">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">${sevPill(inc.sev)} ${statusPill(inc.status)}</div>
+              <span class="text-[11px] font-mono text-zinc-500">${inc.opened}</span>
+            </div>
+            <div class="text-sm font-semibold mt-2">${inc.title}</div>
+            <div class="text-[11px] font-mono text-zinc-400 mt-1">${inc.id} · ${inc.source}</div>
+          </button>`).join('')}
+      </div>
+
+      <div class="lg:col-span-7 matte-glass rounded-2xl p-6 space-y-5">
+        ${active ? `
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2">${sevPill(active.sev)} ${statusPill(active.status)} <span class="text-xs font-mono text-zinc-400">${active.id}</span></div>
+              <h2 class="text-lg font-bold">${active.title}</h2>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${active.status === 'open' ? `<button onclick="setIncidentStatus('${active.id}','acknowledged')" class="matte-btn-ghost px-3 py-1.5 rounded-xl text-xs cursor-pointer">Acknowledge</button>` : ''}
+              ${active.status !== 'resolved' ? `<button onclick="setIncidentStatus('${active.id}','resolved')" class="matte-btn-accent px-3 py-1.5 rounded-xl text-xs cursor-pointer">Resolve</button>` : `<button onclick="setIncidentStatus('${active.id}','open')" class="matte-btn-ghost px-3 py-1.5 rounded-xl text-xs cursor-pointer">Reopen</button>`}
+              <button onclick="goPage('chat')" class="matte-btn-ghost px-3 py-1.5 rounded-xl text-xs text-emerald-300 cursor-pointer">Open War-Room</button>
+            </div>
+          </div>
+
+          <div class="matte-well rounded-xl p-4 space-y-1">
+            <div class="text-[11px] font-mono uppercase tracking-wider text-emerald-300">Plain-Language Summary</div>
+            <p class="text-xs text-zinc-200 leading-relaxed">${active.summary}</p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-semibold text-zinc-300">Evidence Snapshot (JSON)</div>
+            <pre class="matte-well rounded-xl p-4 text-xs font-mono text-emerald-200/90 overflow-x-auto">${JSON.stringify(active.evidence, null, 2)}</pre>
+          </div>
+
+          <div class="space-y-2">
+            <div class="text-xs font-semibold text-zinc-300">Timeline</div>
+            <ul class="space-y-2">
+              ${active.timeline.map(t => `<li class="text-xs font-mono text-zinc-400 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>${t}</li>`).join('')}
+            </ul>
+          </div>` : `<div class="text-xs text-zinc-400">No incidents match this filter.</div>`}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderRules() {
+  const templates = [
+    { name: 'High error rate', kind: 'threshold', expr: 'count(http.5xx, 5m) > 15', sev: 'critical' },
+    { name: 'Heartbeat missing', kind: 'heartbeat', expr: 'missing(worker.ping, 15m)', sev: 'warn' },
+    { name: 'Z-score latency spike', kind: 'anomaly', expr: 'zscore(api.latency_ms, 30m) > 3.2', sev: 'warn' },
+    { name: 'Pattern match', kind: 'pattern', expr: 'data.amount_zar > 25000', sev: 'critical' }
+  ];
+  return `
+  <div class="space-y-6 view-enter">
+    <div>
+      <h1 class="text-2xl font-bold tracking-tight">Rules Engine</h1>
+      <p class="text-xs text-zinc-400 mt-0.5">Thresholds, heartbeats, z-score anomalies, and instant pattern matches.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      ${templates.map((t, idx) => `
+        <button onclick="addRuleFromTemplate(${idx})" class="text-left matte-glass matte-glass-hover rounded-2xl p-4 space-y-2 cursor-pointer">
+          <div class="flex items-center justify-between"><span class="text-xs font-semibold">${t.name}</span><span class="accent-pill px-2 py-0.5 rounded text-[10px] font-mono">+ Add</span></div>
+          <div class="text-[11px] font-mono text-emerald-300/90 truncate">${t.expr}</div>
+        </button>`).join('')}
+    </div>
+
+    <div class="matte-glass rounded-2xl overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="text-zinc-400 border-b border-white/10 bg-white/[0.02]">
+            <tr><th class="p-4">Rule</th><th class="p-4">Expression</th><th class="p-4">Source</th><th class="p-4">Severity</th><th class="p-4">Status</th></tr>
+          </thead>
+          <tbody class="divide-y divide-white/5">
+            ${STATE.rules.map(r => `
+              <tr class="hover:bg-white/[0.02]">
+                <td class="p-4 font-semibold">${r.name}<div class="text-[11px] font-mono text-zinc-500">${r.kind} · ${r.fires24h} fires/24h</div></td>
+                <td class="p-4 font-mono text-emerald-300">${r.expr}</td>
+                <td class="p-4 text-zinc-300">${r.source}</td>
+                <td class="p-4">${sevPill(r.sev)}</td>
+                <td class="p-4">
+                  <button onclick="toggleRule('${r.id}')" class="px-3 py-1 rounded-full text-[11px] font-mono cursor-pointer ${r.enabled ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-white/5 text-zinc-500 border border-white/10'}">${r.enabled ? 'Enabled' : 'Paused'}</button>
+                </td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderSources() {
+  return `
+  <div class="space-y-6 view-enter">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight">Sources &amp; API Keys</h1>
+        <p class="text-xs text-zinc-400 mt-0.5">Scoped events:write keys hashed at rest. Rotate anytime with zero downtime.</p>
+      </div>
+      <form onsubmit="event.preventDefault(); createSource(this.srcName.value); this.reset();" class="flex items-center gap-2">
+        <input name="srcName" required placeholder="New source name…" class="matte-well rounded-xl px-3 py-2 text-xs text-zinc-100 outline-none" />
+        <button type="submit" class="matte-btn-accent px-3.5 py-2 rounded-xl text-xs cursor-pointer">Create Source</button>
+      </form>
+    </div>
+
+    <div class="matte-glass rounded-2xl overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="text-zinc-400 border-b border-white/10 bg-white/[0.02]">
+            <tr><th class="p-4">Source</th><th class="p-4">Ingest Key</th><th class="p-4">Scope</th><th class="p-4">Events (24h)</th><th class="p-4">Actions</th></tr>
+          </thead>
+          <tbody class="divide-y divide-white/5">
+            ${STATE.sources.map(s => `
+              <tr>
+                <td class="p-4 flex items-center gap-2.5 font-semibold">${icon3d(s.icon,'sm')} ${s.name}</td>
+                <td class="p-4 font-mono text-emerald-300">${s.key}</td>
+                <td class="p-4 font-mono text-zinc-400">${s.scope}</td>
+                <td class="p-4 font-mono">${s.events24h}</td>
+                <td class="p-4 flex gap-2">
+                  <button onclick="copyText('${s.key}', 'API key copied')" class="matte-btn-ghost px-2.5 py-1 rounded-lg text-[11px] cursor-pointer">Copy</button>
+                  <button onclick="rotateKey('${s.id}')" class="matte-btn-ghost px-2.5 py-1 rounded-lg text-[11px] text-amber-300 cursor-pointer">Rotate</button>
+                </td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderWebhooks() {
+  return `
+  <div class="space-y-6 view-enter">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight">Signed Webhooks</h1>
+        <p class="text-xs text-zinc-400 mt-0.5">HMAC-SHA256 signed payloads with exponential backoff and full delivery logs.</p>
+      </div>
+      <form onsubmit="event.preventDefault(); addWebhook(this.whUrl.value); this.reset();" class="flex items-center gap-2">
+        <input name="whUrl" type="url" required placeholder="https://app.example.co.za/gaia-hook" class="matte-well rounded-xl px-3 py-2 text-xs text-zinc-100 w-64 outline-none" />
+        <button type="submit" class="matte-btn-accent px-3.5 py-2 rounded-xl text-xs cursor-pointer">Add Endpoint</button>
+      </form>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-4">
+      ${STATE.webhooks.map(w => `
+        <div class="matte-glass rounded-2xl p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-xs text-emerald-300 truncate">${w.url}</span>
+            <span class="accent-pill px-2 py-0.5 rounded-full text-[10px]">${w.status}</span>
+          </div>
+          <div class="text-[11px] text-zinc-400">Events: <span class="font-mono text-zinc-200">${w.events}</span></div>
+          <div class="matte-well rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+            <span class="font-mono text-[11px] text-zinc-300">${w.revealed ? w.secret : 'whsec_••••••••••••••••••••'}</span>
+            <div class="flex gap-1.5">
+              <button onclick="toggleSecret('${w.id}')" class="matte-btn-ghost px-2 py-1 rounded text-[10px] cursor-pointer">${w.revealed ? 'Hide' : 'Reveal'}</button>
+              <button onclick="pingWebhook('${w.id}')" class="matte-btn-accent px-2.5 py-1 rounded text-[10px] cursor-pointer">Test Ping</button>
+            </div>
+          </div>
+        </div>`).join('')}
+    </div>
+
+    <div class="matte-glass rounded-2xl p-5 space-y-3">
+      <h2 class="text-sm font-semibold">Recent Deliveries</h2>
+      <div class="space-y-2">
+        ${STATE.deliveries.map(d => `
+          <div class="matte-well rounded-xl px-4 py-2.5 flex items-center justify-between text-xs font-mono">
+            <div class="flex items-center gap-3"><span class="text-emerald-300">${d.code} OK</span><span class="text-zinc-200">${d.event}</span><span class="text-zinc-500">${d.hook}</span></div>
+            <div class="text-zinc-400">${d.ms}ms · ${d.at}</div>
+          </div>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderExplorer() {
+  const list = STATE.events.filter(e =>
+    (STATE.explorerSource === 'all' || e.source === STATE.explorerSource) &&
+    (STATE.explorerSev === 'all' || e.sev === STATE.explorerSev) &&
+    (!STATE.explorerQuery || (e.type + e.subject + e.source).toLowerCase().includes(STATE.explorerQuery.toLowerCase()))
+  );
+  const exp = list.find(e => e.id === STATE.expandedEventId) || list[0];
+  return `
+  <div class="space-y-5 view-enter">
+    <div>
+      <h1 class="text-2xl font-bold tracking-tight">Event Explorer</h1>
+      <p class="text-xs text-zinc-400 mt-0.5">Search raw ingested telemetry and inspect structured JSON payloads.</p>
+    </div>
+
+    <div class="matte-glass rounded-2xl p-4 flex flex-wrap gap-3">
+      <input value="${STATE.explorerQuery}" oninput="STATE.explorerQuery=this.value;render()" placeholder="Filter by type, subject, or source…" class="flex-1 min-w-[200px] matte-well rounded-xl px-3.5 py-2 text-xs text-zinc-100 outline-none" />
+      <select onchange="STATE.explorerSource=this.value;render()" class="matte-well rounded-xl px-3 py-2 text-xs text-zinc-200 outline-none">
+        <option value="all">All sources</option>
+        ${['ONE','KasiMarket','LeadForge','ApplyOS','FX Engine'].map(s => `<option value="${s}" ${STATE.explorerSource===s?'selected':''}>${s}</option>`).join('')}
+      </select>
+      <select onchange="STATE.explorerSev=this.value;render()" class="matte-well rounded-xl px-3 py-2 text-xs text-zinc-200 outline-none">
+        <option value="all">All severities</option>
+        ${['critical','warn','info'].map(s => `<option value="${s}" ${STATE.explorerSev===s?'selected':''}>${s}</option>`).join('')}
+      </select>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-7 matte-glass rounded-2xl overflow-hidden">
+        <div class="divide-y divide-white/5">
+          ${list.map(e => `
+            <button onclick="STATE.expandedEventId='${e.id}';render()" class="w-full text-left px-4 py-3 flex items-center justify-between gap-3 hover:bg-white/[0.03] cursor-pointer ${exp && exp.id===e.id ? 'bg-emerald-500/10' : ''}">
+              <div class="flex items-center gap-2.5 min-w-0">${sevPill(e.sev)}<span class="font-mono text-xs text-emerald-200 truncate">${e.type}</span><span class="text-xs text-zinc-400 truncate">${e.subject}</span></div>
+              <span class="font-mono text-[11px] text-zinc-500 shrink-0">${e.source} · ${e.at}</span>
+            </button>`).join('')}
+        </div>
+      </div>
+      <div class="lg:col-span-5 matte-glass rounded-2xl p-5 space-y-3">
+        <div class="flex items-center justify-between"><span class="text-xs font-semibold">JSON Payload Inspector</span>${exp ? `<button onclick="copyText(JSON.stringify(STATE.events.find(x=>x.id==='${exp.id}').payload, null, 2), 'Payload JSON copied')" class="matte-btn-ghost px-2.5 py-1 rounded text-[11px] cursor-pointer">Copy JSON</button>` : ''}</div>
+        <pre class="matte-well rounded-xl p-4 text-xs font-mono text-emerald-200/90 overflow-x-auto">${exp ? JSON.stringify(exp.payload, null, 2) : 'No matching events.'}</pre>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderChat() {
+  const msgs = STATE.channels[STATE.activeChannel] || [];
+  return `
+  <div class="grid lg:grid-cols-12 gap-5 h-[calc(100vh-180px)] min-h-[520px] view-enter">
+    <div class="lg:col-span-3 matte-glass rounded-2xl p-4 flex flex-col justify-between">
+      <div class="space-y-4">
+        <div>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 px-2 mb-2">War-Room Channels</div>
+          ${Object.keys(STATE.channels).map(ch => `
+            <button onclick="STATE.activeChannel='${ch}';render()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-mono transition cursor-pointer ${STATE.activeChannel===ch ? 'accent-pill' : 'text-zinc-400 hover:bg-white/5'}"># ${ch}</button>`).join('')}
+        </div>
+        <div>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 px-2 mb-2">On-Call Roster</div>
+          <div class="space-y-2 px-2 text-xs">
+            <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>Desire Gwanzura <span class="text-zinc-500 text-[10px]">Owner</span></div>
+            <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>Thabo Mokoena <span class="text-zinc-500 text-[10px]">SRE</span></div>
+            <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Naledi Sithole <span class="text-zinc-500 text-[10px]">Analyst</span></div>
+          </div>
+        </div>
+      </div>
+      <button onclick="startCall()" class="matte-btn-accent w-full py-2.5 rounded-xl text-xs cursor-pointer">Start War-Room Call</button>
+    </div>
+
+    <div class="lg:col-span-9 matte-glass rounded-2xl p-5 flex flex-col justify-between">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <div class="font-mono text-sm font-semibold text-emerald-300"># ${STATE.activeChannel}</div>
+        <button onclick="startCall()" class="matte-btn-ghost px-3 py-1.5 rounded-xl text-xs text-emerald-300 cursor-pointer">Join Voice/Video</button>
+      </div>
+      <div class="flex-1 overflow-y-auto py-4 space-y-3">
+        ${msgs.map(m => `
+          <div class="matte-well rounded-2xl p-3.5 space-y-1">
+            <div class="flex items-center justify-between text-[11px]"><strong class="text-emerald-300">${m.author}</strong><span class="font-mono text-zinc-500">${m.time}</span></div>
+            <p class="text-xs text-zinc-200 leading-relaxed">${m.text}</p>
+          </div>`).join('')}
+      </div>
+      <form onsubmit="event.preventDefault(); sendChat(this.msg.value); this.reset();" class="flex gap-2 pt-3 border-t border-white/10">
+        <input name="msg" required placeholder="Message #${STATE.activeChannel}…" class="flex-1 matte-well rounded-xl px-4 py-2.5 text-xs text-zinc-100 outline-none" />
+        <button type="submit" class="matte-btn-accent px-5 py-2.5 rounded-xl text-xs cursor-pointer">Send</button>
+      </form>
+    </div>
+  </div>`;
+}
+
+function renderDocs() {
+  const sections = {
+    concepts: { title: 'Concepts', body: 'GAIA ingests structured telemetry events over HTTPS, evaluates sliding-window thresholds, heartbeats, z-score anomalies, and pattern matches every 15 seconds, then groups alerts into Incidents with HMAC-SHA256 signed webhooks.' },
+    source: { title: 'Create a source', body: 'Each connected application (ONE, KasiMarket, LeadForge, ApplyOS, FX Engine) receives an isolated ingest key scoped strictly to events:write. Keys are displayed once and stored hashed using SHA-256.' },
+    events: { title: 'Send events', body: 'POST /api/v1/events with Bearer authentication and a JSON array of up to 500 events per batch. Include id, type, source, subject, and ISO-8601 timestamp.' },
+    webhooks: { title: 'Add a webhook', body: 'Verify the X-GAIA-Signature header using HMAC-SHA256 over timestamp + "." + rawBody with your whsec_ secret. Reject timestamps older than 5 minutes to prevent replay attacks.' },
+    scopes: { title: 'Scopes & RBAC', body: 'Roles are scoped to Owner (full console + Design Studio + Engine Health), Operator (incidents, rules, webhooks), and Analyst (read-only telemetry explorer).' },
+    rotation: { title: 'Key Rotation', body: 'Rotating a source key immediately issues a fresh gaia_live_ token while keeping a 15-minute grace window so rolling deployments never drop telemetry.' },
+    idempotency: { title: 'Idempotency', body: 'Supply a deterministic event id (e.g. evt_order_9912). Duplicate IDs within a 24-hour window are deduplicated safely without double-firing rules.' },
+    limits: { title: 'Limits & Errors', body: 'HTTP 429 returns Retry-After in seconds. Max single payload 1 MiB. Blocked accounts return HTTP 402 until ZAR billing is restored.' }
+  };
+  const cur = sections[STATE.selectedDocSection] || sections.concepts;
+  return `
+  <div class="grid lg:grid-cols-12 gap-5 view-enter">
+    <div class="lg:col-span-3 matte-glass rounded-2xl p-4 space-y-1">
+      <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 px-2 pb-2">Developer Reference</div>
+      ${Object.entries(sections).map(([k, v]) => `
+        <button onclick="STATE.selectedDocSection='${k}';render()" class="w-full text-left px-3 py-2 rounded-xl text-xs cursor-pointer ${STATE.selectedDocSection===k ? 'accent-pill' : 'text-zinc-400 hover:bg-white/5'}">${v.title}</button>`).join('')}
+    </div>
+    <div class="lg:col-span-9 matte-glass rounded-2xl p-6 space-y-4">
+      <div class="flex items-center gap-3">${icon3d('docs','md')}<h1 class="text-xl font-bold">${cur.title}</h1></div>
+      <p class="text-sm text-zinc-300 leading-relaxed">${cur.body}</p>
+      <pre class="matte-well rounded-xl p-4 text-xs font-mono text-emerald-200/90 overflow-x-auto">POST https://gaia.brocodeintellect.co.za/api/v1/events
+Authorization: Bearer gaia_live_one_9f82...
+X-GAIA-Signature: t=1766700000,v1=8c4f9b2e...</pre>
+    </div>
+  </div>`;
+}
+
+function renderBilling() {
+  const tiers = [
+    { name: 'Sandbox', price: 'R0', events: '5,000 / mo' },
+    { name: 'Ops', price: 'R1,490', events: '250,000 / mo' },
+    { name: 'Scale', price: 'R4,990', events: '2,000,000 / mo' }
+  ];
+  return `
+  <div class="space-y-6 view-enter">
+    <div>
+      <h1 class="text-2xl font-bold tracking-tight">Billing &amp; Quotas (ZAR)</h1>
+      <p class="text-xs text-zinc-400 mt-0.5">Active plan: <strong class="text-emerald-300">${STATE.activePlan}</strong> · Next invoice 1 Jan 2027</p>
+    </div>
+    <div class="matte-glass rounded-2xl p-5 space-y-3">
+      <div class="flex items-center justify-between text-xs"><span>Monthly Event Quota</span><span class="font-mono text-emerald-300">148,920 / 250,000 (59.5%)</span></div>
+      <div class="h-2.5 rounded-full bg-white/5 overflow-hidden"><div class="h-full bg-gradient-to-r from-emerald-500 to-emerald-300 rounded-full" style="width:59.5%"></div></div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-4">
+      ${tiers.map(t => `
+        <div class="matte-glass rounded-2xl p-5 space-y-4 ${STATE.activePlan===t.name ? 'border-emerald-400/50' : ''}">
+          <div class="flex items-center justify-between"><h3 class="font-bold">${t.name}</h3>${STATE.activePlan===t.name ? '<span class="accent-pill px-2 py-0.5 rounded-full text-[10px]">Current</span>' : ''}</div>
+          <div class="text-2xl font-extrabold font-mono">${t.price}<span class="text-xs font-normal text-zinc-400"> / mo</span></div>
+          <div class="text-xs text-zinc-400 font-mono">${t.events}</div>
+          <button onclick="STATE.activePlan='${t.name}';toast('Switched workspace to ${t.name} plan');render()" class="${STATE.activePlan===t.name ? 'matte-btn-ghost' : 'matte-btn-accent'} w-full py-2 rounded-xl text-xs cursor-pointer">${STATE.activePlan===t.name ? 'Active Plan' : 'Switch to ' + t.name}</button>
+        </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function renderAccount() {
+  return `
+  <div class="space-y-6 view-enter">
+    <div>
+      <h1 class="text-2xl font-bold tracking-tight">Account &amp; Matte Appearance</h1>
+      <p class="text-xs text-zinc-400 mt-0.5">Profile, active sessions, WorkOS security, and live Matte Glass v2 controls.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-5">
+      <div class="matte-glass rounded-2xl p-5 space-y-4">
+        <h2 class="text-sm font-semibold">Operator Profile</h2>
+        <div class="space-y-3 text-xs">
+          <div><label class="text-zinc-400 block mb-1">Full Name</label><input value="Desire Gwanzura" class="w-full matte-well rounded-xl px-3.5 py-2 text-zinc-100 outline-none" /></div>
+          <div><label class="text-zinc-400 block mb-1">Email</label><input value="desire@brocodeintellect.co.za" class="w-full matte-well rounded-xl px-3.5 py-2 text-zinc-100 outline-none" /></div>
+          <button onclick="toast('Operator profile saved')" class="matte-btn-accent px-4 py-2 rounded-xl text-xs cursor-pointer">Save Changes</button>
+        </div>
+      </div>
+
+      <div class="matte-glass rounded-2xl p-5 space-y-4">
+        <h2 class="text-sm font-semibold">Matte Glass v2 Surface Controls</h2>
+        <div class="flex items-center justify-between matte-well rounded-xl p-3.5">
+          <div><div class="text-xs font-semibold">Surface Finish</div><div class="text-[11px] text-zinc-400">Balanced Matte Glass vs. Deep Obsidian Matte</div></div>
+          <button onclick="STATE.finish=STATE.finish==='balanced'?'deep':'balanced';applyAppearance();render()" class="matte-btn-ghost px-3 py-1.5 rounded-lg text-xs cursor-pointer">${STATE.finish==='balanced' ? 'Balanced Glass' : 'Deep Matte'}</button>
+        </div>
+        <div class="flex items-center justify-between matte-well rounded-xl p-3.5">
+          <div><div class="text-xs font-semibold">Emerald Ambient Glow</div><div class="text-[11px] text-zinc-400">Grounded satin glow on cards &amp; 3D icons</div></div>
+          <button onclick="STATE.glow=!STATE.glow;applyAppearance();render()" class="px-3 py-1.5 rounded-lg text-xs cursor-pointer ${STATE.glow ? 'matte-btn-accent' : 'matte-btn-ghost'}">${STATE.glow ? 'Glow: On' : 'Glow: Off'}</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="matte-glass rounded-2xl p-5 space-y-3">
+      <h2 class="text-sm font-semibold">Active Sessions</h2>
+      ${STATE.sessions.map(s => `
+        <div class="matte-well rounded-xl px-4 py-3 flex items-center justify-between text-xs">
+          <div><div class="font-semibold">${s.device}</div><div class="text-[11px] text-zinc-400">${s.location} · ${s.active}</div></div>
+          ${s.current ? '<span class="accent-pill px-2.5 py-0.5 rounded-full text-[10px]">Current</span>' : `<button onclick="STATE.sessions=STATE.sessions.filter(x=>x.id!=='${s.id}');toast('Session revoked');render()" class="matte-btn-ghost px-3 py-1 rounded-lg text-[11px] text-rose-300 cursor-pointer">Revoke</button>`}
+        </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function renderOwner() {
+  const worlds = ['Matte Glass v2 (Emerald)','Obsidian Velvet','Carbon Terminal','Frost Quartz','Cobalt Forge','Amethyst ONE','Amber FX','Arctic Slate','Graphite Mono','Emerald Glass','Midnight Gold'];
+  const manifest = [
+    ['ONE Workspace','Business OS Root (18 folders)','Read / Write (Owner-provisioned)','Direct Google Docs & Sheets · Streams to GAIA'],
+    ['GAIA Oversight','Read-only Audit Exports','Export only (STD-SEC-001)','HMAC Webhooks · War-Room Chat'],
+    ['LeadForge CRM','Proposals & Client Decks','Folder-scoped write','CRM Pipeline · Streams to GAIA'],
+    ['ApplyOS + HCE','CV & Candidate Dossiers','Encrypted tenant vault','HCE 5-Weight Scoring · Streams to GAIA'],
+    ['FX Engine','Handover Blueprints & Logs','Read-only reports','Execution Telemetry · Streams to GAIA']
+  ];
+  return `
+  <div class="space-y-6 view-enter">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">${icon3d('owner','md')}<div><h1 class="text-2xl font-bold tracking-tight">Owner Console</h1><p class="text-xs text-zinc-400">Engine health, Design Studio ecosystem rollout, and STD-SEC-001 transparency.</p></div></div>
+      <div class="matte-well p-1 rounded-xl flex gap-1 text-xs">
+        <button onclick="STATE.ownerTab='engine';render()" class="px-3 py-1.5 rounded-lg cursor-pointer ${STATE.ownerTab==='engine'?'matte-btn-accent':'text-zinc-400'}">Engine Health</button>
+        <button onclick="STATE.ownerTab='studio';render()" class="px-3 py-1.5 rounded-lg cursor-pointer ${STATE.ownerTab==='studio'?'matte-btn-accent':'text-zinc-400'}">Design Studio</button>
+        <button onclick="STATE.ownerTab='drive';render()" class="px-3 py-1.5 rounded-lg cursor-pointer ${STATE.ownerTab==='drive'?'matte-btn-accent':'text-zinc-400'}">STD-SEC-001 Drive</button>
+      </div>
+    </div>
+
+    ${STATE.ownerTab === 'engine' ? `
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="matte-glass rounded-2xl p-5"><div class="text-xs text-zinc-400">Rule Evaluator Worker</div><div class="text-xl font-bold font-mono text-emerald-300 mt-1">15s tick · 0 lag</div></div>
+        <div class="matte-glass rounded-2xl p-5"><div class="text-xs text-zinc-400">Webhook Retry Queue</div><div class="text-xl font-bold font-mono text-emerald-300 mt-1">0 dead letters</div></div>
+        <div class="matte-glass rounded-2xl p-5"><div class="text-xs text-zinc-400">Active Tenants (24h)</div><div class="text-xl font-bold font-mono text-emerald-300 mt-1">14 workspaces</div></div>
+      </div>` : ''}
+
+    ${STATE.ownerTab === 'studio' ? `
+      <div class="matte-glass rounded-2xl p-6 space-y-5">
+        <div class="flex items-center justify-between"><div><h2 class="text-base font-bold">Consolidated Design Studio Rollout</h2><p class="text-xs text-zinc-400">11 Surface Worlds · 3D-Outline Icon Pack active across all 6 BroCode Intellect apps</p></div><span class="accent-pill px-2.5 py-1 rounded-full text-[11px] font-mono">${STATE.activeWorld}</span></div>
+        <div class="grid sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
+          ${worlds.map(w => `<button onclick="STATE.activeWorld='${w}';toast('Applied surface world: ${w}');render()" class="px-3 py-2.5 rounded-xl text-xs text-left cursor-pointer ${STATE.activeWorld===w ? 'accent-pill font-semibold' : 'matte-well text-zinc-300 hover:border-emerald-400/35'}">${w}</button>`).join('')}
+        </div>
+      </div>` : ''}
+
+    ${STATE.ownerTab === 'drive' ? `
+      <div class="matte-glass rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between"><h2 class="text-sm font-semibold">Drive Folders, Permissions &amp; Ecosystem Data Flow</h2><span class="accent-pill px-2.5 py-0.5 rounded-full text-[11px] font-mono">STD-SEC-001</span></div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="text-zinc-400 border-b border-white/10"><tr><th class="py-2.5 pr-4">App</th><th class="py-2.5 pr-4">Drive Scope</th><th class="py-2.5 pr-4">Permissions</th><th class="py-2.5">Ecosystem Flow</th></tr></thead>
+            <tbody class="divide-y divide-white/5">
+              ${manifest.map(r => `<tr><td class="py-3 pr-4 font-semibold">${r[0]}</td><td class="py-3 pr-4 text-zinc-300">${r[1]}</td><td class="py-3 pr-4 font-mono text-emerald-300">${r[2]}</td><td class="py-3 text-zinc-400">${r[3]}</td></tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>` : ''}
+  </div>`;
+}
+
+function renderConsole() {
+  const openInc = STATE.incidents.filter(i => i.status === 'open').length;
+  const pageHtml = ({
+    overview: renderOverview,
+    journeys: renderJourneys,
+    incidents: renderIncidents,
+    rules: renderRules,
+    sources: renderSources,
+    webhooks: renderWebhooks,
+    explorer: renderExplorer,
+    chat: renderChat,
+    docs: renderDocs,
+    billing: renderBilling,
+    account: renderAccount,
+    owner: renderOwner
+  }[STATE.page] || renderOverview)();
+
+  return `
+  <div class="flex min-h-[calc(100vh-44px)] max-w-[1600px] mx-auto">
+    <!-- Sidebar -->
+    <aside class="${STATE.mobileNavOpen ? 'fixed inset-y-11 left-0 z-40 flex' : 'hidden lg:flex'} w-64 shrink-0 flex-col justify-between p-4 border-r border-white/10 bg-[#0C0E14]/90 backdrop-blur-2xl">
+      <div class="space-y-4">
+        <div class="flex items-center justify-between px-2">
+          <button onclick="goPage('overview')" class="flex items-center gap-3 cursor-pointer">
+            ${icon3d('gaia','md')}
+            <div class="text-left"><div class="font-bold text-base tracking-tight">GAIA</div><div class="text-[10px] font-mono text-emerald-300/80">OVERSIGHT v2</div></div>
+          </button>
+          <button onclick="STATE.mobileNavOpen=false;render()" class="lg:hidden text-zinc-400 text-sm cursor-pointer">✕</button>
+        </div>
+
+        <nav class="space-y-1">
+          ${NAV_ITEMS.map(item => {
+            const b = item.badge ? item.badge() : 0;
+            return `
+            <button onclick="goPage('${item.id}')" class="nav-item-3d ${STATE.page===item.id ? 'active text-white' : 'text-zinc-400 hover:text-zinc-100'} w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-medium cursor-pointer">
+              <span class="flex items-center gap-2.5">${icon3d(item.icon,'sm')}<span>${item.label}</span></span>
+              ${b > 0 ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-mono ${item.id==='incidents'?'bg-rose-500/25 text-rose-300 border border-rose-500/40':'bg-emerald-500/20 text-emerald-300'}">${b}</span>` : ''}
+            </button>`;
+          }).join('')}
+        </nav>
+      </div>
+
+      <div class="matte-well rounded-xl p-3 flex items-center justify-between text-[11px]">
+        <span class="inline-flex items-center gap-1.5 text-emerald-300 font-mono"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>Live</span>
+        <span class="text-zinc-400">${STATE.activePlan} plan</span>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-11 z-30 h-16 px-4 sm:px-6 border-b border-white/10 bg-[#090A0F]/75 backdrop-blur-xl flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 flex-1">
+          <button onclick="STATE.mobileNavOpen=!STATE.mobileNavOpen;render()" class="lg:hidden matte-btn-ghost px-2.5 py-1.5 rounded-lg text-xs cursor-pointer">Menu</button>
+          <button onclick="openCmd()" class="matte-well hover:border-emerald-400/35 rounded-xl px-3.5 py-2 w-full max-w-sm flex items-center justify-between text-xs text-zinc-400 transition cursor-pointer">
+            <span class="flex items-center gap-2">${icon3d('explorer','sm')}<span>Search or jump to…</span></span>
+            <kbd class="px-1.5 py-0.5 rounded bg-white/10 font-mono text-[10px] text-zinc-300">⌘K</kbd>
+          </button>
+        </div>
+        <div class="flex items-center gap-2.5">
+          ${openInc > 0 ? `<button onclick="goPage('incidents')" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/35 text-rose-300 text-xs font-medium cursor-pointer"><span class="w-1.5 h-1.5 rounded-full bg-rose-400 animate-pulse"></span>${openInc} open incident${openInc===1?'':'s'}</button>` : ''}
+          <button onclick="goPage('account')" class="matte-btn-ghost px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-2 cursor-pointer">
+            <span class="w-6 h-6 rounded-lg bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 font-bold text-[10px] flex items-center justify-center">DG</span>
+            <span class="hidden sm:inline">Desire</span>
+          </button>
+          <button onclick="switchSurface('logout')" class="matte-btn-ghost px-3 py-1.5 rounded-xl text-xs text-zinc-300 cursor-pointer">Sign out</button>
+        </div>
+      </header>
+
+      <main class="p-4 sm:p-6 lg:p-8 flex-1">${pageHtml}</main>
+    </div>
+  </div>`;
+}
+
+// === INTERACTIVE ACTIONS ===
+function simulateIncident() {
+  const id = 'inc_' + (905 + STATE.incidents.length);
+  STATE.incidents.unshift({
+    id, title: 'Simulated spike · /api/v1/ingest p99 1.9s', sev: 'critical', status: 'open', source: 'ONE', opened: 'Just now',
+    summary: 'Synthetic chaos test triggered from Mission Control. Verified end-to-end rule evaluation and signed webhook dispatch.',
+    evidence: { simulated: true, p99_ms: 1920, threshold_ms: 800 },
+    timeline: ['Just now · Simulated chaos burst injected', 'Just now · Incident opened & webhook delivered (200 OK)']
+  });
+  toast('Simulated critical incident injected');
+  render();
+}
+
+function setIncidentStatus(id, st) {
+  const inc = STATE.incidents.find(i => i.id === id);
+  if (!inc) return;
+  inc.status = st;
+  inc.timeline.push(`Just now · Status changed to ${st} by Desire Gwanzura`);
+  toast(`Incident ${id} marked ${st}`);
+  render();
+}
+
+function toggleRule(id) {
+  const r = STATE.rules.find(x => x.id === id);
+  if (!r) return;
+  r.enabled = !r.enabled;
+  toast(`Rule "${r.name}" ${r.enabled ? 'enabled' : 'paused'}`);
+  render();
+}
+
+function addRuleFromTemplate(idx) {
+  const t = [
+    { name: 'High error rate', kind: 'threshold', expr: 'count(http.5xx, 5m) > 15', sev: 'critical' },
+    { name: 'Heartbeat missing', kind: 'heartbeat', expr: 'missing(worker.ping, 15m)', sev: 'warn' },
+    { name: 'Z-score latency spike', kind: 'anomaly', expr: 'zscore(api.latency_ms, 30m) > 3.2', sev: 'warn' },
+    { name: 'Pattern match', kind: 'pattern', expr: 'data.amount_zar > 25000', sev: 'critical' }
+  ][idx];
+  STATE.rules.unshift({ id: 'rul_' + Date.now(), ...t, source: 'ONE', enabled: true, fires24h: 0 });
+  toast(`Created rule: ${t.name}`);
+  render();
+}
+
+function createSource(name) {
+  if (!name.trim()) return;
+  const slug = name.toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,4) || 'app';
+  const rand = Math.random().toString(16).slice(2,6);
+  STATE.sources.unshift({ id: 'src_' + Date.now(), name: name.trim(), icon: 'sources', key: `gaia_live_${slug}_${rand}••••9a1c`, scope: 'events:write', events24h: '0', status: 'Ready' });
+  toast(`Created source "${name.trim()}"`);
+  render();
+}
+
+function rotateKey(id) {
+  const s = STATE.sources.find(x => x.id === id);
+  if (!s) return;
+  const rand = Math.random().toString(16).slice(2,6);
+  s.key = s.key.replace(/_[a-f0-9]{4}••••/, `_${rand}••••`);
+  toast(`Rotated ingest key for ${s.name}`);
+  render();
+}
+
+function addWebhook(url) {
+  if (!url.trim()) return;
+  STATE.webhooks.unshift({ id: 'wh_' + Date.now(), url: url.trim(), secret: 'whsec_' + Math.random().toString(16).slice(2,14), events: 'incident.opened, incident.resolved', status: 'Healthy', revealed: false });
+  toast('Webhook endpoint registered');
+  render();
+}
+
+function toggleSecret(id) {
+  const w = STATE.webhooks.find(x => x.id === id);
+  if (w) { w.revealed = !w.revealed; render(); }
+}
+
+function pingWebhook(id) {
+  const w = STATE.webhooks.find(x => x.id === id);
+  if (!w) return;
+  const host = w.url.replace(/^https?:\/\//,'').split('/')[0];
+  STATE.deliveries.unshift({ id: 'del_' + Date.now(), hook: host, event: 'webhook.ping', code: 200, ms: 96 + Math.floor(Math.random()*55), at: 'Just now' });
+  toast(`Signed test ping delivered to ${host} (200 OK)`);
+  render();
+}
+
+function sendChat(text) {
+  if (!text.trim()) return;
+  STATE.channels[STATE.activeChannel].push({ author: 'Desire Gwanzura', role: 'owner', time: 'Just now', text: text.trim() });
+  render();
+}
+
+// === CALL MODAL ===
+let callInt;
+function startCall() {
+  STATE.callActive = true;
+  STATE.callSeconds = 0;
+  document.getElementById('call-modal').classList.remove('hidden');
+  clearInterval(callInt);
+  callInt = setInterval(() => {
+    STATE.callSeconds++;
+    const m = String(Math.floor(STATE.callSeconds / 60)).padStart(2,'0');
+    const s = String(STATE.callSeconds % 60).padStart(2,'0');
+    document.getElementById('call-timer').textContent = `${m}:${s}`;
+  }, 1000);
+}
+function toggleCallFlag(flag) {
+  if (flag === 'muted') {
+    STATE.callMuted = !STATE.callMuted;
+    document.getElementById('btn-mute').textContent = STATE.callMuted ? 'Mic: Muted' : 'Mic: On';
+  } else {
+    STATE.callCam = !STATE.callCam;
+    document.getElementById('btn-cam').textContent = STATE.callCam ? 'Video: On' : 'Video: Off';
+  }
+}
+function endCall() {
+  clearInterval(callInt);
+  STATE.callActive = false;
+  document.getElementById('call-modal').classList.add('hidden');
+  toast('Left war-room call');
+}
+
+// === COMMAND PALETTE (⌘K) ===
+function openCmd() {
+  document.getElementById('cmd-modal').classList.remove('hidden');
+  document.getElementById('cmd-icon').innerHTML = icon3d('explorer','sm');
+  const inp = document.getElementById('cmd-input');
+  inp.value = '';
+  renderCmdList('');
+  setTimeout(() => inp.focus(), 20);
+}
+function closeCmd() { document.getElementById('cmd-modal').classList.add('hidden'); }
+function renderCmdList(q) {
+  const cmds = [
+    ...NAV_ITEMS.map(n => ({ label: `Go to ${n.label}`, icon: n.icon, run: () => { closeCmd(); goPage(n.id); } })),
+    { label: 'Simulate Incident Burst', icon: 'bolt', run: () => { closeCmd(); simulateIncident(); } },
+    { label: 'Open Public Landing Page', icon: 'gaia', run: () => { closeCmd(); switchSurface('landing'); } },
+    { label: 'Open Split-Screen Auth', icon: 'account', run: () => { closeCmd(); switchSurface('auth'); } },
+    { label: 'Replay GAIA Eye Boot Animation', icon: 'gaia', run: () => { closeCmd(); replaySplash(); } }
+  ].filter(c => c.label.toLowerCase().includes(q.toLowerCase()));
+  document.getElementById('cmd-list').innerHTML = cmds.map((c, i) => `
+    <button onclick="window._cmdRun[${i}]()" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-white/5 flex items-center gap-3 text-xs text-zinc-200 cursor-pointer">
+      ${icon3d(c.icon,'sm')}<span>${c.label}</span>
+    </button>`).join('');
+  window._cmdRun = cmds.map(c => c.run);
+}
+
+window.addEventListener('keydown', (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
+  if (e.key === 'Escape') closeCmd();
+});
+
+// === MASTER RENDER ===
+function render() {
+  applyAppearance();
+  document.querySelectorAll('.surf-btn').forEach(btn => {
+    const active = btn.id === 'surf-' + STATE.surface;
+    btn.className = `surf-btn px-2.5 py-1 rounded-lg font-medium transition cursor-pointer ${active ? 'matte-btn-accent' : 'text-zinc-400 hover:text-zinc-100 hover:bg-white/5'}`;
+  });
+  const root = document.getElementById('app-root');
+  if (STATE.surface === 'landing') root.innerHTML = renderLanding();
+  else if (STATE.surface === 'auth') root.innerHTML = renderAuth();
+  else if (STATE.surface === 'logout') root.innerHTML = renderLogout();
+  else if (STATE.surface === 'blocked') root.innerHTML = renderBlocked();
+  else root.innerHTML = renderConsole();
+}
+
+render();
+runSplash();
+</script>
+</body>
+</html>
