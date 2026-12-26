@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ONE Workspace — Complete Matte Glass &amp; 3D-Outline UI v2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root { --bg-canvas:#090A0F; --surface-matte:rgba(20,22,30,0.78); --surface-well:rgba(11,13,19,0.78); --border-matte:rgba(255,255,255,0.075); --rim-top:rgba(255,255,255,0.055); --app-accent:#8B5CF6; --app-accent-2:#C4B5FD; --app-glow:rgba(139,92,246,0.34); --glow-strength:1; }
+    body.deep-matte { --surface-matte:rgba(17,19,26,0.94); --rim-top:rgba(255,255,255,0.035); }
+    body.glow-off { --glow-strength:0; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#090A0F; color:#EFEFF3; font-family:'Inter',sans-serif; overflow-x:hidden; }
+    .matte-backdrop { position:fixed; inset:0; z-index:-3; pointer-events:none; background:radial-gradient(680px circle at 12% 10%, rgba(139,92,246,0.18), transparent 62%), radial-gradient(580px circle at 88% 84%, rgba(196,181,253,0.11), transparent 64%), #090A0F; }
+    .matte-grain { position:fixed; inset:0; z-index:-2; pointer-events:none; opacity:0.038; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    .matte-glass { background:var(--surface-matte); backdrop-filter:blur(22px) saturate(135%); -webkit-backdrop-filter:blur(22px) saturate(135%); border:1px solid var(--border-matte); box-shadow:inset 0 1px 0 var(--rim-top), 0 18px 42px -18px rgba(0,0,0,0.84), 0 0 calc(34px * var(--glow-strength)) -16px var(--app-glow); transition:transform 0.24s ease, border-color 0.2s ease; }
+    .matte-glass-hover:hover { transform:translateY(-2px); border-color:rgba(139,92,246,0.42); }
+    .matte-well { background:var(--surface-well); border:1px solid rgba(255,255,255,0.06); box-shadow:inset 0 2px 10px rgba(0,0,0,0.45); }
+    .matte-btn-accent { background:linear-gradient(180deg,#A78BFA,#8B5CF6); color:#0B0718; font-weight:600; box-shadow:inset 0 1px 0 rgba(255,255,255,0.28), 0 10px 24px -10px var(--app-glow); }
+    .matte-btn-accent:hover { filter:brightness(1.06); transform:translateY(-1px); }
+    .matte-btn-ghost { background:rgba(255,255,255,0.045); border:1px solid rgba(255,255,255,0.095); color:#E4E4EA; }
+    .matte-btn-ghost:hover { background:rgba(255,255,255,0.085); border-color:rgba(139,92,246,0.45); }
+    .icon-3d-wrap { display:inline-flex; align-items:center; justify-content:center; border-radius:12px; background:linear-gradient(160deg,rgba(255,255,255,0.065),rgba(255,255,255,0.015)); border:1px solid rgba(255,255,255,0.085); box-shadow:inset 0 1px 0 rgba(255,255,255,0.09), 0 8px 18px -8px rgba(0,0,0,0.78), 0 0 calc(18px * var(--glow-strength)) -6px var(--app-glow); flex-shrink:0; }
+    .nav-item-3d { border:1px solid transparent; transition:all 0.2s ease; }
+    .nav-item-3d.active { background:linear-gradient(90deg,rgba(139,92,246,0.16),rgba(255,255,255,0.02)); border-color:rgba(139,92,246,0.38); }
+    .accent-pill { background:rgba(139,92,246,0.15); border:1px solid rgba(139,92,246,0.38); color:#C4B5FD; }
+    @keyframes oneSheetDrop { 0% { opacity:0; transform:translateY(-11px) scale(0.95); } 28% { opacity:1; transform:translateY(0) scale(1); } 78% { opacity:1; transform:translateY(0) scale(1); } 100% { opacity:0; transform:translateY(5px) scale(0.98); } }
+    @keyframes oneLayerShiftMid { 0%, 22% { transform:translateY(0); } 55% { transform:translateY(5px); opacity:0.92; } 100% { transform:translateY(0); } }
+    @keyframes oneLayerShiftBot { 0%, 22% { transform:translateY(0); opacity:0.95; } 55% { transform:translateY(5px); opacity:0.25; } 100% { transform:translateY(0); opacity:0.95; } }
+    .one-top { animation:oneSheetDrop 2.1s cubic-bezier(0.22,1,0.36,1) infinite; }
+    .one-mid { animation:oneLayerShiftMid 2.1s cubic-bezier(0.22,1,0.36,1) infinite; }
+    .one-bot { animation:oneLayerShiftBot 2.1s cubic-bezier(0.22,1,0.36,1) infinite; }
+    @keyframes viewEnter { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+    .view-enter { animation:viewEnter 0.24s ease both; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-violet-500/30">
+  <div class="matte-backdrop"></div>
+  <div class="matte-grain"></div>
+  <div id="boot-splash" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#090A0F]/95 backdrop-blur-xl transition-opacity duration-500">
+    <div class="matte-glass rounded-3xl p-8 flex flex-col items-center gap-5 border border-violet-400/30">
+      <div class="w-24 h-24 rounded-2xl matte-well flex items-center justify-center border border-violet-400/25 shadow-[0_0_40px_-8px_rgba(139,92,246,0.55)]">
+        <svg width="68" height="68" viewBox="0 0 64 64" fill="none">
+          <path class="one-bot" d="M12 43L32 54L52 43" stroke="#E6C987" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="one-mid" d="M12 33L32 44L52 33" stroke="#A78BFA" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="one-top" d="M32 11L52 22L32 33L12 22L32 11Z" fill="rgba(196,181,253,0.32)" stroke="#DDD6FE" stroke-width="2.4" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="text-center"><div class="text-sm font-semibold tracking-[0.22em] uppercase text-violet-300">ONE Workspace</div><div class="text-xs font-mono text-zinc-400 mt-1">Stacking 3-layer Business OS folders…</div></div>
+      <button onclick="dismissSplash()" class="text-xs text-zinc-400 hover:text-violet-300 cursor-pointer">Skip intro →</button>
+    </div>
+  </div>
+  <div class="sticky top-0 z-40 border-b border-white/10 bg-[#090A0F]/85 backdrop-blur-xl">
+    <div class="max-w-[1600px] mx-auto px-4 h-11 flex items-center justify-between gap-2 overflow-x-auto">
+      <div class="flex items-center gap-2 shrink-0"><span class="w-2 h-2 rounded-full bg-violet-400 shadow-[0_0_10px_#8B5CF6]"></span><span class="text-xs font-semibold">ONE Full UI · <span class="text-violet-300 font-mono">branch: one</span></span></div>
+      <div class="flex items-center gap-1.5 text-xs shrink-0">
+        <button onclick="switchSurface('console')" id="surf-console" class="surf-btn px-2.5 py-1 rounded-lg cursor-pointer">Workspace (14 pages)</button>
+        <button onclick="switchSurface('auth')" id="surf-auth" class="surf-btn px-2.5 py-1 rounded-lg cursor-pointer">Split Auth</button>
+        <button onclick="switchSurface('logout')" id="surf-logout" class="surf-btn px-2.5 py-1 rounded-lg cursor-pointer">Logout</button>
+        <button onclick="replaySplash()" class="px-2.5 py-1 rounded-lg matte-btn-ghost text-violet-300 cursor-pointer">Replay Folder Loader</button>
+      </div>
+    </div>
+  </div>
+  <div id="app-root"></div>
+  <div id="quick-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeQuick()">
+    <div class="matte-glass w-full max-w-md rounded-2xl p-6 space-y-4 border border-violet-400/30">
+      <div class="flex items-center justify-between"><h3 class="text-sm font-bold">Quick Add to ONE</h3><button onclick="closeQuick()" class="text-zinc-400 text-xs cursor-pointer">✕</button></div>
+      <form onsubmit="event.preventDefault(); addTask(this.title.value, this.project.value); this.reset(); closeQuick();" class="space-y-3 text-xs">
+        <input name="title" required placeholder="Task or deliverable title…" class="w-full matte-well rounded-xl px-3.5 py-2.5 text-zinc-100 outline-none" />
+        <select name="project" class="w-full matte-well rounded-xl px-3.5 py-2.5 text-zinc-200 outline-none"><option>BroCode Ecosystem v2</option><option>Business OS Governance</option><option>Client Delivery Sprint</option></select>
+        <button type="submit" class="matte-btn-accent w-full py-2.5 rounded-xl cursor-pointer">Create Task</button>
+      </form>
+    </div>
+  </div>
+  <div id="spot-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-start justify-center pt-20 px-4" onclick="if(event.target===this) closeSpot()">
+    <div class="matte-glass w-full max-w-xl rounded-2xl overflow-hidden border border-violet-400/30">
+      <div class="px-4 py-3 border-b border-white/10 flex items-center gap-3"><input id="spot-input" oninput="renderSpot(this.value)" placeholder="Spotlight search across tasks, docs, clients, pages…" class="w-full bg-transparent text-sm text-zinc-100 outline-none" /><kbd class="px-2 py-0.5 text-[10px] font-mono rounded bg-white/10 text-zinc-400">ESC</kbd></div>
+      <div id="spot-list" class="p-2 max-h-80 overflow-y-auto space-y-1"></div>
+    </div>
+  </div>
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden matte-glass px-4 py-2.5 rounded-xl border border-violet-400/35 text-xs font-medium text-violet-200"></div>
+<script>
+const ICONS = {
+  one:`<svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M16 5L27 11L16 17L5 11L16 5Z" fill="rgba(196,181,253,0.34)" stroke="#C4B5FD" stroke-width="1.7" stroke-linejoin="round"/><path d="M5 16.5L16 22.5L27 16.5" stroke="#A78BFA" stroke-width="1.7" stroke-linecap="round"/><path d="M5 21.5L16 27.5L27 21.5" stroke="#E6C987" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+  home:`<svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M6 14.5L16 6L26 14.5V25.5H19.5V19H12.5V25.5H6V14.5Z" fill="rgba(139,92,246,0.24)" stroke="#C4B5FD" stroke-width="1.75" stroke-linejoin="round"/></svg>`,
+  focus:`<svg width="18" height="18" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" fill="rgba(139,92,246,0.22)" stroke="#C4B5FD" stroke-width="1.75"/><circle cx="16" cy="16" r="4.5" stroke="#DDD6FE" stroke-width="1.5"/><circle cx="16" cy="16" r="1.8" fill="#F5F3FF"/></svg>`,
+  chat:`<svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M6 8.5C6 6.8 7.3 5.5 9 5.5H23C24.7 5.5 26 6.8 26 8.5V19.5C26 21.2 24.7 22.5 23 22.5H13.5L8 27V22.5H9C7.3 22.5 6 21.2 6 19.5V8.5Z" fill="rgba(139,92,246,0.26)" stroke="#C4B5FD" stroke-width="1.75" stroke-linejoin="round"/><circle cx="12" cy="14" r="1.3" fill="#FFF"/><circle cx="16" cy="14" r="1.3" fill="#FFF"/><circle cx="20" cy="14" r="1.3" fill="#FFF"/></svg>`,
+  people:`<svg width="18" height="18" viewBox="0 0 32 32" fill="none"><circle cx="12.5" cy="11.5" r="4" fill="rgba(196,181,253,0.28)" stroke="#C4B5FD" stroke-width="1.7"/><circle cx="21.5" cy="13" r="3" stroke="#A78BFA" stroke-width="1.6"/><path d="M5.5 25C5.5 21 8.5 18.5 12.5 18.5C16.5 18.5 19.5 21 19.5 25" stroke="#C4B5FD" stroke-width="1.7" stroke-linecap="round"/></svg>`,
+  projects:`<svg width="18" height="18" viewBox="0 0 32 32" fill="none"><rect x="5" y="6" width="6.5" height="20" rx="2" fill="rgba(139,92,246,0.28)" stroke="#C4B5FD" stroke-width="1.6"/><rect x="13" y="6" width="6.5" height="14" rx="2" fill="rgba(167,139,250,0.22)" stroke="#A78BFA" stroke-width="1.6"/><rect x="21" y="6" width="6.5" height="17" rx="2" fill="rgba(230,201,135,0.22)" stroke="#E6C987" stroke-width="1.6"/></svg>`,
+  tasks:`<svg width="18" height="18" viewBox="0 0 32 32" fill="none"><rect x="5.5" y="5.5" width="21" height="21" rx="5.5" fill="rgba(16,185,129,0.2)" stroke="#6EE7B7" stroke-width="1.75"/><path d="M11 16.5L14.5 20L21.5 12.5" stroke="#ECFDF5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  crm:`<svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M6 15L11.5 9.5L16 13.5L20.5 9.5L26 15L16 24.5L6 15Z" fill="rgba(139,92,246,0.24)" stroke="#C4B5FD" stroke-width="1.7" stroke-linejoin="round"/></svg>`,
+  docs:`<svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M8 5.5H19L24.5 11V26.5H8V5.5Z" fill="rgba(139,92,246,0.24)" stroke="#C4B5FD" stroke-width="1.75" stroke-linejoin="round"/><path d="M18.5 5.5V11.5H24.5M12 16H20M12 20.5H18" stroke="#F5F3FF" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+  finance:`<svg width="18" height="18" viewBox="0 0 32 32" fill="none"><rect x="4.5" y="7.5" width="23" height="17" rx="4.5" fill="rgba(230,201,135,0.22)" stroke="#E6C987" stroke-width="1.75"/><circle cx="16" cy="16" r="3.5" stroke="#FAF0CA" stroke-width="1.6"/></svg>`,
+  calendar:`<svg width="18" height="18" viewBox="0 0 32 32" fill="none"><rect x="5" y="7.5" width="22" height="19" rx="4.5" fill="rgba(139,92,246,0.22)" stroke="#C4B5FD" stroke-width="1.75"/><path d="M5 13H27M11 4.5V9M21 4.5V9" stroke="#DDD6FE" stroke-width="1.7" stroke-linecap="round"/></svg>`,
+  insights:`<svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M16 4.5L25.5 8.5V15.5C25.5 21.5 21.5 25.8 16 27.5C10.5 25.8 6.5 21.5 6.5 15.5V8.5L16 4.5Z" fill="rgba(16,185,129,0.22)" stroke="#6EE7B7" stroke-width="1.75" stroke-linejoin="round"/><path d="M12.5 16L15 18.5L20 13.5" stroke="#ECFDF5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  billing:`<svg width="18" height="18" viewBox="0 0 32 32" fill="none"><rect x="4.5" y="7.5" width="23" height="17" rx="4.5" fill="rgba(197,160,89,0.24)" stroke="#E6C987" stroke-width="1.75"/><path d="M4.5 13H27.5M9 19H14" stroke="#FAF0CA" stroke-width="1.65" stroke-linecap="round"/></svg>`,
+  settings:`<svg width="18" height="18" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="9.5" fill="rgba(139,92,246,0.2)" stroke="#C4B5FD" stroke-width="1.75" stroke-dasharray="4 3"/><circle cx="16" cy="16" r="4" fill="rgba(245,243,255,0.28)" stroke="#F5F3FF" stroke-width="1.6"/></svg>`,
+  owner:`<svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M5.5 22.5L8 10.5L13.5 15.5L16 8.5L18.5 15.5L24 10.5L26.5 22.5H5.5Z" fill="rgba(230,201,135,0.28)" stroke="#E6C987" stroke-width="1.75" stroke-linejoin="round"/><path d="M6 25.5H26" stroke="#FAF0CA" stroke-width="1.7" stroke-linecap="round"/></svg>`
+};
+function ic(n, sz='sm'){ const c=sz==='lg'?'w-11 h-11 rounded-2xl':sz==='md'?'w-9 h-9 rounded-xl':'w-7 h-7 rounded-lg'; return `<span class="icon-3d-wrap ${c}">${ICONS[n]||ICONS.one}</span>`; }
+const NAV = [['home','Home'],['focus','Focus'],['chat','Chat'],['people','People'],['projects','Projects'],['tasks','My tasks'],['crm','Clients'],['docs','Docs'],['finance','Finance'],['calendar','Calendar'],['insights','Insights'],['billing','Billing'],['settings','Settings'],['owner','Owner console']];
+const S = {
+  surface:'console', page:'home', finish:'balanced', glow:true, focusMins:25, focusRunning:false,
+  tasks:[
+    {id:'t1',title:'Ship Matte Glass v2 across all 5 ecosystem branches',project:'BroCode Ecosystem v2',status:'in_progress',priority:'High',done:false},
+    {id:'t2',title:'Review STD-SEC-001 Drive folder manifests with GAIA',project:'Business OS Governance',status:'todo',priority:'High',done:false},
+    {id:'t3',title:'Finalize Q1 retainer invoice for KasiMarket',project:'Client Delivery Sprint',status:'done',priority:'Medium',done:true}
+  ],
+  chatMsgs:[
+    {who:'Ntokomalo',time:'09:42',text:'All 18 Business OS folders synced cleanly in Google Drive.'},
+    {who:'Desire Gwanzura',time:'09:50',text:'Rolling out the 3-layer folder animation and Matte Glass v2 to ONE now.'}
+  ],
+  clients:[
+    {name:'KasiMarket (Pty) Ltd',stage:'Active Retainer',value:'R48,000 / mo',contact:'Sipho Dlamini'},
+    {name:'Enviro365 Enterprise',stage:'Proposal Sent',value:'R85,000',contact:'Lerato Khumalo'},
+    {name:'Mbali Flour Works',stage:'Onboarding',value:'R24,500',contact:'Precious Gwanzura'}
+  ],
+  invoices:[
+    {id:'INV-2026-041',client:'KasiMarket (Pty) Ltd',amount:'R48,000.00',status:'Paid',due:'01 Dec 2026'},
+    {id:'INV-2026-042',client:'Enviro365 Enterprise',amount:'R42,500.00',status:'Sent',due:'31 Dec 2026'},
+    {id:'INV-2026-043',client:'Mbali Flour Works',amount:'R12,250.00',status:'Draft',due:'05 Jan 2027'}
+  ],
+  docs:[
+    {folder:'01-GOVERNANCE',title:'BroCode Intellect Master Architecture Charter',updated:'2h ago'},
+    {folder:'06-ENGINEERING',title:'Matte Glass v2 & 3D-Outline Component Spec',updated:'Today'},
+    {folder:'18-KNOWLEDGE',title:'REG-KNO-001 Master 72-Book Register',updated:'Yesterday'}
+  ]
+};
+function toast(m){ const e=document.getElementById('toast'); e.textContent=m; e.classList.remove('hidden'); clearTimeout(window._tt); window._tt=setTimeout(()=>e.classList.add('hidden'),2400); }
+function dismissSplash(){ const e=document.getElementById('boot-splash'); e.classList.add('opacity-0','pointer-events-none'); setTimeout(()=>e.classList.add('hidden'),400); }
+function replaySplash(){ const e=document.getElementById('boot-splash'); e.classList.remove('hidden','opacity-0','pointer-events-none'); clearTimeout(window._st); window._st=setTimeout(dismissSplash,2000); }
+function switchSurface(s){ S.surface=s; render(); }
+function goPage(p){ S.surface='console'; S.page=p; render(); }
+function openQuick(){ document.getElementById('quick-modal').classList.remove('hidden'); }
+function closeQuick(){ document.getElementById('quick-modal').classList.add('hidden'); }
+function addTask(t,p){ S.tasks.unshift({id:'t'+Date.now(),title:t,project:p,status:'todo',priority:'High',done:false}); toast('Task added to ONE'); render(); }
+function toggleTask(id){ const t=S.tasks.find(x=>x.id===id); if(t){ t.done=!t.done; t.status=t.done?'done':'in_progress'; render(); } }
+function openSpot(){ document.getElementById('spot-modal').classList.remove('hidden'); renderSpot(''); setTimeout(()=>document.getElementById('spot-input').focus(),20); }
+function closeSpot(){ document.getElementById('spot-modal').classList.add('hidden'); }
+function renderSpot(q){ const list=NAV.filter(([,l])=>l.toLowerCase().includes(q.toLowerCase())); document.getElementById('spot-list').innerHTML=list.map(([id,l])=>`<button onclick="closeSpot();goPage('${id}')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/5 flex items-center gap-3 text-xs cursor-pointer">${ic(id,'sm')}<span>Go to ${l}</span></button>`).join(''); }
+window.addEventListener('keydown', e=>{ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSpot();} if(e.key==='Escape'){closeSpot();closeQuick();} });
+function pageBody(){
+  switch(S.page){
+    case 'home': return `<div class="space-y-6 view-enter"><div class="flex flex-wrap items-center justify-between gap-3"><div><h1 class="text-2xl font-bold">Good morning, Desire</h1><p class="text-xs text-zinc-400">Your unified BroCode Intellect operating workspace.</p></div><button onclick="openQuick()" class="matte-btn-accent px-4 py-2 rounded-xl text-xs cursor-pointer">+ Quick Add</button></div><div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">${[['Open Tasks',S.tasks.filter(t=>!t.done).length,'tasks'],['Monthly Retainers','R157,500','finance'],['Active Projects','3 Sprints','projects'],['GAIA Health','99.98%','insights']].map(([l,v,i])=>`<div class="matte-glass matte-glass-hover rounded-2xl p-5 flex items-start justify-between"><div><div class="text-xs text-zinc-400">${l}</div><div class="text-2xl font-extrabold font-mono mt-1">${v}</div></div>${ic(i,'md')}</div>`).join('')}</div><div class="grid lg:grid-cols-2 gap-5"><div class="matte-glass rounded-2xl p-5 space-y-3"><div class="flex justify-between"><h2 class="text-sm font-semibold">Priority Tasks</h2><button onclick="goPage('tasks')" class="text-xs text-violet-300 cursor-pointer">All tasks →</button></div>${S.tasks.map(t=>`<button onclick="toggleTask('${t.id}')" class="w-full text-left matte-well rounded-xl px-4 py-3 flex items-center justify-between text-xs cursor-pointer"><span class="${t.done?'line-through text-zinc-500':''}">${t.title}</span><span class="accent-pill px-2 py-0.5 rounded text-[10px]">${t.project}</span></button>`).join('')}</div><div class="matte-glass rounded-2xl p-5 space-y-3"><div class="flex justify-between"><h2 class="text-sm font-semibold">Business OS Drive Docs</h2><button onclick="goPage('docs')" class="text-xs text-violet-300 cursor-pointer">Open Docs →</button></div>${S.docs.map(d=>`<div class="matte-well rounded-xl px-4 py-3 flex items-center justify-between text-xs"><div><div class="font-semibold">${d.title}</div><div class="text-[10px] font-mono text-violet-300">${d.folder}</div></div><span class="text-zinc-500">${d.updated}</span></div>`).join('')}</div></div></div>`;
+    case 'focus': return `<div class="max-w-xl mx-auto matte-glass rounded-3xl p-8 text-center space-y-6 view-enter"><div class="flex justify-center">${ic('focus','lg')}</div><h1 class="text-2xl font-bold">Deep Work Focus Session</h1><div class="text-6xl font-extrabold font-mono text-violet-300">${String(S.focusMins).padStart(2,'0')}:00</div><p class="text-xs text-zinc-400">Silences non-critical notifications while keeping GAIA Critical SOS alerts active.</p><div class="flex justify-center gap-3"><button onclick="S.focusRunning=!S.focusRunning;toast(S.focusRunning?'Focus timer started':'Focus timer paused');render()" class="matte-btn-accent px-6 py-2.5 rounded-xl text-xs cursor-pointer">${S.focusRunning?'Pause Session':'Start 25m Sprint'}</button><button onclick="S.focusMins=S.focusMins===25?50:25;render()" class="matte-btn-ghost px-4 py-2.5 rounded-xl text-xs cursor-pointer">Switch to ${S.focusMins===25?'50m':'25m'}</button></div></div>`;
+    case 'chat': return `<div class="matte-glass rounded-2xl p-5 space-y-4 view-enter"><div class="flex items-center justify-between"><h1 class="text-lg font-bold"># leadership-ops</h1><button onclick="toast('Started encrypted ONE video room')" class="matte-btn-accent px-3.5 py-1.5 rounded-xl text-xs cursor-pointer">Start Video Call</button></div><div class="space-y-2.5">${S.chatMsgs.map(m=>`<div class="matte-well rounded-xl p-3.5 text-xs"><div class="flex justify-between mb-1"><strong class="text-violet-300">${m.who}</strong><span class="font-mono text-zinc-500">${m.time}</span></div><p class="text-zinc-200">${m.text}</p></div>`).join('')}</div><form onsubmit="event.preventDefault();S.chatMsgs.push({who:'Desire Gwanzura',time:'Just now',text:this.m.value});this.reset();render()" class="flex gap-2"><input name="m" required placeholder="Message team…" class="flex-1 matte-well rounded-xl px-4 py-2.5 text-xs outline-none" /><button class="matte-btn-accent px-5 py-2.5 rounded-xl text-xs cursor-pointer">Send</button></form></div>`;
+    case 'people': return `<div class="space-y-4 view-enter"><h1 class="text-2xl font-bold">People Directory</h1><div class="grid sm:grid-cols-3 gap-4">${[['Desire Gwanzura','Founder & Principal Architect','Owner'],['Ntokomalo','Co-Founder & Strategy','Admin'],['Thabo Mokoena','Lead SRE & GAIA Ops','Member']].map(([n,r,b])=>`<div class="matte-glass rounded-2xl p-5 space-y-2"><div class="flex items-center justify-between"><strong>${n}</strong><span class="accent-pill px-2 py-0.5 rounded-full text-[10px]">${b}</span></div><div class="text-xs text-zinc-400">${r}</div></div>`).join('')}</div></div>`;
+    case 'projects': return `<div class="space-y-4 view-enter"><div class="flex justify-between"><h1 class="text-2xl font-bold">Projects Kanban</h1><button onclick="openQuick()" class="matte-btn-accent px-3.5 py-2 rounded-xl text-xs cursor-pointer">+ New Card</button></div><div class="grid md:grid-cols-3 gap-4">${[['todo','Backlog'],['in_progress','In Progress'],['done','Shipped']].map(([st,label])=>`<div class="matte-well rounded-2xl p-4 space-y-3"><div class="text-xs font-semibold uppercase tracking-wider text-violet-300">${label}</div>${S.tasks.filter(t=>t.status===st).map(t=>`<div class="matte-glass rounded-xl p-3.5 text-xs space-y-1.5"><div class="font-semibold">${t.title}</div><div class="text-[10px] text-zinc-400">${t.project}</div></div>`).join('')||'<div class="text-xs text-zinc-500">No items</div>'}</div>`).join('')}</div></div>`;
+    case 'tasks': return `<div class="space-y-4 view-enter"><div class="flex justify-between"><h1 class="text-2xl font-bold">My Tasks</h1><button onclick="openQuick()" class="matte-btn-accent px-3.5 py-2 rounded-xl text-xs cursor-pointer">+ Add Task</button></div><div class="matte-glass rounded-2xl p-4 space-y-2">${S.tasks.map(t=>`<button onclick="toggleTask('${t.id}')" class="w-full text-left matte-well rounded-xl px-4 py-3 flex justify-between text-xs cursor-pointer"><span class="${t.done?'line-through text-zinc-500':''}">${t.done?'[✓]':'[ ]'} ${t.title}</span><span class="font-mono text-violet-300">${t.priority}</span></button>`).join('')}</div></div>`;
+    case 'crm': return `<div class="space-y-4 view-enter"><h1 class="text-2xl font-bold">Clients (CRM)</h1><div class="grid md:grid-cols-3 gap-4">${S.clients.map(c=>`<div class="matte-glass rounded-2xl p-5 space-y-2"><div class="font-bold text-sm">${c.name}</div><div class="text-xl font-mono font-bold text-violet-300">${c.value}</div><div class="text-xs text-zinc-400">${c.contact} · <span class="text-emerald-300">${c.stage}</span></div></div>`).join('')}</div></div>`;
+    case 'docs': return `<div class="space-y-4 view-enter"><h1 class="text-2xl font-bold">Business OS Docs (Google Drive Synced)</h1><div class="space-y-2.5">${S.docs.map(d=>`<div class="matte-glass rounded-2xl p-4 flex items-center justify-between text-xs"><div class="flex items-center gap-3">${ic('docs','md')}<div><div class="font-semibold text-sm">${d.title}</div><div class="font-mono text-violet-300 text-[11px]">${d.folder}</div></div></div><span class="text-zinc-400">${d.updated}</span></div>`).join('')}</div></div>`;
+    case 'finance': return `<div class="space-y-4 view-enter"><h1 class="text-2xl font-bold">Finance &amp; ZAR Invoicing</h1><div class="matte-glass rounded-2xl overflow-hidden"><table class="w-full text-left text-xs"><thead class="border-b border-white/10 text-zinc-400"><tr><th class="p-4">Invoice</th><th class="p-4">Client</th><th class="p-4">Amount</th><th class="p-4">Status</th></tr></thead><tbody class="divide-y divide-white/5">${S.invoices.map(i=>`<tr><td class="p-4 font-mono text-violet-300">${i.id}</td><td class="p-4 font-semibold">${i.client}</td><td class="p-4 font-mono">${i.amount}</td><td class="p-4"><span class="accent-pill px-2 py-0.5 rounded-full text-[10px]">${i.status}</span></td></tr>`).join('')}</tbody></table></div></div>`;
+    case 'calendar': return `<div class="space-y-4 view-enter"><h1 class="text-2xl font-bold">Calendar</h1><div class="grid sm:grid-cols-2 gap-4">${[['10:00','Ecosystem Matte Glass v2 Design Review','Google Meet'],['14:00','GAIA & ONE Webhook Architecture Sync','War-Room'],['16:30','KasiMarket Monthly Ops Check-in','Client Call']].map(([t,n,l])=>`<div class="matte-glass rounded-2xl p-5 flex items-center gap-4"><span class="font-mono text-sm font-bold text-violet-300">${t}</span><div><div class="font-semibold text-sm">${n}</div><div class="text-xs text-zinc-400">${l}</div></div></div>`).join('')}</div></div>`;
+    case 'insights': return `<div class="space-y-4 view-enter"><h1 class="text-2xl font-bold">Insights (GAIA Guard)</h1><div class="matte-glass rounded-2xl p-6 space-y-3"><div class="flex items-center gap-3">${ic('insights','md')}<div><div class="font-bold">Connected to GAIA Oversight Engine</div><div class="text-xs text-zinc-400">Streaming 148,920 events/24h · 0 unacknowledged workspace faults</div></div></div></div></div>`;
+    case 'billing': return `<div class="space-y-4 view-enter"><h1 class="text-2xl font-bold">Workspace Billing (ZAR)</h1><div class="grid md:grid-cols-3 gap-4">${[['Starter','R0 / mo'],['Business','R1,990 / mo'],['Enterprise','R5,490 / mo']].map(([n,p])=>`<div class="matte-glass rounded-2xl p-5 space-y-3"><div class="font-bold">${n}</div><div class="text-2xl font-mono font-extrabold text-violet-300">${p}</div><button onclick="toast('Selected ${n} plan')" class="matte-btn-accent w-full py-2 rounded-xl text-xs cursor-pointer">Select ${n}</button></div>`).join('')}</div></div>`;
+    case 'settings': return `<div class="space-y-4 view-enter"><h1 class="text-2xl font-bold">Settings &amp; Matte Appearance</h1><div class="matte-glass rounded-2xl p-5 space-y-3 max-w-xl"><div class="flex justify-between items-center matte-well p-3.5 rounded-xl text-xs"><span>Surface Finish</span><button onclick="S.finish=S.finish==='balanced'?'deep':'balanced';render()" class="matte-btn-ghost px-3 py-1.5 rounded-lg cursor-pointer">${S.finish==='balanced'?'Balanced Glass':'Deep Matte'}</button></div><div class="flex justify-between items-center matte-well p-3.5 rounded-xl text-xs"><span>Violet Ambient Glow</span><button onclick="S.glow=!S.glow;render()" class="matte-btn-accent px-3 py-1.5 rounded-lg cursor-pointer">${S.glow?'Glow: On':'Glow: Off'}</button></div></div></div>`;
+    case 'owner': return `<div class="space-y-4 view-enter"><h1 class="text-2xl font-bold">Owner Console &amp; Ecosystem Admin</h1><div class="matte-glass rounded-2xl p-6 space-y-3 text-xs"><div class="font-semibold text-sm text-violet-300">Auto-Provisioned Business OS Drive Structure</div><p class="text-zinc-400">18 canonical folders active · STD-SEC-001 enforced · Connected to GAIA, LeadForge, ApplyOS, and FX Engine.</p></div></div>`;
+  }
+}
+function render(){
+  document.body.classList.toggle('deep-matte', S.finish==='deep');
+  document.body.classList.toggle('glow-off', !S.glow);
+  document.querySelectorAll('.surf-btn').forEach(b=>{ const a=b.id==='surf-'+S.surface; b.className=`surf-btn px-2.5 py-1 rounded-lg cursor-pointer ${a?'matte-btn-accent':'text-zinc-400 hover:bg-white/5'}`; });
+  const root=document.getElementById('app-root');
+  if(S.surface==='auth'){ root.innerHTML=`<div class="min-h-[calc(100vh-44px)] flex items-center justify-center p-6 view-enter"><div class="matte-glass max-w-md w-full rounded-3xl p-8 space-y-5 text-center"><div class="flex justify-center">${ic('one','lg')}</div><h1 class="text-2xl font-bold">Sign in to ONE</h1><p class="text-xs text-zinc-400">WorkOS Magic Auth · Google OAuth · BroCode SSO</p><button onclick="switchSurface('console')" class="matte-btn-accent w-full py-2.5 rounded-xl text-xs cursor-pointer">Continue into ONE Workspace</button></div></div>`; return; }
+  if(S.surface==='logout'){ root.innerHTML=`<div class="min-h-[calc(100vh-44px)] flex items-center justify-center p-6 view-enter"><div class="matte-glass max-w-md w-full rounded-3xl p-8 space-y-5 text-center"><div class="flex justify-center">${ic('one','lg')}</div><h1 class="text-2xl font-bold">Signed out of ONE</h1><button onclick="switchSurface('auth')" class="matte-btn-accent px-6 py-2.5 rounded-xl text-xs cursor-pointer">Sign in again</button></div></div>`; return; }
+  root.innerHTML=`<div class="flex min-h-[calc(100vh-44px)] max-w-[1600px] mx-auto"><aside class="w-60 shrink-0 hidden md:flex flex-col justify-between p-4 border-r border-white/10 bg-[#0C0E14]/90 backdrop-blur-2xl"><div class="space-y-4"><div class="flex items-center gap-3 px-2">${ic('one','md')}<div><div class="font-bold">ONE</div><div class="text-[10px] font-mono text-violet-300">WORKSPACE v2</div></div></div><nav class="space-y-1">${NAV.map(([id,label])=>`<button onclick="goPage('${id}')" class="nav-item-3d ${S.page===id?'active text-white':'text-zinc-400'} w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-medium cursor-pointer">${ic(id,'sm')}<span>${label}</span></button>`).join('')}</nav></div><div class="matte-well rounded-xl p-3 text-[11px] flex justify-between"><span class="text-violet-300 font-mono">● Synced</span><span class="text-zinc-500">18 folders</span></div></aside><div class="flex-1 flex flex-col min-w-0"><header class="h-14 px-5 border-b border-white/10 bg-[#090A0F]/75 backdrop-blur-xl flex items-center justify-between gap-3"><button onclick="openSpot()" class="matte-well rounded-xl px-3.5 py-1.5 w-72 flex items-center justify-between text-xs text-zinc-400 cursor-pointer"><span>Spotlight search…</span><kbd class="font-mono text-[10px] bg-white/10 px-1.5 py-0.5 rounded">⌘K</kbd></button><div class="flex items-center gap-2"><button onclick="openQuick()" class="matte-btn-accent px-3 py-1.5 rounded-xl text-xs cursor-pointer">+ Quick Add</button><button onclick="switchSurface('logout')" class="matte-btn-ghost px-3 py-1.5 rounded-xl text-xs cursor-pointer">Sign out</button></div></header><main class="p-6 flex-1">${pageBody()}</main></div></div>`;
+}
+render();
+setTimeout(dismissSplash, 1800);
+</script>
+</body>
+</html>

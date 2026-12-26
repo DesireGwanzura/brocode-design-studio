@@ -1,0 +1,32 @@
+/* BroCode Intellect Ecosystem semantic auth & surface tokens (DES-UX-001 / STD-UX-001) */
+:root {
+  --bg-obsidian: #141519;
+  --bg-charcoal: #1E1F24;
+  --bg-surface-elevated: #262830;
+  --border-subtle: rgba(248, 249, 250, 0.10);
+  --border-strong: rgba(248, 249, 250, 0.18);
+  --accent-gold: #C5A059;
+  --accent-gold-hover: #D6B36E;
+  --accent-gold-ink: #141519;
+  --accent-gold-glow: rgba(197, 160, 89, 0.22);
+  --text-crisp: #F8F9FA;
+  --text-muted-dark: #9CA3AF;
+  --text-subtle-dark: #6B7280;
+  --auth-hero-grad: radial-gradient(900px 540px at 12% 10%, rgba(197, 160, 89, 0.42), transparent 62%),
+    radial-gradient(700px 500px at 90% 90%, rgba(99, 102, 241, 0.55), transparent 60%),
+    linear-gradient(145deg, #27225e 0%, #1d3557 48%, #141519 100%);
+  --auth-orb-grad: conic-gradient(from 0deg, rgba(197, 160, 89, 0.65), rgba(99, 102, 241, 0.65), rgba(34, 211, 238, 0.55), rgba(197, 160, 89, 0.65));
+  --auth-glass-bg: rgba(255, 255, 255, 0.08);
+  --auth-glass-border: rgba(255, 255, 255, 0.16);
+  --auth-card-shadow: 0 24px 64px -20px rgba(0, 0, 0, 0.65);
+  --auth-err-bg: rgba(239, 68, 68, 0.14);
+  --auth-err-border: rgba(239, 68, 68, 0.35);
+  --auth-err-text: #FCA5A5;
+  --auth-ok-bg: rgba(16, 185, 129, 0.14);
+  --auth-ok-border: rgba(16, 185, 129, 0.35);
+  --auth-ok-text: #6EE7B7;
+  --auth-google-blue: #4285F4;
+  --auth-google-green: #34A853;
+  --auth-google-yellow: #FBBC05;
+  --auth-google-red: #EA4335;
+}
