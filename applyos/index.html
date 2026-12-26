@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApplyOS + HCE — Complete Matte Glass &amp; 3D-Outline UI v2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root { --bg-canvas:#090A0F; --surface-matte:rgba(20,22,30,0.78); --surface-well:rgba(11,13,19,0.78); --border-matte:rgba(255,255,255,0.075); --rim-top:rgba(255,255,255,0.055); --app-accent:#38BDF8; --app-accent-2:#BAE6FD; --app-glow:rgba(56,189,248,0.34); }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#090A0F; color:#EFEFF3; font-family:'Inter',sans-serif; overflow-x:hidden; }
+    .matte-backdrop { position:fixed; inset:0; z-index:-3; pointer-events:none; background:radial-gradient(680px circle at 12% 10%, rgba(56,189,248,0.18), transparent 62%), radial-gradient(580px circle at 88% 84%, rgba(186,230,253,0.11), transparent 64%), #090A0F; }
+    .matte-grain { position:fixed; inset:0; z-index:-2; pointer-events:none; opacity:0.038; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    .matte-glass { background:var(--surface-matte); backdrop-filter:blur(22px) saturate(135%); -webkit-backdrop-filter:blur(22px) saturate(135%); border:1px solid var(--border-matte); box-shadow:inset 0 1px 0 var(--rim-top), 0 18px 42px -18px rgba(0,0,0,0.84), 0 0 34px -16px var(--app-glow); }
+    .matte-well { background:var(--surface-well); border:1px solid rgba(255,255,255,0.06); box-shadow:inset 0 2px 10px rgba(0,0,0,0.45); }
+    .matte-btn-accent { background:linear-gradient(180deg,#7DD3FC,#38BDF8); color:#051522; font-weight:600; box-shadow:inset 0 1px 0 rgba(255,255,255,0.28), 0 10px 24px -10px var(--app-glow); }
+    .matte-btn-ghost { background:rgba(255,255,255,0.045); border:1px solid rgba(255,255,255,0.095); color:#E4E4EA; }
+    .icon-3d-wrap { display:inline-flex; align-items:center; justify-content:center; border-radius:12px; background:linear-gradient(160deg,rgba(255,255,255,0.065),rgba(255,255,255,0.015)); border:1px solid rgba(255,255,255,0.085); box-shadow:inset 0 1px 0 rgba(255,255,255,0.09), 0 8px 18px -8px rgba(0,0,0,0.78), 0 0 18px -6px var(--app-glow); flex-shrink:0; }
+    .nav-item-3d { border:1px solid transparent; transition:all 0.2s ease; }
+    .nav-item-3d.active { background:linear-gradient(90deg,rgba(56,189,248,0.16),rgba(255,255,255,0.02)); border-color:rgba(56,189,248,0.4); }
+    .accent-pill { background:rgba(56,189,248,0.15); border:1px solid rgba(56,189,248,0.38); color:#BAE6FD; }
+    /* ApplyOS Orbiting Arrow Around the Globe Animation */
+    @keyframes aoOrbit { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+    .ao-orbit-arrow { transform-origin:32px 32px; animation:aoOrbit 2.2s linear infinite; }
+    @keyframes viewEnter { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+    .view-enter { animation:viewEnter 0.24s ease both; }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <div class="matte-backdrop"></div>
+  <div class="matte-grain"></div>
+  <div id="boot-splash" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#090A0F]/95 backdrop-blur-xl transition-opacity duration-500">
+    <div class="matte-glass rounded-3xl p-8 flex flex-col items-center gap-5 border border-sky-400/30">
+      <div class="w-24 h-24 rounded-2xl matte-well flex items-center justify-center border border-sky-400/25 shadow-[0_0_40px_-8px_rgba(56,189,248,0.55)]">
+        <svg width="68" height="68" viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="16" fill="rgba(56,189,248,0.2)" stroke="#38BDF8" stroke-width="2"/>
+          <ellipse cx="32" cy="32" rx="16" ry="7" stroke="#7DD3FC" stroke-width="1.4" stroke-dasharray="3 3"/>
+          <ellipse cx="32" cy="32" rx="7" ry="16" stroke="#7DD3FC" stroke-width="1.4"/>
+          <g class="ao-orbit-arrow">
+            <circle cx="32" cy="32" r="24" stroke="rgba(186,230,253,0.35)" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <path d="M51 17L58 18L55 24.5" stroke="#E0F2FE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M46 21L57 18.5" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+      <div class="text-center"><div class="text-sm font-semibold tracking-[0.22em] uppercase text-sky-300">ApplyOS + HCE</div><div class="text-xs font-mono text-zinc-400 mt-1">Orbiting global career &amp; candidate graph…</div></div>
+      <button onclick="dismissSplash()" class="text-xs text-zinc-400 hover:text-sky-300 cursor-pointer">Skip intro →</button>
+    </div>
+  </div>
+  <div class="sticky top-0 z-40 border-b border-white/10 bg-[#090A0F]/85 backdrop-blur-xl">
+    <div class="max-w-[1600px] mx-auto px-4 h-11 flex items-center justify-between gap-2 overflow-x-auto">
+      <div class="flex items-center gap-2 shrink-0"><span class="w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_10px_#38BDF8]"></span><span class="text-xs font-semibold">ApplyOS + HCE Full UI · <span class="text-sky-300 font-mono">branch: applyos</span></span></div>
+      <div class="flex items-center gap-1.5 text-xs shrink-0">
+        <button onclick="switchMode('candidate')" id="mode-candidate" class="mode-btn px-2.5 py-1 rounded-lg cursor-pointer">Candidate Mode (6 views)</button>
+        <button onclick="switchMode('recruiter')" id="mode-recruiter" class="mode-btn px-2.5 py-1 rounded-lg cursor-pointer">Recruiter + HCE (3 views)</button>
+        <button onclick="replaySplash()" class="px-2.5 py-1 rounded-lg matte-btn-ghost text-sky-300 cursor-pointer">Replay Globe Loader</button>
+      </div>
+    </div>
+  </div>
+  <div id="app-root"></div>
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden matte-glass px-4 py-2.5 rounded-xl border border-sky-400/35 text-xs font-medium text-sky-200"></div>
+<script>
+const GLOBE_SVG = `<svg width="18" height="18" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10.5" fill="rgba(56,189,248,0.25)" stroke="#38BDF8" stroke-width="1.75"/><circle cx="16" cy="16" r="5.5" stroke="#BAE6FD" stroke-width="1.4" stroke-dasharray="2.5 2.5"/><path d="M16 16L22.5 9.5M22.5 9.5H18.5M22.5 9.5V13.5" stroke="#E0F2FE" stroke-width="1.65" stroke-linecap="round"/></svg>`;
+function ic(sz='sm'){ const c=sz==='lg'?'w-11 h-11 rounded-2xl':sz==='md'?'w-9 h-9 rounded-xl':'w-7 h-7 rounded-lg'; return `<span class="icon-3d-wrap ${c}">${GLOBE_SVG}</span>`; }
+const S = {
+  mode:'candidate', page:'pipeline',
+  weights:{ skills:35, exp:25, domain:20, velocity:10, culture:10 },
+  apps:[
+    {company:'Luno Engineering',role:'Senior AI Systems Engineer',stage:'Interview',fit:94,salary:'R1.15M'},
+    {company:'Takealot Group',role:'Staff Full-Stack Architect',stage:'Applied',fit:91,salary:'R1.25M'},
+    {company:'OfferZen Labs',role:'Principal Platform Engineer',stage:'Saved',fit:89,salary:'R1.10M'}
+  ],
+  candidates:[
+    {name:'Desire Gwanzura',role:'Principal Full-Stack & AI',skills:96,exp:90,domain:95,velocity:94,culture:92},
+    {name:'Kabelo Maseko',role:'Staff Distributed Systems',skills:91,exp:94,domain:86,velocity:85,culture:88},
+    {name:'Zanele Dube',role:'Senior ML Engineer',skills:89,exp:84,domain:93,velocity:92,culture:95}
+  ]
+};
+function toast(m){ const e=document.getElementById('toast'); e.textContent=m; e.classList.remove('hidden'); clearTimeout(window._tt); window._tt=setTimeout(()=>e.classList.add('hidden'),2400); }
+function dismissSplash(){ const e=document.getElementById('boot-splash'); e.classList.add('opacity-0','pointer-events-none'); setTimeout(()=>e.classList.add('hidden'),400); }
+function replaySplash(){ const e=document.getElementById('boot-splash'); e.classList.remove('hidden','opacity-0','pointer-events-none'); clearTimeout(window._st); window._st=setTimeout(dismissSplash,2000); }
+function switchMode(m){ S.mode=m; S.page=m==='candidate'?'pipeline':'recruiter-matches'; render(); }
+function goPage(p){ S.page=p; render(); }
+function hceScore(c){
+  const w=S.weights; const tot=w.skills+w.exp+w.domain+w.velocity+w.culture||1;
+  return Math.round((c.skills*w.skills + c.exp*w.exp + c.domain*w.domain + c.velocity*w.velocity + c.culture*w.culture)/tot);
+}
+function pageBody(){
+  switch(S.page){
+    case 'pipeline': return `<div class="space-y-5 view-enter"><div class="flex justify-between"><h1 class="text-2xl font-bold">Candidate Application Pipeline</h1><button onclick="goPage('composer')" class="matte-btn-accent px-4 py-2 rounded-xl text-xs cursor-pointer">+ Compose Application</button></div><div class="grid md:grid-cols-3 gap-4">${S.apps.map(a=>`<div class="matte-glass rounded-2xl p-5 space-y-2.5 text-xs"><div class="flex justify-between"><span class="accent-pill px-2 py-0.5 rounded-full text-[10px]">${a.stage}</span><span class="font-mono text-sky-300">${a.fit}% Match</span></div><div class="font-bold text-sm">${a.role}</div><div class="text-zinc-400">${a.company} · ${a.salary}</div></div>`).join('')}</div></div>`;
+    case 'drive': return `<div class="space-y-4 view-enter"><h1 class="text-2xl font-bold">Drive Application Workspace</h1><div class="matte-glass rounded-2xl p-5 space-y-2 text-xs"><div class="matte-well rounded-xl p-3.5 flex justify-between"><span>Luno Engineering / Tailored_CV_2026.pdf + Certificates</span><span class="text-sky-300 font-mono">Synced</span></div><div class="matte-well rounded-xl p-3.5 flex justify-between"><span>Takealot Group / Tailored_CV_2026.pdf</span><span class="text-sky-300 font-mono">Synced</span></div></div></div>`;
+    case 'composer': return `<div class="space-y-4 view-enter"><h1 class="text-2xl font-bold">AI Application Composer</h1><div class="matte-glass rounded-2xl p-6 space-y-4 max-w-2xl text-xs"><input value="Senior AI Systems Engineer — Luno" class="w-full matte-well rounded-xl px-4 py-2.5 text-zinc-100 outline-none"/><textarea rows="5" class="w-full matte-well rounded-xl p-4 text-zinc-200 outline-none">Dear Hiring Team, I am applying for the Senior AI Systems Engineer role. Attached are my tailored CV and supporting certificates as PDFs.</textarea><button onclick="toast('Tailored CV & cover letter PDF generated in Drive')" class="matte-btn-accent px-5 py-2.5 rounded-xl cursor-pointer">Generate PDF Bundle</button></div></div>`;
+    case 'profile': return `<div class="space-y-4 view-enter"><h1 class="text-2xl font-bold">Candidate Master Profile</h1><div class="matte-glass rounded-2xl p-6 space-y-2 text-xs"><div class="text-base font-bold">Desire Gwanzura</div><div class="text-sky-300">Centurion, South Africa · Full-Stack, Cloud &amp; AI Systems Architect</div><div class="text-zinc-400 pt-2">Skills: TypeScript, React, Python, Java/Spring, Supabase, WorkOS, Multi-Tenant SaaS</div></div></div>`;
+    case 'certs': return `<div class="space-y-4 view-enter"><h1 class="text-2xl font-bold">Certificates Vault</h1><div class="grid sm:grid-cols-2 gap-4 text-xs">${['BSc Computer Science Degree PDF','AWS & Cloud Architecture Certificate','Anthropic Claude Developer Certification'].map(c=>`<div class="matte-glass rounded-2xl p-4 flex justify-between items-center"><span>${c}</span><span class="accent-pill px-2 py-0.5 rounded">Verified PDF</span></div>`).join('')}</div></div>`;
+    case 'storage': return `<div class="space-y-4 view-enter"><h1 class="text-2xl font-bold">Storage &amp; Quotas</h1><div class="matte-glass rounded-2xl p-5 space-y-3 text-xs"><div class="flex justify-between"><span>Encrypted Vault Usage</span><span class="font-mono text-sky-300">142 MB / 5 GB</span></div><div class="h-2 rounded-full bg-white/5"><div class="h-full bg-sky-400 rounded-full" style="width:12%"></div></div></div></div>`;
+    case 'recruiter-vacancies': return `<div class="space-y-4 view-enter"><h1 class="text-2xl font-bold">Recruiter Vacancies</h1><div class="matte-glass rounded-2xl p-5 space-y-3 text-xs"><div class="matte-well rounded-xl p-4 flex justify-between items-center"><div><strong class="text-sm">Principal AI &amp; Platform Architect</strong><div class="text-zinc-400">140 candidates ranked by HCE · Johannesburg / Hybrid</div></div><button onclick="goPage('recruiter-matches')" class="matte-btn-accent px-4 py-2 rounded-xl cursor-pointer">Open HCE Ranking</button></div></div></div>`;
+    case 'recruiter-matches':
+      const ranked=[...S.candidates].map(c=>({...c,score:hceScore(c)})).sort((a,b)=>b.score-a.score);
+      return `<div class="space-y-5 view-enter"><h1 class="text-2xl font-bold">HCE 5-Priority-Weight Candidate Ranking</h1><div class="grid lg:grid-cols-12 gap-5"><div class="lg:col-span-5 matte-glass rounded-2xl p-5 space-y-4 text-xs"><div class="font-semibold text-sky-300">Live HCE Priority Weights (Drag to Re-Rank)</div>${Object.entries(S.weights).map(([k,v])=>`<div><div class="flex justify-between mb-1"><span class="capitalize">${k}</span><span class="font-mono text-sky-300">${v}%</span></div><input type="range" min="0" max="60" value="${v}" oninput="S.weights.${k}=Number(this.value);render()" class="w-full accent-sky-400 cursor-pointer"/></div>`).join('')}</div><div class="lg:col-span-7 space-y-3">${ranked.map((c,i)=>`<div class="matte-glass rounded-2xl p-5 flex items-center justify-between text-xs"><div class="flex items-center gap-3"><span class="w-8 h-8 rounded-xl matte-well flex items-center justify-center font-mono font-bold text-sky-300">#${i+1}</span><div><div class="font-bold text-sm">${c.name}</div><div class="text-zinc-400">${c.role}</div></div></div><div class="text-right"><div class="text-2xl font-extrabold font-mono text-sky-300">${c.score}</div><div class="text-[10px] text-zinc-500">HCE SCORE</div></div></div>`).join('')}</div></div></div>`;
+    case 'drive-permissions': return `<div class="space-y-4 view-enter"><h1 class="text-2xl font-bold">Drive Permissions (STD-SEC-001)</h1><div class="matte-glass rounded-2xl p-6 text-xs text-zinc-300">ApplyOS accesses only user-authorized CV &amp; Application folders with zero cross-tenant leakage. Audited continuously by GAIA Oversight.</div></div>`;
+  }
+}
+function render(){
+  document.querySelectorAll('.mode-btn').forEach(b=>{ const a=b.id==='mode-'+S.mode; b.className=`mode-btn px-2.5 py-1 rounded-lg cursor-pointer ${a?'matte-btn-accent':'text-zinc-400 hover:bg-white/5'}`; });
+  const nav = S.mode==='candidate'
+    ? [['pipeline','Pipeline'],['drive','Drive Workspace'],['composer','AI Composer'],['profile','Profile'],['certs','Certificates'],['storage','Storage'],['drive-permissions','STD-SEC-001']]
+    : [['recruiter-vacancies','Vacancies'],['recruiter-matches','HCE 5-Weight Matches'],['drive-permissions','STD-SEC-001']];
+  document.getElementById('app-root').innerHTML=`<div class="flex min-h-[calc(100vh-44px)] max-w-[1600px] mx-auto"><aside class="w-60 shrink-0 hidden md:flex flex-col justify-between p-4 border-r border-white/10 bg-[#0C0E14]/90 backdrop-blur-2xl"><div class="space-y-4"><div class="flex items-center gap-3 px-2">${ic('md')}<div><div class="font-bold">ApplyOS</div><div class="text-[10px] font-mono text-sky-300">+ HCE ENGINE v2</div></div></div><nav class="space-y-1">${nav.map(([id,label])=>`<button onclick="goPage('${id}')" class="nav-item-3d ${S.page===id?'active text-white':'text-zinc-400'} w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-medium cursor-pointer">${ic('sm')}<span>${label}</span></button>`).join('')}</nav></div><div class="matte-well rounded-xl p-3 text-[11px] flex justify-between"><span class="text-sky-300 font-mono">● HCE Active</span><span class="text-zinc-500 capitalize">${S.mode}</span></div></aside><div class="flex-1 flex flex-col min-w-0"><header class="h-14 px-5 border-b border-white/10 bg-[#090A0F]/75 backdrop-blur-xl flex items-center justify-between"><span class="text-xs font-mono text-zinc-400">ApplyOS · ${S.mode.toUpperCase()} MODE</span><button onclick="switchMode(S.mode==='candidate'?'recruiter':'candidate')" class="matte-btn-ghost px-3 py-1.5 rounded-xl text-xs text-sky-300 cursor-pointer">Switch to ${S.mode==='candidate'?'Recruiter + HCE':'Candidate'}</button></header><main class="p-6 flex-1">${pageBody()}</main></div></div>`;
+}
+render();
+setTimeout(dismissSplash, 1900);
+</script>
+</body>
+</html>

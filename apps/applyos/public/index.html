@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApplyOS v1 — Google-First Job Application OS</title>
+  <link rel="icon" type="image/svg+xml" href="/icons/app.svg" />
+  <link rel="stylesheet" href="/tokens.css" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/matte-ecosystem.css" />
+  <script src="/matte-sync.js" data-bc-app="applyos" defer></script>
+  <meta name="theme-color" content="#090A0F" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+</head>
+<body class="auth-pending">
+  <div class="app-shell">
+    <!-- Collapsible Left Sidebar (6 capped top-level links per BroCode Playbook) -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-brand">
+        <div class="brand-mark">
+          <div class="brand-icon" aria-hidden="true" style="padding:0;overflow:hidden;background:transparent;">
+            <img src="/icons/app.svg" alt="" width="30" height="30" style="display:block;border-radius:8px;" />
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">ApplyOS</span>
+            <span class="brand-sub">BroCode v1</span>
+          </div>
+        </div>
+        <button id="btnCollapseSidebar" class="btn btn-ghost btn-icon desktop-only" title="Collapse sidebar" aria-label="Collapse sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label" data-mode="candidate">Workspace</div>
+        <button class="nav-item active" data-view="pipeline" data-mode="candidate" title="Pipeline">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span class="nav-label">Pipeline</span>
+          <span id="navCountPipeline" class="nav-badge">0</span>
+        </button>
+        <button class="nav-item" data-view="drive" data-mode="candidate" title="Drive Vault">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <span class="nav-label">Drive Vault</span>
+          <span id="navCountDrive" class="nav-badge">0</span>
+        </button>
+        <button class="nav-item" data-view="composer" data-mode="candidate" title="Email &amp; PDF Sender">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span class="nav-label">Email &amp; PDF Sender</span>
+        </button>
+
+        <div class="nav-section-label" data-mode="candidate">Google Source of Truth</div>
+        <button class="nav-item" data-view="profile" data-mode="candidate" title="Profile (Drive)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span class="nav-label">Profile (Drive)</span>
+        </button>
+        <button class="nav-item" data-view="certs" data-mode="candidate" title="Certificate Vault">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          <span class="nav-label">Certificate Vault</span>
+        </button>
+        <button class="nav-item" data-view="storage" data-mode="candidate" title="Storage &amp; DB">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+          <span class="nav-label">Storage &amp; DB</span>
+        </button>
+
+        <div class="nav-section-label hidden" data-mode="recruiter">Recruiter Workspace</div>
+        <button class="nav-item hidden" data-view="recruiter-vacancies" data-mode="recruiter" title="My Vacancies">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          <span class="nav-label">My Vacancies</span>
+        </button>
+        <button class="nav-item hidden" data-view="recruiter-matches" data-mode="recruiter" title="Candidate Matches">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span class="nav-label">Candidate Matches</span>
+        </button>
+        <button class="nav-item" data-view="drive-permissions" title="Drive &amp; Permissions">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span class="nav-label">Drive &amp; Permissions</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div id="userAvatar" class="avatar">AP</div>
+        <div class="sidebar-footer-text">
+          <div id="footerName" class="footer-name">ApplyOS User</div>
+          <div id="footerEmail" class="footer-email">Not connected</div>
+        </div>
+        <button id="btnLogout" class="btn btn-ghost btn-icon sidebar-logout hidden" title="Sign out" aria-label="Sign out">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-wrap">
+      <!-- 56px Sticky Top Command Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="btnMobileMenu" class="btn btn-ghost btn-icon mobile-only" aria-label="Open menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="breadcrumb">
+            <span class="breadcrumb-root">ApplyOS</span>
+            <span class="breadcrumb-sep">/</span>
+            <span id="breadcrumbCurrent" class="breadcrumb-current">Pipeline</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div id="modeToggle" style="display:inline-flex;border:1px solid var(--border-subtle);border-radius:8px;overflow:hidden;font-size:12px;" title="Switch Candidate / Recruiter workspace">
+            <button type="button" id="btnModeCandidate" class="btn btn-ghost" style="border-radius:0;padding:4px 9px;font-size:11.5px;">Candidate</button>
+            <button type="button" id="btnModeRecruiter" class="btn btn-ghost" style="border-radius:0;padding:4px 9px;font-size:11.5px;">Recruiter</button>
+          </div>
+          <button id="btnCmdPalette" class="cmd-trigger" aria-label="Open command palette">
+            <span style="display:flex;align-items:center;gap:6px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <span class="cmd-label">Search commands...</span>
+            </span>
+            <span class="kbd">⌘K</span>
+          </button>
+          <button id="btnThemeToggle" class="btn btn-secondary btn-icon" title="Toggle dark/light theme" aria-label="Toggle theme">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+          </button>
+          <button id="btnDiscover" class="btn btn-secondary" title="Fetch live vacancies from connected feeds">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            <span>Discover</span>
+          </button>
+          <button id="btnNewRole" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Add Role</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div id="modeBanner" class="mode-banner hidden"></div>
+        <div id="mainContainer"></div>
+        <footer class="app-footer">
+          <span>ApplyOS &bull; Google-First Architecture &bull; 0 B PDFs on server</span>
+          <div style="display:flex;gap:14px;">
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/terms">Terms of Service</a>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="mobileBackdrop" class="backdrop hidden"></div>
+
+  <!-- 420px Right-Hand Slide-Over Detail Drawer -->
+  <div id="drawerBackdrop" class="backdrop hidden"></div>
+  <aside id="detailDrawer" class="drawer hidden" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-head">
+      <div style="min-width:0;">
+        <h3 id="drawerTitle" style="margin:0;font-size:15px;font-weight:700;">Role Details</h3>
+        <div id="drawerSub" class="card-sub"></div>
+      </div>
+      <button id="btnCloseDrawer" class="btn btn-ghost btn-icon" aria-label="Close drawer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+    <div id="drawerFoot" class="drawer-foot"></div>
+  </aside>
+
+  <!-- Discover Vacancies Modal -->
+  <div id="discoverBackdrop" class="backdrop hidden"></div>
+  <div id="discoverModal" class="modal-wrap hidden" role="dialog" aria-modal="true" aria-labelledby="discoverTitle">
+    <div class="modal" style="max-width:740px;">
+      <div class="card-header">
+        <div>
+          <h3 id="discoverTitle" class="card-title">Discover Live Vacancies</h3>
+          <p class="card-sub">Pulls live roles from Remotive, RemoteOK, Arbeitnow (and Adzuna/Jooble/RSS if configured), scored against your Drive <code>profile.json</code>.</p>
+        </div>
+        <button id="btnCloseDiscover" class="btn btn-ghost btn-icon" aria-label="Close discover modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="discoverForm" class="card-body" style="border-bottom:1px solid var(--border-subtle);padding-bottom:14px;">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;">
+          <div class="field" style="flex:2;min-width:200px;">
+            <label for="dKeywords">Role / Stack Keywords</label>
+            <input id="dKeywords" class="input" placeholder="e.g. java, react, developer (blank = uses your profile)" />
+          </div>
+          <div class="field" style="width:120px;">
+            <label for="dMinScore">Min Fit (%)</label>
+            <input id="dMinScore" type="number" min="0" max="100" value="55" class="input num" />
+          </div>
+          <button id="btnFetchVacancies" type="submit" class="btn btn-primary">Pull Vacancies</button>
+        </div>
+      </form>
+      <div id="discoverResults" style="max-height:420px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;">
+        <div style="text-align:center;padding:24px;color:var(--text-muted);font-size:12.5px;">Click <strong>Pull Vacancies</strong> to fetch live roles and rank them against your profile.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Role Modal -->
+  <div id="addRoleBackdrop" class="backdrop hidden"></div>
+  <div id="addRoleModal" class="modal-wrap hidden" role="dialog" aria-modal="true" aria-labelledby="addRoleTitle">
+    <div class="modal">
+      <div class="card-header">
+        <div>
+          <h3 id="addRoleTitle" class="card-title">Add Role &amp; Auto-Provision Folder</h3>
+          <p class="card-sub">Tailors CV from <code>profile.json</code>, matches certificates, creates Drive folder &amp; draft.</p>
+        </div>
+        <button id="btnCloseAddRole" class="btn btn-ghost btn-icon" aria-label="Close modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="addRoleForm" class="card-body">
+        <div class="form-grid">
+          <div class="field">
+            <label for="mCompany">Company</label>
+            <input id="mCompany" class="input" required placeholder="e.g. Standard Bank" />
+          </div>
+          <div class="field">
+            <label for="mRole">Role Title</label>
+            <input id="mRole" class="input" required placeholder="e.g. Java & Spring Boot Developer" />
+          </div>
+          <div class="field">
+            <label for="mLocation">Location</label>
+            <input id="mLocation" class="input" value="Centurion / Hybrid" />
+          </div>
+          <div class="field">
+            <label for="mRoute">Application Route</label>
+            <select id="mRoute" class="select">
+              <option value="email">Email (PDF Only, Zero Links)</option>
+              <option value="portal">Portal Only</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label id="mTargetLabel" for="mTarget">Recruiter Email Address</label>
+            <input id="mTarget" type="email" class="input" required placeholder="careers@company.co.za" />
+          </div>
+          <div class="field full">
+            <label for="mJd">Job Description / Stack Keywords</label>
+            <textarea id="mJd" class="textarea" rows="3" placeholder="e.g. Java, Spring Boot, React, SQL, REST APIs, microservices..."></textarea>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px;">
+          <button type="button" id="btnCancelAddRole" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Tailor PDF &amp; Create Folder</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Command Palette (⌘K / Ctrl+K) -->
+  <div id="cmdBackdrop" class="backdrop hidden"></div>
+  <div id="cmdModal" class="modal-wrap hidden" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="modal" style="max-width:480px;">
+      <div style="padding:12px 14px;border-bottom:1px solid var(--border-subtle);display:flex;align-items:center;gap:8px;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted);"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="cmdInput" class="input" style="border:none;padding:2px 0;background:transparent;" placeholder="Jump to view or run an action..." />
+        <span class="kbd">ESC</span>
+      </div>
+      <div id="cmdList" style="max-height:280px;overflow-y:auto;padding:6px 0;"></div>
+    </div>
+  </div>
+
+  <!-- Floating Bulk Action Bar -->
+  <div id="bulkBar" class="bulk-bar hidden">
+    <span id="bulkCount" style="font-size:12px;font-weight:600;">0 selected</span>
+    <button id="btnBulkExport" class="btn btn-sm btn-secondary">Export CSV</button>
+    <button id="btnBulkClear" class="btn btn-sm btn-ghost" style="color:#E5E7EB;">Clear</button>
+  </div>
+
+  <!-- Toast Stack (4s auto-dismiss with hover pause) -->
+  <div id="toastStack" class="toast-stack" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="/app.js"></script>
+  <script src="/pwa.js" defer></script>
+</body>
+</html>
