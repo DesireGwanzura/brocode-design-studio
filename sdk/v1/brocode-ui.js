@@ -7,7 +7,7 @@
 (function (global) {
   'use strict';
 
-  const STUDIO_ORIGIN = 'https://brocode-design-studio.pages.dev';
+  const STUDIO_ORIGIN = 'https://brocode-gaia.pages.dev/owner';
   const DEFAULT_RESOLVE_URL = 'https://brocode-gaia.pages.dev/api/v1/design-studio/resolve';
 
   const APP_PALETTES = {
