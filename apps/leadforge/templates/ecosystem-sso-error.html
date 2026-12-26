@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Sign-in error')}"></head>
+<body>
+<main class="main" style="max-width:560px;margin:60px auto">
+  <div class="card">
+    <h1>Sign-in request rejected</h1>
+    <p th:text="${message}">Error</p>
+    <p class="muted">Return to the application you came from and try again.</p>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Recovery codes')}"></head>
+<body>
+<div class="auth" style="max-width:480px">
+  <h1 class="logo" style="padding:0;font-size:30px">⚡ LeadForge</h1>
+  <p class="sub">LeadForge account</p>
+  <div class="card">
+    <h3 th:text="${title}">Recovery codes</h3>
+    <p>Save these recovery codes somewhere safe. Each works once if you lose access to your authenticator. <strong>They are shown only now.</strong></p>
+    <ul style="list-style:none;padding:0;columns:2;font-family:ui-monospace,monospace;font-size:16px">
+      <li th:each="c : ${codes}" th:text="${c}">XXXXX-XXXXX</li>
+    </ul>
+    <p><a class="btn" th:href="@{${continueUrl}}">I have saved these codes</a></p>
+  </div>
+</div>
+</body>
+</html>

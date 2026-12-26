@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="viewas" th:if="${ecoRealAdmin}" style="margin:8px 0">
+  <form th:action="@{/ecosystem/view-as}" method="post">
+    <button class="sec sm" type="submit" th:text="${ecoViewAs} ? '↩ Back to admin view' : '👁 View as user'">View as user</button>
+  </form>
+  <div class="muted" th:if="${ecoViewAs}" style="font-size:12px;margin-top:4px">Viewing as a normal user</div>
+</div>
+</body>
+</html>

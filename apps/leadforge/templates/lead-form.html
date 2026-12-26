@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Lead')}"></head>
+<body>
+<div class="shell">
+<div th:replace="~{fragments :: nav}"></div>
+<main class="main" style="max-width:820px">
+  <div class="head"><h1 th:text="${lead.id == null} ? 'New lead' : 'Edit lead'">Lead</h1></div>
+  <div th:replace="~{fragments :: flash}"></div>
+  <div class="flash warn" th:if="${duplicate}">
+    Possible duplicate: <a th:href="@{/leads/{id}(id=${duplicate.id})}" th:text="${duplicate.name}"></a>. Submit again with "Create anyway" if this is a different business.
+  </div>
+  <form class="card" method="post" th:action="${lead.id == null} ? @{/leads} : @{/leads/{id}/edit(id=${lead.id})}">
+    <div class="grid g2">
+      <div><label>Business / lead name *</label><input name="name" th:value="${lead.name}" required></div>
+      <div><label>Contact person</label><input name="contactName" th:value="${lead.contactName}"></div>
+      <div><label>Email</label><input type="email" name="email" th:value="${lead.email}"></div>
+      <div><label>Phone (WhatsApp format, e.g. 082 123 4567)</label><input name="phone" th:value="${lead.phone}"></div>
+      <div><label>Website</label><input name="website" th:value="${lead.website}" placeholder="example.co.za"></div>
+      <div><label>Industry</label><input name="industry" th:value="${lead.industry}"></div>
+      <div><label>City</label><input name="city" th:value="${lead.city}"></div>
+      <div><label>Region / province</label><input name="region" th:value="${lead.region}" placeholder="Gauteng"></div>
+      <div><label>Country</label><input name="country" th:value="${lead.country}"></div>
+      <div><label>Address</label><input name="address" th:value="${lead.address}"></div>
+      <div th:if="${lead.id == null}"><label>Source</label><input name="source" th:value="${lead.source}" placeholder="manual"></div>
+      <div><label>Tags (comma separated)</label><input name="tags" th:value="${lead.tags}"></div>
+    </div>
+    <label>Notes / description (used for service-fit matching)</label><textarea name="description" th:text="${lead.description}"></textarea>
+    <input type="hidden" name="force" th:value="${duplicate != null}">
+    <p class="row"><button type="submit" th:text="${duplicate != null} ? 'Create anyway' : 'Save'">Save</button>
+      <a class="btn sec" th:href="${lead.id == null} ? @{/leads} : @{/leads/{id}(id=${lead.id})}">Cancel</a></p>
+  </form>
+</main>
+</div>
+</body>
+</html>

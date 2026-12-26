@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="apps">
+  <div class="eco-launcher" aria-label="Ecosystem switcher">
+    <a class="on" th:href="@{/}">⚡ LF</a>
+    <a class="one" th:if="${ecoOneUrl != null}" th:href="${ecoOneUrl}" rel="noopener">1 ONE</a>
+    <a class="gaia" th:if="${ecoGaiaUrl != null}" th:href="${ecoGaiaUrl}" rel="noopener">🛡️ GAIA</a>
+  </div>
+</div>
+<div th:fragment="securityLink">
+  <a class="nav" title="Account &amp; 2FA" th:classappend="${active == 'account'} ? 'on'" th:href="@{/account/security}"><span class="nav-ico">🔐</span><span class="nav-label">Account &amp; 2FA</span></a>
+</div>
+</body>
+</html>

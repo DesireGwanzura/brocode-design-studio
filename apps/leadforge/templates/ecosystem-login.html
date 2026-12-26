@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="otp">
+  <form th:action="@{/login/otp/request}" method="post">
+    <label>Email</label><input type="email" name="email" autocomplete="username email" required autofocus>
+    <p><button type="submit" style="width:100%">Email me a sign-in code</button></p>
+  </form>
+  <p class="small muted" style="text-align:center">No password needed. We email a 6-digit code that works once.</p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+  <p class="small muted" style="margin-bottom:0">Prefer a password?</p>
+</div>
+<div th:fragment="forgot">
+  <p class="small" style="text-align:right;margin-top:-6px"><a th:href="@{/login/otp(reset=1)}">Forgot password?</a></p>
+</div>
+</body>
+</html>

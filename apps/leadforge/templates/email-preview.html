@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Email preview')}"></head>
+<body>
+<div class="auth" style="max-width:1100px;width:100%">
+  <div class="card"><h2>Preview: <span th:text="${t.name}"></span></h2>
+    <p><b>Subject:</b> <span th:text="${pv.subject()}"></span></p>
+    <div class="row" style="align-items:flex-start;gap:20px;flex-wrap:wrap">
+      <div><div class="small muted">Desktop</div>
+        <iframe sandbox title="Desktop preview" style="width:640px;max-width:100%;height:640px;border:1px solid var(--line);border-radius:8px;background:#fff" th:attr="srcdoc=${html}"></iframe></div>
+      <div><div class="small muted">Mobile</div>
+        <iframe sandbox title="Mobile preview" style="width:375px;max-width:100%;height:640px;border:1px solid var(--line);border-radius:8px;background:#fff" th:attr="srcdoc=${html}"></iframe></div>
+    </div>
+    <p><a class="btn sec" th:href="@{/email}">Back</a></p></div>
+</div>
+</body>
+</html>

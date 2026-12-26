@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Daily digest')}"></head>
+<body>
+<div class="shell">
+<div th:replace="~{fragments :: nav}"></div>
+<main class="main">
+  <div class="head"><div><h1>Daily digest</h1><div class="sub">Who to contact today. Emailed automatically at 07:00 SAST when a sender is configured.</div></div>
+    <form th:action="@{/digest/send}" method="post"><button type="submit">Email me this digest</button></form></div>
+  <div th:replace="~{fragments :: flash}"></div>
+  <div class="card">
+    <p class="muted" th:if="${#lists.isEmpty(items)}">Nothing to contact right now.</p>
+    <table th:unless="${#lists.isEmpty(items)}">
+      <tr><th>Lead</th><th>Why now</th><th>Score</th><th>Status</th><th>Contact</th></tr>
+      <tr th:each="i : ${items}">
+        <td><a th:href="@{/leads/{id}(id=${i.lead().id})}" th:text="${i.lead().name}"></a><div class="small muted" th:text="${i.lead().city}"></div></td>
+        <td th:text="${i.reason()}"></td>
+        <td><span class="score" th:text="${i.lead().score}"></span></td>
+        <td><span class="pill" th:classappend="${i.lead().status}" th:text="${i.lead().status}"></span></td>
+        <td><span th:text="${i.lead().email}"></span> <a th:if="${i.whatsapp()}" th:href="${i.whatsapp()}" target="_blank" rel="noopener">WhatsApp</a></td>
+      </tr>
+    </table>
+  </div>
+</main>
+</div>
+</body>
+</html>

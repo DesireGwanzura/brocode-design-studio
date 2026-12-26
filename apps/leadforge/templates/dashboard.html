@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Dashboard')}"></head>
+<body>
+<div class="shell">
+<div th:replace="~{fragments :: nav}"></div>
+<main class="main">
+  <div class="head">
+    <div><h1>Dashboard</h1><div class="sub">Pipeline health and who to contact next</div></div>
+    <div class="row">
+      <a class="btn sec" th:href="@{/connectors}">Run connectors</a>
+      <a class="btn" th:href="@{/leads/new}">+ New lead</a>
+    </div>
+  </div>
+  <div th:replace="~{fragments :: flash}"></div>
+
+  <div class="card" th:if="${!insights.isEmpty()}">
+    <h2>Insights &amp; suggestions</h2>
+    <div th:each="i : ${insights}" class="row" style="margin-bottom:6px">
+      <span class="chip" th:text="${i.severity}"></span>
+      <a th:href="${i.link}" th:text="${i.title}"></a>
+      <span class="small muted" th:text="${i.detail}"></span>
+    </div>
+  </div>
+
+  <!-- 4 Primary Hero KPIs -->
+  <div class="grid g4" style="margin-bottom:12px">
+    <div class="stat"><div class="l">Total leads</div><div class="n" th:text="${s.total()}">0</div></div>
+    <div class="stat"><div class="l">Hot leads</div><div class="n" style="color:var(--ok)" th:text="${s.hot()}">0</div></div>
+    <div class="stat"><div class="l">No website</div><div class="n" style="color:var(--accent)" th:text="${s.noWebsite()}">0</div></div>
+    <div class="stat"><div class="l">Open rate</div><div class="n" th:text="${s.emailsSent() > 0 ? (s.emailsOpened() * 100 / s.emailsSent()) + '%' : '-'}">-</div></div>
+  </div>
+
+  <!-- Compact Secondary Metrics Strip -->
+  <div class="kpi-strip">
+    <span>New / uncontacted:<b th:text="${s.newLeads()}">0</b></span>
+    <span>Won:<b th:text="${s.won()}">0</b></span>
+    <span>Emails sent:<b th:text="${s.emailsSent()}">0</b></span>
+    <span>Emails opened:<b th:text="${s.emailsOpened()}">0</b></span>
+  </div>
+
+  <!-- Actionable Queue: Recommended Leads + Contact Today -->
+  <div class="grid g21" style="margin-bottom:18px">
+    <div class="card" style="margin-bottom:0">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px">
+        <h2 style="margin:0">Recommended leads</h2>
+        <a class="small" th:href="@{/leads}">View all →</a>
+      </div>
+      <p class="muted" th:if="${#lists.isEmpty(recommended)}">Discovery runs automatically in the background; new prospects that fit your profile will appear here.</p>
+      <table th:unless="${#lists.isEmpty(recommended)}">
+        <thead><tr><th>Lead</th><th>Score</th><th>Source</th><th>Where</th><th>Why it fits</th></tr></thead>
+        <tbody>
+          <tr th:each="l : ${recommended}">
+            <td><a th:href="@{/leads/{id}(id=${l.id})}" th:text="${l.name}"></a></td>
+            <td><span class="score" th:classappend="${l.score >= 70 ? 'hot' : l.score >= 40 ? 'warm' : ''}" th:text="${l.score}"></span></td>
+            <td class="small muted" th:text="${l.source}"></td>
+            <td class="small muted" th:text="${l.city != null ? l.city : l.region}"></td>
+            <td class="small muted"><span th:if="${!l.hasWebsite}">No website · </span><span th:if="${l.tags != null and !l.tags.isBlank()}" th:text="${l.tags}"></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card" style="margin-bottom:0">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px">
+        <h2 style="margin:0">Contact today</h2>
+        <a class="small" th:href="@{/digest}">Full digest →</a>
+      </div>
+      <p class="muted" th:if="${#lists.isEmpty(digest)}">Nothing queued. Add leads or run a connector.</p>
+      <div th:each="i : ${digest}" style="margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border-subtle)">
+        <div class="row" style="justify-content:space-between;gap:6px">
+          <a th:href="@{/leads/{id}(id=${i.lead().id})}" th:text="${i.lead().name}" style="font-weight:600"></a>
+          <span class="score" th:classappend="${i.lead().score >= 70 ? 'hot' : i.lead().score >= 40 ? 'warm' : ''}" th:text="${i.lead().score}"></span>
+        </div>
+        <div class="small muted" th:text="${i.reason()}"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Analytics Breakdown -->
+  <div class="grid g3">
+    <div class="card"><h2>Pipeline</h2>
+      <div class="bar" th:each="e : ${s.byStatus()}"><span class="lbl" th:text="${e.key}"></span><div class="track"><div class="fill" th:style="'width:' + ${@fmt.pct(e.value, s.total())} + '%'"></div></div><b th:text="${e.value}"></b></div></div>
+    <div class="card"><h2>By source</h2>
+      <div class="bar" th:each="e : ${s.bySource()}"><span class="lbl" th:text="${e.key}"></span><div class="track"><div class="fill" th:style="'width:' + ${@fmt.pct(e.value, s.total())} + '%'"></div></div><b th:text="${e.value}"></b></div></div>
+    <div class="card"><h2>By region</h2>
+      <div class="bar" th:each="e : ${s.byRegion()}"><span class="lbl" th:text="${e.key}"></span><div class="track"><div class="fill" th:style="'width:' + ${@fmt.pct(e.value, s.total())} + '%'"></div></div><b th:text="${e.value}"></b></div></div>
+  </div>
+
+  <div class="card"><h2>New leads, last 14 days</h2>
+    <div class="cols"><div class="c" th:each="e : ${s.perDay()}"><span th:text="${e.value}"></span><i th:style="'height:' + ${@fmt.pct(e.value, s.maxPerDay())} + '%'"></i><span th:text="${e.key}"></span></div></div>
+  </div>
+</main>
+</div>
+</body>
+</html>

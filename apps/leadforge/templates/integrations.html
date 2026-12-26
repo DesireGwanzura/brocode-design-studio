@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Integrations')}"></head>
+<body>
+<div class="shell">
+<div th:replace="~{fragments :: nav}"></div>
+<main class="main">
+  <div class="head"><div><h1>Integrations &amp; API</h1><div class="sub">Let other apps push and pull leads, and connect Google.</div></div></div>
+  <div th:replace="~{fragments :: flash}"></div>
+  <div class="flash ok" th:if="${newKey}">New API key (shown once, copy it now): <code th:text="${newKey}"></code></div>
+
+  <div class="card"><h2>API keys</h2>
+    <p class="small muted">Send <code>X-API-Key: lf_...</code> (or <code>Authorization: Bearer lf_...</code>). Keys are stored hashed. Docs: <a href="/swagger-ui.html" target="_blank">Swagger UI</a> · <a href="/v3/api-docs" target="_blank">OpenAPI JSON</a></p>
+    <form class="row" th:action="@{/integrations/keys}" method="post"><input name="name" class="grow" placeholder="Key name, e.g. Zapier" required><button>Create key</button></form>
+    <table style="margin-top:12px"><tr><th>Name</th><th>Prefix</th><th>Created</th><th>Last used</th><th></th></tr>
+      <tr th:each="k : ${keys}"><td th:text="${k.name}"></td><td><code th:text="${k.prefix}"></code></td><td class="small" th:text="${@fmt.dt(k.createdAt)}"></td><td class="small" th:text="${@fmt.dt(k.lastUsedAt)}"></td>
+        <td><span class="pill" th:unless="${k.active}">revoked</span><form th:if="${k.active}" th:action="@{/integrations/keys/{id}/revoke(id=${k.id})}" method="post"><button class="sm bad">Revoke</button></form></td></tr></table>
+    <p class="small muted">Webhook-in endpoint for Zapier / Make / n8n:</p>
+    <pre>curl -X POST [[${baseUrl}]]/api/v1/webhook/leads \
+  -H "X-API-Key: lf_..." -H "Content-Type: application/json" \
+  -d '{"name":"Acme","email":"hi@acme.co.za","city":"Pretoria"}'</pre>
+  </div>
+
+  <div class="grid g2">
+  <div class="card"><h2>Google (Gmail send, Calendar, Sheets)</h2>
+    <p th:unless="${googleConfigured}" class="small muted">Set <code>GOOGLE_CLIENT_ID</code> and <code>GOOGLE_CLIENT_SECRET</code>, and add redirect URIs <code th:text="${redirectUri}"></code> and <code th:text="${baseUrl} + '/login/oauth2/code/google'"></code> in Google Cloud.</p>
+    <p th:if="${googleConfigured}"><span class="pill OK" th:if="${googleConnected}">connected</span><span class="pill WARM" th:unless="${googleConnected}">not connected</span></p>
+    <a class="btn" th:if="${googleConfigured and !googleConnected}" th:href="@{/google/connect}">Connect Google</a>
+    <form th:if="${googleConnected}" th:action="@{/google/disconnect}" method="post"><button class="bad sm">Disconnect</button></form>
+  </div>
+  <div class="card"><h2>Status</h2>
+    <p>Email sender: <b th:text="${sender}"></b></p>
+    <p>Chat engine: <b th:text="${llmName}"></b></p>
+    <table><tr th:each="p : ${llms}"><td th:text="${p.name()}"></td><td><span class="pill OK" th:if="${p.available()}">available</span><span class="pill" th:unless="${p.available()}">not configured</span></td></tr></table>
+  </div>
+  </div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${reset} ? 'Reset password' : 'Sign in')}"></head>
+<body>
+<div class="auth">
+  <h1 class="logo" style="padding:0;font-size:30px">⚡ LeadForge</h1>
+  <p class="sub">LeadForge account</p>
+  <div class="card">
+    <h3 th:text="${reset} ? 'Reset your password' : 'Sign in with an email code'">Sign in</h3>
+    <div class="flash error" th:if="${param.limited}">Too many requests. Please wait a few minutes and try again.</div>
+    <p class="small muted" th:if="${reset}">Enter your email and we will send a code. After you confirm it you can choose a new password.</p>
+    <form th:action="@{/login/otp/request}" method="post">
+      <input type="hidden" name="purpose" th:value="${reset} ? 'reset' : 'login'">
+      <label>Email</label><input type="email" name="email" autocomplete="username email" required autofocus>
+      <p><button type="submit" style="width:100%">Email me a code</button></p>
+    </form>
+    <p class="small"><a th:href="@{/login}">Back to sign in</a></p>
+  </div>
+</div>
+</body>
+</html>

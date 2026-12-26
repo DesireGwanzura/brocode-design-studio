@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LeadForge CRM — Complete Matte Glass &amp; 3D-Outline UI v2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root { --bg-canvas:#090A0F; --surface-matte:rgba(20,22,30,0.78); --surface-well:rgba(11,13,19,0.78); --border-matte:rgba(255,255,255,0.075); --rim-top:rgba(255,255,255,0.055); --app-accent:#5B8CFF; --app-accent-2:#93C5FD; --app-glow:rgba(91,140,255,0.34); --glow-strength:1; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#090A0F; color:#EFEFF3; font-family:'Inter',sans-serif; overflow-x:hidden; }
+    .matte-backdrop { position:fixed; inset:0; z-index:-3; pointer-events:none; background:radial-gradient(680px circle at 12% 10%, rgba(91,140,255,0.18), transparent 62%), radial-gradient(580px circle at 88% 84%, rgba(230,201,135,0.1), transparent 64%), #090A0F; }
+    .matte-grain { position:fixed; inset:0; z-index:-2; pointer-events:none; opacity:0.038; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    .matte-glass { background:var(--surface-matte); backdrop-filter:blur(22px) saturate(135%); -webkit-backdrop-filter:blur(22px) saturate(135%); border:1px solid var(--border-matte); box-shadow:inset 0 1px 0 var(--rim-top), 0 18px 42px -18px rgba(0,0,0,0.84), 0 0 34px -16px var(--app-glow); }
+    .matte-well { background:var(--surface-well); border:1px solid rgba(255,255,255,0.06); box-shadow:inset 0 2px 10px rgba(0,0,0,0.45); }
+    .matte-btn-accent { background:linear-gradient(180deg,#7EA6FF,#5B8CFF); color:#061024; font-weight:600; box-shadow:inset 0 1px 0 rgba(255,255,255,0.28), 0 10px 24px -10px var(--app-glow); }
+    .matte-btn-ghost { background:rgba(255,255,255,0.045); border:1px solid rgba(255,255,255,0.095); color:#E4E4EA; }
+    .icon-3d-wrap { display:inline-flex; align-items:center; justify-content:center; border-radius:12px; background:linear-gradient(160deg,rgba(255,255,255,0.065),rgba(255,255,255,0.015)); border:1px solid rgba(255,255,255,0.085); box-shadow:inset 0 1px 0 rgba(255,255,255,0.09), 0 8px 18px -8px rgba(0,0,0,0.78), 0 0 18px -6px var(--app-glow); flex-shrink:0; }
+    .nav-item-3d { border:1px solid transparent; transition:all 0.2s ease; }
+    .nav-item-3d.active { background:linear-gradient(90deg,rgba(91,140,255,0.16),rgba(255,255,255,0.02)); border-color:rgba(91,140,255,0.4); }
+    .accent-pill { background:rgba(91,140,255,0.15); border:1px solid rgba(91,140,255,0.38); color:#93C5FD; }
+    /* LeadForge Dual-Flame Animation: small golden inner flame first, then big outer cobalt flame sweeps over it */
+    @keyframes lfInnerFlame { 0% { opacity:0.2; transform:scale(0.65) translateY(4px); } 35% { opacity:1; transform:scale(1.06) translateY(0); } 75% { opacity:1; transform:scale(1); } 100% { opacity:0.4; transform:scale(0.85); } }
+    @keyframes lfOuterFlame { 0%, 34% { opacity:0; transform:scale(0.55) translateY(10px); } 62% { opacity:1; transform:scale(1.08) translateY(-1px); filter:drop-shadow(0 0 14px #5B8CFF); } 88% { opacity:1; transform:scale(1) translateY(0); } 100% { opacity:0; transform:scale(0.85); } }
+    .lf-inner { transform-origin:32px 46px; animation:lfInnerFlame 2.4s ease-in-out infinite; }
+    .lf-outer { transform-origin:32px 48px; animation:lfOuterFlame 2.4s cubic-bezier(0.22,1,0.36,1) infinite; }
+    @keyframes viewEnter { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+    .view-enter { animation:viewEnter 0.24s ease both; }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <div class="matte-backdrop"></div>
+  <div class="matte-grain"></div>
+  <div id="boot-splash" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#090A0F]/95 backdrop-blur-xl transition-opacity duration-500">
+    <div class="matte-glass rounded-3xl p-8 flex flex-col items-center gap-5 border border-blue-400/30">
+      <div class="w-24 h-24 rounded-2xl matte-well flex items-center justify-center border border-blue-400/25 shadow-[0_0_40px_-8px_rgba(91,140,255,0.55)]">
+        <svg width="68" height="68" viewBox="0 0 64 64" fill="none">
+          <path class="lf-outer" d="M35 8C44 17 48 25 48 35C48 45 41 55 32 57C23 55 16 45 16 35C16 29 18 24 21 20C22 25 25 27 27 27C27 19 30 13 35 8Z" fill="rgba(91,140,255,0.3)" stroke="#93C5FD" stroke-width="2.4" stroke-linejoin="round"/>
+          <path class="lf-inner" d="M32 49C36 47.5 39 43.5 39 39C39 35.5 36.8 32.2 33.8 30.2C33 34.2 30.5 36 28.5 36C26.8 38.2 26 40.5 26.5 43.2C27.4 46.5 29.5 48.2 32 49Z" fill="rgba(245,158,11,0.65)" stroke="#FDE68A" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="text-center"><div class="text-sm font-semibold tracking-[0.22em] uppercase text-blue-300">LeadForge CRM</div><div class="text-xs font-mono text-zinc-400 mt-1">Igniting inner core → full outer flame…</div></div>
+      <button onclick="dismissSplash()" class="text-xs text-zinc-400 hover:text-blue-300 cursor-pointer">Skip intro →</button>
+    </div>
+  </div>
+  <div class="sticky top-0 z-40 border-b border-white/10 bg-[#090A0F]/85 backdrop-blur-xl">
+    <div class="max-w-[1600px] mx-auto px-4 h-11 flex items-center justify-between gap-2 overflow-x-auto">
+      <div class="flex items-center gap-2 shrink-0"><span class="w-2 h-2 rounded-full bg-blue-400 shadow-[0_0_10px_#5B8CFF]"></span><span class="text-xs font-semibold">LeadForge Full UI · <span class="text-blue-300 font-mono">branch: leadforge</span></span></div>
+      <div class="flex items-center gap-1.5 text-xs shrink-0">
+        <button onclick="switchSurface('console')" id="surf-console" class="surf-btn px-2.5 py-1 rounded-lg cursor-pointer">CRM App (12 views)</button>
+        <button onclick="switchSurface('login')" id="surf-login" class="surf-btn px-2.5 py-1 rounded-lg cursor-pointer">Login &amp; Register</button>
+        <button onclick="switchSurface('public')" id="surf-public" class="surf-btn px-2.5 py-1 rounded-lg cursor-pointer">Public Profile</button>
+        <button onclick="switchSurface('logout')" id="surf-logout" class="surf-btn px-2.5 py-1 rounded-lg cursor-pointer">Logout</button>
+        <button onclick="replaySplash()" class="px-2.5 py-1 rounded-lg matte-btn-ghost text-blue-300 cursor-pointer">Replay Flame Loader</button>
+      </div>
+    </div>
+  </div>
+  <div id="app-root"></div>
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden matte-glass px-4 py-2.5 rounded-xl border border-blue-400/35 text-xs font-medium text-blue-200"></div>
+<script>
+const FLAME_SVG = `<svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M17.5 4.5C21.5 8.5 23 12.5 23 17C23 21.8 19.6 26.5 16 27.5C12.4 26.5 9 21.8 9 17C9 14.5 9.8 12.2 11.2 10.3C11.6 12.3 13 13.5 14 13.5C14 9.5 15.6 6.5 17.5 4.5Z" fill="rgba(91,140,255,0.28)" stroke="#93C5FD" stroke-width="1.7" stroke-linejoin="round"/><path d="M16 23.5C17.8 22.8 19 21 19 19C19 17.4 18 16 16.7 15.2C16.3 17 15.2 17.8 14.3 17.8C13.5 18.8 13.2 19.8 13.4 21C13.8 22.4 14.8 23.2 16 23.5Z" fill="rgba(245,158,11,0.58)" stroke="#FDE68A" stroke-width="1.2"/></svg>`;
+function ic(sz='sm'){ const c=sz==='lg'?'w-11 h-11 rounded-2xl':sz==='md'?'w-9 h-9 rounded-xl':'w-7 h-7 rounded-lg'; return `<span class="icon-3d-wrap ${c}">${FLAME_SVG}</span>`; }
+const NAV = [
+  ['dashboard','Dashboard'],['leads','Leads Pipeline'],['duplicates','Duplicates'],['email','Email Campaigns'],
+  ['chat','Team Chat'],['digest','Daily Digest'],['connectors','Connectors & Integrations'],['ecosystem','Ecosystem Switcher'],
+  ['audit','Audit Log'],['users','Users & Roles'],['billing','Billing (ZAR)'],['security','Account Security & 2FA']
+];
+const S = {
+  surface:'console', page:'dashboard', selectedLead:'ld_1',
+  leads:[
+    {id:'ld_1',company:'KasiMarket Logistics',contact:'Sipho Dlamini',email:'sipho@kasimarket.co.za',score:94,stage:'Negotiation',value:'R145,000',source:'Inbound Web'},
+    {id:'ld_2',company:'Centurion Solar Grid',contact:'Kagiso Moloi',email:'kagiso@centurionsolar.co.za',score:88,stage:'Proposal',value:'R210,000',source:'LinkedIn'},
+    {id:'ld_3',company:'Apex Freight ZA',contact:'Mpho Ndlovu',email:'mpho@apexfreight.co.za',score:76,stage:'Qualified',value:'R92,000',source:'Referral'}
+  ],
+  dups:[{id:'dup_1',a:'KasiMarket Logistics (sipho@kasimarket.co.za)',b:'KasiMarket Pty Ltd (s.dlamini@kasimarket.co.za)',confidence:'96%'}]
+};
+function toast(m){ const e=document.getElementById('toast'); e.textContent=m; e.classList.remove('hidden'); clearTimeout(window._tt); window._tt=setTimeout(()=>e.classList.add('hidden'),2400); }
+function dismissSplash(){ const e=document.getElementById('boot-splash'); e.classList.add('opacity-0','pointer-events-none'); setTimeout(()=>e.classList.add('hidden'),400); }
+function replaySplash(){ const e=document.getElementById('boot-splash'); e.classList.remove('hidden','opacity-0','pointer-events-none'); clearTimeout(window._st); window._st=setTimeout(dismissSplash,2100); }
+function switchSurface(s){ S.surface=s; render(); }
+function goPage(p){ S.surface='console'; S.page=p; render(); }
+function addLead(c,n,v){ S.leads.unshift({id:'ld_'+Date.now(),company:c,contact:n,email:'lead@'+c.toLowerCase().replace(/\W/g,'')+'.co.za',score:82,stage:'New',value:v,source:'Manual'}); toast('Lead added to pipeline'); render(); }
+function pageBody(){
+  const active = S.leads.find(l=>l.id===S.selectedLead)||S.leads[0];
+  switch(S.page){
+    case 'dashboard': return `<div class="space-y-6 view-enter"><h1 class="text-2xl font-bold">LeadForge Revenue Dashboard</h1><div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">${[['Active Pipeline','R447,000'],['Hot Leads (85+)','2'],['Email Open Rate','48.4%'],['GAIA Sync','Live']].map(([l,v])=>`<div class="matte-glass rounded-2xl p-5"><div class="text-xs text-zinc-400">${l}</div><div class="text-2xl font-extrabold font-mono text-blue-300 mt-1">${v}</div></div>`).join('')}</div><div class="matte-glass rounded-2xl p-5 space-y-3"><h2 class="text-sm font-semibold">Top Priority Deals</h2>${S.leads.map(l=>`<button onclick="S.selectedLead='${l.id}';goPage('leads')" class="w-full text-left matte-well rounded-xl px-4 py-3 flex items-center justify-between text-xs cursor-pointer"><div><strong>${l.company}</strong> · <span class="text-zinc-400">${l.contact}</span></div><div class="flex items-center gap-3"><span class="accent-pill px-2 py-0.5 rounded font-mono">Score ${l.score}</span><span class="font-mono text-blue-300">${l.value}</span></div></button>`).join('')}</div></div>`;
+    case 'leads': return `<div class="space-y-5 view-enter"><div class="flex flex-wrap justify-between gap-3"><h1 class="text-2xl font-bold">Leads Pipeline &amp; Detail</h1><form onsubmit="event.preventDefault();addLead(this.c.value,this.n.value,this.v.value);this.reset()" class="flex flex-wrap gap-2 text-xs"><input name="c" required placeholder="Company" class="matte-well rounded-xl px-3 py-2 outline-none"/><input name="n" required placeholder="Contact" class="matte-well rounded-xl px-3 py-2 outline-none"/><input name="v" required placeholder="R75,000" class="matte-well rounded-xl px-3 py-2 w-28 outline-none"/><button class="matte-btn-accent px-4 py-2 rounded-xl cursor-pointer">+ Add Lead</button></form></div><div class="grid lg:grid-cols-12 gap-5"><div class="lg:col-span-5 space-y-2">${S.leads.map(l=>`<button onclick="S.selectedLead='${l.id}';render()" class="w-full text-left matte-glass rounded-2xl p-4 text-xs cursor-pointer ${active.id===l.id?'border-blue-400/50 bg-blue-500/10':''}"><div class="flex justify-between"><strong>${l.company}</strong><span class="font-mono text-blue-300">${l.value}</span></div><div class="text-zinc-400 mt-1">${l.contact} · ${l.stage} · Score ${l.score}</div></button>`).join('')}</div><div class="lg:col-span-7 matte-glass rounded-2xl p-6 space-y-4"><div class="flex justify-between items-start"><div><h2 class="text-lg font-bold">${active.company}</h2><div class="text-xs text-zinc-400">${active.contact} · ${active.email}</div></div><span class="accent-pill px-3 py-1 rounded-full text-xs font-mono">${active.stage}</span></div><div class="grid grid-cols-3 gap-3 text-xs"><div class="matte-well rounded-xl p-3"><div class="text-zinc-400">Deal Value</div><div class="font-mono font-bold text-blue-300 mt-1">${active.value}</div></div><div class="matte-well rounded-xl p-3"><div class="text-zinc-400">AI Lead Score</div><div class="font-mono font-bold text-amber-300 mt-1">${active.score}/100</div></div><div class="matte-well rounded-xl p-3"><div class="text-zinc-400">Channel</div><div class="font-mono mt-1">${active.source}</div></div></div><div class="flex gap-2"><button onclick="toast('Drafted follow-up email for ${active.contact}')" class="matte-btn-accent px-4 py-2 rounded-xl text-xs cursor-pointer">Send Campaign Email</button><button onclick="toast('Synced ${active.company} to ONE CRM')" class="matte-btn-ghost px-4 py-2 rounded-xl text-xs cursor-pointer">Sync to ONE</button></div></div></div></div>`;
+    case 'duplicates': return `<div class="space-y-4 view-enter"><h1 class="text-2xl font-bold">Duplicate Lead Resolver</h1>${S.dups.length?S.dups.map(d=>`<div class="matte-glass rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4 text-xs"><div><div class="font-semibold">${d.a}</div><div class="text-zinc-400 mt-1">Matches: ${d.b} · <span class="text-blue-300 font-mono">${d.confidence}</span></div></div><button onclick="S.dups=[];toast('Merged duplicate lead cleanly');render()" class="matte-btn-accent px-4 py-2 rounded-xl cursor-pointer">Merge Records</button></div>`).join(''):'<div class="matte-glass rounded-2xl p-6 text-xs text-emerald-300">Zero duplicates remaining.</div>'}</div>`;
+    case 'email': return `<div class="space-y-4 view-enter"><h1 class="text-2xl font-bold">Email Campaigns &amp; Live Preview</h1><div class="matte-glass rounded-2xl p-6 space-y-4 text-xs"><div class="font-semibold text-sm">Q1 Enterprise Automation Sequence</div><div class="matte-well rounded-xl p-4 text-zinc-300 leading-relaxed">Hi {{contact_first_name}}, we noticed {{company}} is scaling operations in South Africa. BroCode Intellect can unify your CRM, telemetry, and Drive workflows in under 2 weeks.</div><button onclick="toast('Sent test email preview to desire@brocodeintellect.co.za')" class="matte-btn-accent px-4 py-2 rounded-xl cursor-pointer">Send Test Preview</button></div></div>`;
+    case 'chat': return `<div class="space-y-4 view-enter"><h1 class="text-2xl font-bold">Sales Team Chat</h1><div class="matte-glass rounded-2xl p-5 space-y-3 text-xs"><div class="matte-well rounded-xl p-3.5"><strong class="text-blue-300">Desire Gwanzura</strong><p class="text-zinc-300 mt-1">Centurion Solar Grid requested revised ZAR pricing tier for 15 seats.</p></div></div></div>`;
+    case 'digest': return `<div class="space-y-4 view-enter"><h1 class="text-2xl font-bold">Daily Executive Digest</h1><div class="matte-glass rounded-2xl p-6 space-y-2 text-xs text-zinc-300"><div class="font-semibold text-blue-300 text-sm">Morning Summary · 26 Dec 2026</div><p>3 new inbound leads scored above 80, 1 duplicate flagged for merge, and 100% webhook delivery to GAIA Oversight.</p></div></div>`;
+    case 'connectors': return `<div class="space-y-4 view-enter"><h1 class="text-2xl font-bold">Connectors &amp; Integrations</h1><div class="grid md:grid-cols-3 gap-4">${[['GAIA Telemetry','Streaming','HMAC-SHA256'],['ONE Workspace CRM','Connected','2-way sync'],['Google Drive Proposals','Connected','STD-SEC-001']].map(([n,s,m])=>`<div class="matte-glass rounded-2xl p-5 space-y-2 text-xs"><div class="flex justify-between"><strong>${n}</strong><span class="accent-pill px-2 py-0.5 rounded-full text-[10px]">${s}</span></div><div class="text-zinc-400 font-mono">${m}</div></div>`).join('')}</div></div>`;
+    case 'ecosystem': return `<div class="space-y-4 view-enter"><h1 class="text-2xl font-bold">BroCode Ecosystem Switcher</h1><div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">${['ONE Workspace','GAIA Oversight','ApplyOS + HCE','FX Engine'].map(a=>`<div class="matte-glass rounded-2xl p-5 space-y-2 text-xs"><div class="font-bold text-sm">${a}</div><div class="text-zinc-400">SSO Linked · Active</div></div>`).join('')}</div></div>`;
+    case 'audit': return `<div class="space-y-4 view-enter"><h1 class="text-2xl font-bold">Tamper-Evident Audit Log</h1><div class="matte-glass rounded-2xl p-5 space-y-2 font-mono text-xs text-zinc-300"><div>10:12:04 · LEAD_SCORED · ld_1 (94) · actor:ai-scorer</div><div>09:48:21 · SSO_LOGIN · desire@brocodeintellect.co.za · 2FA verified</div></div></div>`;
+    case 'users': return `<div class="space-y-4 view-enter"><h1 class="text-2xl font-bold">Users &amp; RBAC</h1><div class="matte-glass rounded-2xl p-5 space-y-2 text-xs"><div class="matte-well rounded-xl p-3 flex justify-between"><span>Desire Gwanzura</span><span class="accent-pill px-2 py-0.5 rounded">Owner</span></div><div class="matte-well rounded-xl p-3 flex justify-between"><span>Ntokomalo</span><span class="accent-pill px-2 py-0.5 rounded">Sales Admin</span></div></div></div>`;
+    case 'billing': return `<div class="space-y-4 view-enter"><h1 class="text-2xl font-bold">Billing &amp; Admin Billing (ZAR)</h1><div class="grid md:grid-cols-3 gap-4">${[['Starter','R0 / mo'],['Growth','R1,290 / mo'],['Enterprise','R3,990 / mo']].map(([n,p])=>`<div class="matte-glass rounded-2xl p-5 space-y-3"><div class="font-bold">${n}</div><div class="text-2xl font-mono text-blue-300 font-extrabold">${p}</div><button onclick="toast('Switched LeadForge to ${n}')" class="matte-btn-accent w-full py-2 rounded-xl text-xs cursor-pointer">Select ${n}</button></div>`).join('')}</div></div>`;
+    case 'security': return `<div class="space-y-4 view-enter"><h1 class="text-2xl font-bold">Account Security (2FA, OTP &amp; Recovery)</h1><div class="grid md:grid-cols-2 gap-4 text-xs"><div class="matte-glass rounded-2xl p-5 space-y-3"><div class="font-semibold text-sm">Authenticator 2FA &amp; Email OTP</div><p class="text-zinc-400">TOTP enabled · 10 single-use recovery codes generated and stored encrypted.</p><button onclick="toast('Generated fresh recovery codes')" class="matte-btn-accent px-4 py-2 rounded-xl cursor-pointer">Rotate Recovery Codes</button></div><div class="matte-glass rounded-2xl p-5 space-y-3"><div class="font-semibold text-sm">Ecosystem SSO Enforcement</div><p class="text-zinc-400">WorkOS SSO active across LeadForge, ONE, and GAIA.</p></div></div></div>`;
+  }
+}
+function render(){
+  document.querySelectorAll('.surf-btn').forEach(b=>{ const a=b.id==='surf-'+S.surface; b.className=`surf-btn px-2.5 py-1 rounded-lg cursor-pointer ${a?'matte-btn-accent':'text-zinc-400 hover:bg-white/5'}`; });
+  const root=document.getElementById('app-root');
+  if(S.surface==='login'){ root.innerHTML=`<div class="min-h-[calc(100vh-44px)] flex items-center justify-center p-6 view-enter"><div class="matte-glass max-w-md w-full rounded-3xl p-8 space-y-5 text-center"><div class="flex justify-center">${ic('lg')}</div><h1 class="text-2xl font-bold">Sign in to LeadForge</h1><p class="text-xs text-zinc-400">Email OTP · 2FA Challenge · BroCode Ecosystem SSO</p><button onclick="switchSurface('console')" class="matte-btn-accent w-full py-2.5 rounded-xl text-xs cursor-pointer">Enter LeadForge CRM</button></div></div>`; return; }
+  if(S.surface==='public'){ root.innerHTML=`<div class="min-h-[calc(100vh-44px)] flex items-center justify-center p-6 view-enter"><div class="matte-glass max-w-lg w-full rounded-3xl p-8 space-y-4 text-center"><div class="flex justify-center">${ic('lg')}</div><h1 class="text-2xl font-bold">BroCode Intellect — Lead Capture</h1><p class="text-xs text-zinc-400">Public inquiry profile synced directly to LeadForge pipeline.</p><button onclick="toast('Public inquiry submitted!');switchSurface('console')" class="matte-btn-accent px-6 py-2.5 rounded-xl text-xs cursor-pointer">Submit Inquiry</button></div></div>`; return; }
+  if(S.surface==='logout'){ root.innerHTML=`<div class="min-h-[calc(100vh-44px)] flex items-center justify-center p-6 view-enter"><div class="matte-glass max-w-md w-full rounded-3xl p-8 space-y-5 text-center"><div class="flex justify-center">${ic('lg')}</div><h1 class="text-2xl font-bold">Signed out of LeadForge</h1><button onclick="switchSurface('login')" class="matte-btn-accent px-6 py-2.5 rounded-xl text-xs cursor-pointer">Sign in again</button></div></div>`; return; }
+  root.innerHTML=`<div class="flex min-h-[calc(100vh-44px)] max-w-[1600px] mx-auto"><aside class="w-60 shrink-0 hidden md:flex flex-col justify-between p-4 border-r border-white/10 bg-[#0C0E14]/90 backdrop-blur-2xl"><div class="space-y-4"><div class="flex items-center gap-3 px-2">${ic('md')}<div><div class="font-bold">LeadForge</div><div class="text-[10px] font-mono text-blue-300">REVENUE CRM v2</div></div></div><nav class="space-y-1">${NAV.map(([id,label])=>`<button onclick="goPage('${id}')" class="nav-item-3d ${S.page===id?'active text-white':'text-zinc-400'} w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-medium cursor-pointer">${ic('sm')}<span>${label}</span></button>`).join('')}</nav></div><div class="matte-well rounded-xl p-3 text-[11px] flex justify-between"><span class="text-blue-300 font-mono">● Forge Hot</span><span class="text-zinc-500">Growth</span></div></aside><div class="flex-1 flex flex-col min-w-0"><header class="h-14 px-5 border-b border-white/10 bg-[#090A0F]/75 backdrop-blur-xl flex items-center justify-between"><span class="text-xs font-mono text-zinc-400">LeadForge · BroCode Intellect</span><button onclick="switchSurface('logout')" class="matte-btn-ghost px-3 py-1.5 rounded-xl text-xs cursor-pointer">Sign out</button></header><main class="p-6 flex-1">${pageBody()}</main></div></div>`;
+}
+render();
+setTimeout(dismissSplash, 1900);
+</script>
+</body>
+</html>

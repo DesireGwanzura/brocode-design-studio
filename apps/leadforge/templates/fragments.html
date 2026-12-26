@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="_csrf" th:content="${_csrf?.token}"/>
+  <meta name="_csrf_header" th:content="${_csrf?.headerName}"/>
+  <title th:text="${title} + ' · LeadForge'">LeadForge</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+  <link rel="stylesheet" th:href="@{/css/matte-ecosystem.css}">
+  <script th:src="@{/js/matte-sync.js}" data-bc-app="leadforge" defer></script>
+  <link rel="icon" type="image/svg+xml" th:href="@{/icons/app.svg}">
+  <link rel="manifest" th:href="@{/manifest.webmanifest}">
+  <meta name="theme-color" content="#090A0F">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script th:src="@{/pwa.js}" defer></script>
+  <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body>
+<th:block th:fragment="nav">
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="sidebar-toggle" id="lfSidebarToggle" title="Toggle sidebar" aria-label="Toggle sidebar">☰</button>
+      <a class="logo" th:href="@{/}" style="display:inline-flex;align-items:center;gap:8px;"><img th:src="@{/icons/app.svg}" alt="" width="24" height="24" style="border-radius:6px;">LeadForge</a>
+      <div th:replace="~{ecosystem-switcher :: apps}"></div>
+    </div>
+    <form class="topbar-search" th:action="@{/leads}" method="get">
+      <span>🔎</span>
+      <input type="search" id="lfGlobalSearch" name="q" placeholder="Search leads, domains, cities…" aria-label="Search leads">
+      <kbd>⌘K</kbd>
+    </form>
+    <div class="topbar-right">
+      <span class="pill NEW" sec:authorize="hasRole('ADMIN')">Owner · 50/50</span>
+      <span class="pill" sec:authorize="!hasRole('ADMIN')">Member</span>
+      <span class="topbar-avatar" th:text="${#strings.substring(#authentication?.name ?: 'LF', 0, 2)}">LF</span>
+    </div>
+  </header>
+  <div class="side">
+    <div class="nav-group">Workspace</div>
+    <a class="nav" title="Dashboard" th:classappend="${active == 'dashboard'} ? 'on'" th:href="@{/}"><span class="nav-ico">📊</span><span class="nav-label">Dashboard</span></a>
+    <a class="nav" title="Leads" th:classappend="${active == 'leads'} ? 'on'" th:href="@{/leads}"><span class="nav-ico">🎯</span><span class="nav-label">Leads</span></a>
+    <a class="nav" title="Daily digest" th:classappend="${active == 'digest'} ? 'on'" th:href="@{/digest}"><span class="nav-ico">📬</span><span class="nav-label">Daily digest</span></a>
+    <a class="nav" title="Assistant" th:classappend="${active == 'chat'} ? 'on'" th:href="@{/chat}"><span class="nav-ico">✨</span><span class="nav-label">Assistant</span></a>
+
+    <div class="nav-group">Outreach</div>
+    <a class="nav" title="Email &amp; cards" th:classappend="${active == 'email'} ? 'on'" th:href="@{/email}"><span class="nav-ico">✉️</span><span class="nav-label">Email &amp; cards</span></a>
+    <a class="nav" title="Connectors" th:classappend="${active == 'connectors'} ? 'on'" th:href="@{/connectors}"><span class="nav-ico">🔌</span><span class="nav-label">Connectors</span></a>
+
+    <div class="nav-group" sec:authorize="hasRole('ADMIN')">Operations</div>
+    <a class="nav" title="Users" sec:authorize="hasRole('ADMIN')" th:classappend="${active == 'users'} ? 'on'" th:href="@{/admin/users}"><span class="nav-ico">👥</span><span class="nav-label">Users</span></a>
+    <a class="nav" title="Audit log" sec:authorize="hasRole('ADMIN')" th:classappend="${active == 'audit'} ? 'on'" th:href="@{/admin/audit}"><span class="nav-ico">🛡️</span><span class="nav-label">Audit log</span></a>
+    <a class="nav" title="Ecosystem" sec:authorize="hasRole('ADMIN')" th:classappend="${active == 'ecosystem'} ? 'on'" th:href="@{/ecosystem}"><span class="nav-ico">🌐</span><span class="nav-label">Ecosystem</span></a>
+
+    <div class="nav-group">Settings &amp; Account</div>
+    <a class="nav" title="Integrations &amp; API" th:classappend="${active == 'integrations'} ? 'on'" th:href="@{/integrations}"><span class="nav-ico">🔗</span><span class="nav-label">Integrations &amp; API</span></a>
+    <a class="nav" title="Plans &amp; billing" th:classappend="${active == 'billing'} ? 'on'" th:href="@{/billing}"><span class="nav-ico">💳</span><span class="nav-label">Plans &amp; billing</span></a>
+    <a class="nav" title="Billing admin" sec:authorize="hasRole('ADMIN')" th:classappend="${active == 'adminbilling'} ? 'on'" th:href="@{/admin/billing}"><span class="nav-ico">🧾</span><span class="nav-label">Billing admin</span></a>
+    <a class="nav" title="Business profile" sec:authorize="hasRole('ADMIN')" th:classappend="${active == 'profile'} ? 'on'" th:href="@{/admin/profile}"><span class="nav-ico">🏢</span><span class="nav-label">Business profile</span></a>
+    <div th:replace="~{ecosystem-switcher :: securityLink}"></div>
+    <a class="nav" title="API docs" href="/swagger-ui.html" target="_blank" rel="noopener"><span class="nav-ico">📘</span><span class="nav-label">API docs</span></a>
+
+    <div th:replace="~{ecosystem-fragments :: viewas}"></div>
+    <div class="who">
+      <div class="who-meta" sec:authentication="name" style="margin-bottom:8px;overflow:hidden;text-overflow:ellipsis">user</div>
+      <form th:action="@{/logout}" method="post"><button class="sec sm" type="submit" title="Sign out">Sign out</button></form>
+    </div>
+    <nav class="mob-nav" aria-label="Mobile navigation">
+      <a th:classappend="${active == 'dashboard'} ? 'on'" th:href="@{/}"><span>📊</span><span>Home</span></a>
+      <a th:classappend="${active == 'leads'} ? 'on'" th:href="@{/leads}"><span>🎯</span><span>Leads</span></a>
+      <a th:classappend="${active == 'email'} ? 'on'" th:href="@{/email}"><span>✉️</span><span>Email</span></a>
+      <a th:classappend="${active == 'connectors'} ? 'on'" th:href="@{/connectors}"><span>🔌</span><span>APIs</span></a>
+      <a th:classappend="${active == 'chat'} ? 'on'" th:href="@{/chat}"><span>✨</span><span>AI</span></a>
+    </nav>
+  </div>
+  <div id="lfToast" class="lf-toast" role="status" aria-live="polite"></div>
+</th:block>
+<div th:fragment="flash">
+  <div class="flash ok" th:if="${ok}" th:text="${ok}"></div>
+  <div class="flash error" th:if="${error}" th:text="${error}"></div>
+</div>
+</body>
+</html>

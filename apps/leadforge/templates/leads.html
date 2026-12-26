@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Leads')}"></head>
+<body>
+<div class="shell">
+<div th:replace="~{fragments :: nav}"></div>
+<main class="main">
+  <div class="head">
+    <div><h1>Leads</h1><div class="sub"><span th:text="${page.totalElements}">0</span> matching · Kanban pipeline &amp; audit drawer</div></div>
+    <div class="row">
+      <button type="button" class="btn sec sm" id="btnTable" data-lead-view="table">Table</button>
+      <button type="button" class="btn sec sm" id="btnKanban" data-lead-view="kanban">Kanban</button>
+      <button type="button" class="btn sec sm" id="lfImportToggle" data-toggle-panel="lfImportCard">Import CSV</button>
+      <a class="btn sec sm" th:href="'/leads/export?' + ${exportQs}">Export CSV</a>
+      <a class="btn sec sm" th:href="@{/leads/duplicates}">Duplicates</a>
+      <a class="btn" th:href="@{/leads/new}">+ New lead</a>
+    </div>
+  </div>
+  <div th:replace="~{fragments :: flash}"></div>
+
+  <form class="card is-hidden" id="lfImportCard" th:action="@{/leads/import}" method="post" enctype="multipart/form-data">
+    <div class="row">
+      <b>Import CSV</b>
+      <input type="file" name="file" accept=".csv,text/csv" style="width:auto" required>
+      <button class="sm" type="submit">Upload</button>
+      <span class="small muted">Columns: name, email, phone, website, city, region, industry, tags… Duplicates are merged.</span>
+    </div>
+  </form>
+
+  <form class="card" method="get" th:action="@{/leads}">
+    <div class="tools">
+      <div style="flex:2"><label>Search</label><input name="q" th:value="${f.q()}" placeholder="name, email, city, notes..."></div>
+      <div><label>Status</label><select name="status"><option value="">Any</option><option th:each="s : ${statuses}" th:value="${s}" th:text="${s}" th:selected="${s == f.status()}"></option></select></div>
+      <div><label>Service fit</label><select name="service"><option value="">Any</option><option th:each="s : ${services}" th:value="${s.name()}" th:text="${s.label}" th:selected="${s.name() == f.service()}"></option></select></div>
+      <div><label>Source</label><select name="source"><option value="">Any</option><option th:each="s : ${sources}" th:value="${s}" th:text="${s}" th:selected="${s == f.source()}"></option></select></div>
+      <div style="flex:0"><button type="button" class="btn sec sm" data-toggle-panel="lfMoreFilters">More filters</button></div>
+      <div style="flex:0"><button type="submit" class="sm">Apply</button></div>
+      <div style="flex:0"><a class="btn sec sm" th:href="@{/leads}">Reset</a></div>
+    </div>
+    <div class="tools tools-more is-hidden" id="lfMoreFilters">
+      <div><label>Region</label><input name="region" th:value="${f.region()}" placeholder="Gauteng"></div>
+      <div><label>Min score</label><input type="number" name="minScore" min="0" max="100" th:value="${f.minScore()}"></div>
+      <div><label>Max score</label><input type="number" name="maxScore" min="0" max="100" th:value="${f.maxScore()}"></div>
+      <div><label>Tag</label><input name="tag" th:value="${f.tag()}"></div>
+      <div><label>Website</label><select name="noWebsite"><option value="">Any</option><option value="true" th:selected="${f.noWebsite() == true}">No website</option><option value="false" th:selected="${f.noWebsite() == false}">Has website</option></select></div>
+      <div><label>Email</label><select name="hasEmail"><option value="">Any</option><option value="true" th:selected="${f.hasEmail() == true}">Has email</option></select></div>
+      <div><label>Sort</label><select name="sort"><option th:each="s : ${T(java.util.List).of('score','createdAt','name','status','updatedAt')}" th:value="${s}" th:text="${s}" th:selected="${s == sort}"></option></select></div>
+      <div><label>Order</label><select name="dir"><option value="desc" th:selected="${dir == 'desc'}">Desc</option><option value="asc" th:selected="${dir == 'asc'}">Asc</option></select></div>
+    </div>
+  </form>
+
+  <form th:action="@{/leads/bulk}" method="post" id="leadsTableWrap">
+  <div class="card">
+    <div class="row" style="margin-bottom:12px">
+      <select name="action" style="width:170px"><option value="enroll">Enroll in campaign</option><option value="status">Set status</option><option value="sheets">Export to Sheets</option><option value="csv">Download CSV</option></select>
+      <select name="campaignId" style="width:180px"><option value="">Campaign...</option><option th:each="c : ${campaigns}" th:value="${c.campaign().id}" th:text="${c.campaign().name}"></option></select>
+      <select name="status" style="width:140px"><option value="">Status...</option><option th:each="s : ${statuses}" th:value="${s}" th:text="${s}"></option></select>
+      <button class="sec sm" type="submit">Apply to selected</button>
+    </div>
+    <table>
+      <thead><tr><th><input type="checkbox" data-select-all=".sel"></th><th>Lead</th><th>Location</th><th>Fit</th><th>Score</th><th>Status</th><th>Source</th><th>Website</th><th></th></tr></thead>
+      <tbody>
+        <tr th:each="l : ${page.content}">
+          <td><input class="sel" type="checkbox" name="ids" th:value="${l.id}"></td>
+          <td><a th:href="@{/leads/{id}(id=${l.id})}" th:text="${l.name}" style="font-weight:600"></a><div class="small muted" th:text="${l.email}"></div></td>
+          <td><span th:text="${l.city}"></span> <span class="small muted" th:text="${l.region}"></span></td>
+          <td class="small" th:text="${l.serviceFit}"></td>
+          <td><span class="score" th:classappend="${l.score >= 70 ? 'hot' : l.score >= 40 ? 'warm' : ''}" th:text="${l.score}"></span></td>
+          <td><span class="pill" th:classappend="${l.status}" th:text="${l.status}"></span><span class="pill" th:if="${l.optedOut}" style="margin-left:4px">opted out</span></td>
+          <td class="small" th:text="${l.source}"></td>
+          <td class="small"><span th:if="${l.hasWebsite}" th:text="${l.website}"></span><span class="pill WARM" th:unless="${l.hasWebsite}">none</span></td>
+          <td><button type="button" class="btn sec sm" th:attr="data-lead-drawer=${l.id}">Audit ↗</button></td>
+        </tr>
+        <tr th:if="${page.empty}"><td colspan="9" class="muted">No leads match. Create one, import a CSV, or run a connector.</td></tr>
+      </tbody>
+    </table>
+    <div class="pager">
+      <span class="muted small">Showing <b th:text="${page.numberOfElements}">0</b> of <b th:text="${page.totalElements}">0</b> · Page <span th:text="${page.number + 1}"></span> of <span th:text="${page.totalPages == 0 ? 1 : page.totalPages}"></span></span>
+      <div class="row" style="gap:6px">
+        <a class="btn sec sm" th:if="${page.hasPrevious()}" th:href="${pageBase + (page.number - 1)}">← Prev</a>
+        <a class="btn sec sm" th:if="${page.hasNext()}" th:href="${pageBase + (page.number + 1)}">Next →</a>
+      </div>
+    </div>
+  </div>
+  </form>
+
+  <div id="leadsKanbanWrap" class="is-hidden" style="margin-bottom:14px">
+    <div class="kanban">
+      <div class="k-col" th:each="st : ${T(java.util.List).of('NEW','CONTACTED','MEETING','WON','LOST')}">
+        <div class="k-col-head">
+          <span th:text="${st}">STATUS</span>
+          <span class="pill" th:classappend="${st}" th:text="${#lists.size(page.content.?[status.name() == #vars.st])}">0</span>
+        </div>
+        <div class="k-card" th:each="l : ${page.content}" th:if="${l.status.name() == st}">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px">
+            <a th:href="@{/leads/{id}(id=${l.id})}" th:text="${l.name}" style="font-weight:600;color:var(--text)">Lead</a>
+            <span class="score" th:classappend="${l.score >= 70 ? 'hot' : l.score >= 40 ? 'warm' : ''}" th:text="${l.score}">0</span>
+          </div>
+          <div class="small muted" style="margin-top:2px" th:text="${l.email != null ? l.email : (l.city != null ? l.city : l.source)}"></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;align-items:center;justify-content:space-between">
+            <div style="display:flex;gap:4px;flex-wrap:wrap">
+              <span class="pill" th:if="${l.serviceFit != null}" th:text="${l.serviceFit}"></span>
+              <span class="pill WARM" th:unless="${l.hasWebsite}">no site</span>
+            </div>
+            <button type="button" class="btn sec sm" th:attr="data-lead-drawer=${l.id}">Inspect</button>
+          </div>
+        </div>
+        <div class="small muted" th:if="${#lists.isEmpty(page.content.?[status.name() == #vars.st])}" style="padding:8px 4px">No leads</div>
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+
+<div id="lfDrawerBackdrop" class="lf-drawer-backdrop"></div>
+<aside id="lfLeadDrawer" class="lf-drawer" aria-hidden="true" aria-label="Lead audit and quick actions">
+  <div class="lf-drawer-head">
+    <div>
+      <div class="row" style="gap:8px;margin-bottom:4px">
+        <strong id="lfDrawerTitle" style="font-size:16px">Lead</strong>
+        <span id="lfDrawerScore" class="score">0</span>
+        <span id="lfDrawerStatusPill" class="pill">NEW</span>
+      </div>
+      <div id="lfDrawerSub" class="small muted">Loading details…</div>
+    </div>
+    <button type="button" class="btn sec sm" id="lfDrawerClose" aria-label="Close drawer">✕</button>
+  </div>
+  <div class="lf-drawer-body">
+    <div id="lfDrawerLoading" aria-label="Loading">
+      <span class="skel-line w60"></span>
+      <span class="skel-line h48"></span>
+      <span class="skel-line w80"></span>
+      <span class="skel-line h48"></span>
+      <span class="skel-line w60"></span>
+    </div>
+    <div id="lfDrawerContent" class="is-hidden" style="display:flex;flex-direction:column;gap:14px">
+      <div class="lf-sec">
+        <h3>Pipeline &amp; Quick Actions</h3>
+        <form id="lfDrawerStatusForm" method="post" class="row" style="margin-bottom:10px">
+          <input type="hidden" name="_csrf" class="lf-csrf">
+          <select name="status" id="lfDrawerStatusSelect" style="width:auto;flex:1">
+            <option value="NEW">NEW</option><option value="CONTACTED">CONTACTED</option>
+            <option value="MEETING">MEETING</option><option value="WON">WON</option><option value="LOST">LOST</option>
+          </select>
+          <button type="submit" class="btn sm">Update status</button>
+        </form>
+        <div class="row">
+          <form id="lfDrawerAuditForm" method="post" class="inline"><input type="hidden" name="_csrf" class="lf-csrf"><button type="submit" class="btn sec sm">🔍 Run Audit</button></form>
+          <form id="lfDrawerEnrichForm" method="post" class="inline"><input type="hidden" name="_csrf" class="lf-csrf"><button type="submit" class="btn sec sm" id="lfDrawerEnrichBtn">✨ Enrich</button></form>
+          <form id="lfDrawerWonForm" method="post" class="inline" data-confirm="Mark lead WON and provision project in ONE?"><input type="hidden" name="_csrf" class="lf-csrf"><input type="hidden" name="status" value="WON"><button type="submit" class="btn sm" id="lfDrawerWonBtn">⚡ Handoff to ONE</button></form>
+          <a id="lfDrawerWaLink" class="btn ok sm is-hidden" target="_blank" rel="noopener">WhatsApp</a>
+          <a id="lfDrawerFullLink" class="btn sec sm" href="#">Full Page →</a>
+        </div>
+      </div>
+
+      <div class="lf-sec">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px">
+          <h3 style="margin:0">Website Audit Findings</h3>
+          <span id="lfDrawerAuditScore" class="pill">No audit</span>
+        </div>
+        <div id="lfDrawerAuditFindings" class="small muted">No audit run yet.</div>
+      </div>
+
+      <div class="lf-sec">
+        <h3>Quick HTML Outreach</h3>
+        <form id="lfDrawerEmailForm" method="post">
+          <input type="hidden" name="_csrf" class="lf-csrf">
+          <label style="margin-top:0">Template</label>
+          <select id="lfDrawerTplSelect"><option value="">Custom message…</option></select>
+          <label>Subject</label>
+          <input name="subject" id="lfDrawerEmailSubject" required>
+          <label>Body</label>
+          <textarea name="body" id="lfDrawerEmailBody" style="min-height:110px" required></textarea>
+          <div class="row" style="margin-top:10px;justify-content:space-between">
+            <span id="lfDrawerConsentHint" class="small muted"></span>
+            <button type="submit" class="btn sm">Send HTML Email</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="lf-sec">
+        <h3>Recent Activity</h3>
+        <div id="lfDrawerTimeline" class="small muted">No activity yet.</div>
+      </div>
+    </div>
+  </div>
+</aside>
+</body>
+</html>

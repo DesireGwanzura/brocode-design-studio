@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Plans & billing')}"></head>
+<body>
+<div class="shell">
+<div th:replace="~{fragments :: nav}"></div>
+<main class="main">
+  <div class="head"><div><h1>Plans &amp; billing</h1>
+    <div class="sub">Current plan: <b th:text="${unlimited} ? 'Administrator (unlimited)' : ${current.label}"></b>
+      <span th:if="${sub != null and sub.currentPeriodEnd != null}" th:text="' · renews/ends ' + ${@fmt.dt(sub.currentPeriodEnd)}"></span>
+      <span class="pill" th:if="${sub != null}" th:classappend="${sub.status == 'ACTIVE'} ? 'OK' : 'LOST'" th:text="${sub.status}"></span></div></div></div>
+  <div th:replace="~{fragments :: flash}"></div>
+  <div class="flash error" th:if="${limitMsg}" th:text="${limitMsg}"></div>
+
+  <div class="card" th:unless="${unlimited}"><h2>Your usage</h2>
+    <div th:each="u : ${usage}" class="bar">
+      <span class="lbl" style="width:170px" th:text="${u.metric().label}"></span>
+      <span class="track"><span class="fill" th:style="'display:block;width:' + ${u.unlimited() ? 5 : u.percent()} + '%'"></span></span>
+      <span class="small muted" style="width:110px;text-align:right" th:text="${u.used()} + ' / ' + (${u.unlimited()} ? '∞' : ${u.limit()})"></span>
+    </div>
+  </div>
+
+  <div class="grid g4" style="margin-top:16px">
+    <div class="card" th:each="pl : ${plans}">
+      <h2 th:text="${pl.label}"></h2>
+      <div style="font-size:26px;font-weight:800" th:text="${pl.paid()} ? 'R' + ${pl.priceCents / 100} : 'Free'"></div>
+      <div class="small muted" th:if="${pl.paid()}">per month, ZAR</div>
+      <ul class="small" style="padding-left:18px">
+        <li th:each="mt : ${metrics}" th:text="(${pl.limit(mt) < 0} ? 'Unlimited' : ${pl.limit(mt)}) + ' ' + ${mt.label.toLowerCase()}"></li>
+      </ul>
+      <p th:if="${!unlimited and pl == current}"><span class="pill OK">Current plan</span></p>
+      <form th:if="${!unlimited and pl.paid() and pl != current}" th:action="@{/billing/checkout/{p}(p=${pl.name()})}" method="post">
+        <button th:disabled="${!enabled}" th:text="${current.priceCents > pl.priceCents} ? 'Switch to ' + ${pl.label} : 'Upgrade to ' + ${pl.label}"></button></form>
+    </div>
+  </div>
+  <p class="small muted" th:unless="${enabled}">Online payments are not configured yet. The administrator can still activate a plan for you.</p>
+  <p class="small muted">Subscriptions renew monthly through PayFast (cards, instant EFT). To cancel, use the link in your PayFast receipt email or your PayFast account; your plan stays active until the period ends.</p>
+
+  <div class="card" style="margin-top:16px"><h2>Payment history</h2>
+    <table><tr><th>Date</th><th>Plan</th><th>Amount</th><th>Status</th><th>Reference</th></tr>
+      <tr th:each="p : ${payments}"><td class="small" th:text="${@fmt.dt(p.createdAt)}"></td><td th:text="${p.planCode}"></td>
+        <td th:text="'R' + ${#numbers.formatDecimal(p.amountCents / 100.0, 1, 2)}"></td>
+        <td><span class="pill" th:classappend="${p.status == 'COMPLETE'} ? 'OK' : (${p.status == 'PENDING'} ? 'WARM' : 'FAILED')" th:text="${p.status}"></span></td>
+        <td class="small muted" th:text="${p.reference}"></td></tr></table>
+    <p class="muted" th:if="${#lists.isEmpty(payments)}">No payments yet.</p></div>
+</main>
+</div>
+</body>
+</html>

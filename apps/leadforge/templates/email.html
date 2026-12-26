@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Email')}"></head>
+<body>
+<div class="shell">
+<div th:replace="~{fragments :: nav}"></div>
+<main class="main">
+  <div class="head">
+    <div>
+      <h1>Email &amp; Business Card Builder</h1>
+      <div class="sub">Sender: <b th:text="${sender}"></b> · last hour <b th:text="${rate.sentLastHour()} + '/' + ${rate.maxPerHour()}"></b> · today <b th:text="${rate.sentLastDay()} + '/' + ${rate.maxPerDay()}"></b></div>
+    </div>
+  </div>
+  <div th:replace="~{fragments :: flash}"></div>
+
+  <div class="card" th:if="${needsIdentity}"><h2>Sender details</h2>
+    <p class="small muted">Shown in your email footer (POPIA &amp; anti-spam compliance requires a postal address). Emails send from your connected Gmail account under <a th:href="@{/integrations}">Integrations</a>.</p>
+    <form method="post" th:action="@{/email/sender-details}" class="row">
+      <input name="businessName" class="grow" placeholder="Business name" th:value="${me?.businessName}" maxlength="160">
+      <input name="postalAddress" class="grow" placeholder="Postal address" th:value="${me?.postalAddress}" maxlength="400" required><button class="sm">Save</button></form></div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h2>Template &amp; Business Card Composer</h2>
+      <div class="lf-biz-preview" th:if="${card != null and card.hasContent()}">
+        <div class="lf-biz-avatar" th:text="${card.initials()}">DG</div>
+        <div class="small">
+          <div><b style="color:var(--text);font-size:13.5px" th:text="${card.fullName()}">Name</b> <span class="muted" th:if="${card.title() != null}" th:text="'· ' + ${card.title()}"></span></div>
+          <div class="muted" th:text="${card.company()}">Company</div>
+          <div class="muted"><span th:if="${card.phone() != null}" th:text="${card.phone()} + ' · '"></span><span th:if="${card.email() != null}" th:text="${card.email()}"></span></div>
+        </div>
+      </div>
+
+      <div class="lf-toggle-row"><span>Include Founder Business Card</span><input type="checkbox" id="optIncludeCard" checked data-email-preview-opt></div>
+      <div class="lf-toggle-row"><span>Highlight Audit &amp; Bullet Cards</span><input type="checkbox" id="optIncludeAudit" checked data-email-preview-opt></div>
+      <div class="lf-toggle-row"><span>WhatsApp Click-to-Chat CTA</span><input type="checkbox" id="optIncludeWhatsapp" checked data-email-preview-opt></div>
+
+      <p class="small muted" style="margin:10px 0">
+        Merge fields (click to insert/copy):
+        <button type="button" class="chip" th:each="f : ${fields}" th:text="'{{' + ${f} + '}}'" th:attr="data-insert-token='{{' + ${f} + '}}'" style="margin:2px 4px 2px 0"></button>
+      </p>
+
+      <details th:each="t : ${templates}" style="margin-bottom:8px">
+        <summary th:text="${t.name}"></summary>
+        <form method="post" th:action="@{/email/templates}" style="margin-top:8px">
+          <input type="hidden" name="id" th:value="${t.id}">
+          <label>Name</label><input name="name" th:value="${t.name}">
+          <label>Subject</label><input name="subject" th:value="${t.subject}">
+          <label>Body</label><textarea name="body" th:text="${t.body}"></textarea>
+          <div class="row" style="margin-top:10px">
+            <button class="sm" type="submit">Save</button>
+            <button type="button" class="btn sec sm" data-preview-template>Preview in Builder →</button>
+          </div>
+        </form>
+        <form th:action="@{/email/templates/{id}/delete(id=${t.id})}" method="post" style="margin-top:6px"><button class="sm bad">Delete</button></form>
+      </details>
+
+      <details open>
+        <summary><b>+ New / Live Draft Template</b></summary>
+        <form method="post" th:action="@{/email/templates}" id="lfEmailComposerForm" style="margin-top:8px">
+          <label>Name</label><input name="name" placeholder="e.g. Dental Audit Pitch" required>
+          <label>Subject</label><input name="subject" id="lfEmailSubject" value="Quick idea for {{company}}" required>
+          <label>Body</label>
+          <textarea name="body" id="lfEmailBody" required>Hi {{firstName|there}},
+
+I noticed {{company}} doesn't have a fast mobile site listed yet. A clean site with online booking and WhatsApp captures patients searching before they call.
+
+Audit Highlights:
+- No active HTTPS website detected
+- Missing online booking &amp; WhatsApp CTA
+
+[Book 15-min Call](https://cal.com)</textarea>
+          <div class="row" style="margin-top:10px">
+            <button class="sm" type="submit">Save Template</button>
+            <button type="button" class="btn sec sm" id="lfRefreshPreviewBtn">Refresh Preview</button>
+          </div>
+        </form>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:10px">
+        <h2 style="margin:0">Live HTML &amp; Business Card Preview</h2>
+        <div class="row" style="gap:6px">
+          <button type="button" class="btn sm" data-preview-mode="desktop">Desktop</button>
+          <button type="button" class="btn sec sm" data-preview-mode="mobile">Mobile</button>
+        </div>
+      </div>
+      <div class="lf-preview-shell">
+        <iframe id="lfLivePreview" class="lf-preview-frame" sandbox="" title="Live HTML Email Preview"></iframe>
+      </div>
+      <p class="small muted" style="margin-top:8px">Rendered identically to outbound MIME HTML. Trailing plain-text sign-offs are deduplicated automatically; POPIA s69 opt-out is enforced.</p>
+    </div>
+  </div>
+
+  <div class="card"><h2>Campaigns (follow-up sequences)</h2>
+    <div th:each="c : ${campaigns}" style="margin-bottom:14px">
+      <div class="row"><b th:text="${c.campaign().name}"></b><span class="pill" th:classappend="${c.campaign().status == 'ACTIVE'} ? 'OK'" th:text="${c.campaign().status}"></span>
+        <span class="small muted" th:text="${c.active()} + ' active · ' + ${c.done()} + ' done · ' + ${c.stopped()} + ' stopped'"></span></div>
+      <div class="small muted"><span th:each="s : ${c.steps()}" th:text="'Step ' + ${s.stepNo} + ' (+' + ${s.delayDays} + 'd)  '"></span></div>
+      <div class="row" style="margin-top:6px">
+        <form class="inline" th:action="@{/email/campaigns/{id}/status(id=${c.campaign().id})}" method="post"><input type="hidden" name="status" th:value="${c.campaign().status == 'ACTIVE' ? 'PAUSED' : 'ACTIVE'}"><button class="sm sec" th:text="${c.campaign().status == 'ACTIVE' ? 'Pause' : 'Resume'}"></button></form>
+        <form class="inline" th:action="@{/email/campaigns/{id}/delete(id=${c.campaign().id})}" method="post"><button class="sm bad">Delete</button></form></div>
+    </div>
+    <p class="muted" th:if="${#lists.isEmpty(campaigns)}">No campaigns yet. Replies and opt-outs stop a sequence automatically.</p>
+    <details><summary><b>+ New campaign</b></summary>
+      <form method="post" th:action="@{/email/campaigns}"><label>Name</label><input name="name" required>
+        <div th:each="n : ${T(java.util.List).of(1,2,3)}" class="row"><span class="small muted" th:text="'Step ' + ${n}"></span>
+          <select name="templateId" class="grow"><option value="">(none)</option><option th:each="t : ${templates}" th:value="${t.id}" th:text="${t.name}"></option></select>
+          <input type="number" name="delayDays" th:value="${n == 1 ? 0 : n * 2}" min="0" style="width:70px" title="days after previous step"></div>
+        <p><button class="sm">Create campaign</button></p></form></details>
+  </div>
+
+  <div class="grid g21">
+  <div class="card"><h2>Recent sends</h2>
+    <table><tr><th>Sent</th><th>To</th><th>Subject</th><th>Status</th><th>Opens</th></tr>
+      <tr th:each="e : ${log}"><td class="small" th:text="${@fmt.dt(e.sentAt)}"></td><td class="small"><a th:href="@{/leads/{id}(id=${e.leadId})}" th:text="${e.toEmail}"></a></td><td th:text="${e.subject}"></td><td><span class="pill" th:classappend="${e.status}" th:text="${e.status}"></span></td><td th:text="${e.openCount}"></td></tr></table></div>
+  <div class="card"><h2>Suppression list</h2>
+    <form class="row" method="post" th:action="@{/email/suppressions}"><input type="email" name="email" class="grow" placeholder="address to block" required><button class="sm">Add</button></form>
+    <table><tr th:each="s : ${suppressions}"><td th:text="${s.email}"></td><td class="small muted" th:text="${s.reason}"></td>
+      <td><form th:action="@{/email/suppressions/{id}/delete(id=${s.id})}" method="post"><button class="sm sec">Remove</button></form></td></tr></table></div>
+  </div>
+</main>
+</div>
+</body>
+</html>

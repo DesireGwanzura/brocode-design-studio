@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Users')}"></head>
+<body>
+<div class="shell">
+<div th:replace="~{fragments :: nav}"></div>
+<main class="main">
+  <div class="head"><div><h1>Users</h1></div></div>
+  <div th:replace="~{fragments :: flash}"></div>
+  <div class="card"><table>
+    <tr><th>Email</th><th>Name</th><th>Provider</th><th>Role</th><th></th></tr>
+    <tr th:each="u : ${users}">
+      <td th:text="${u.email}"></td><td th:text="${u.name}"></td><td th:text="${u.provider}"></td><td><span class="pill" th:text="${u.role}"></span></td>
+      <td><form class="row" th:action="@{/admin/users/{id}/role(id=${u.id})}" method="post"><select name="role" style="width:110px"><option>USER</option><option th:selected="${u.role == 'ADMIN'}">ADMIN</option></select><button class="sm sec">Set</button></form></td>
+    </tr></table></div>
+</main>
+</div>
+</body>
+</html>

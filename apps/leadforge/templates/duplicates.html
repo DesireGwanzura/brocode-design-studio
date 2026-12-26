@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Possible duplicates')}"></head>
+<body>
+<div class="shell">
+<div th:replace="~{fragments :: nav}"></div>
+<main class="main">
+  <div class="head"><div><h1>Possible duplicates</h1><div class="sub">Leads sharing an email, domain or name+city. Open and delete the extras.</div></div><a class="btn sec" th:href="@{/leads}">Back</a></div>
+  <div class="card" th:if="${#lists.isEmpty(groups)}"><p class="muted">No duplicates found.</p></div>
+  <div class="card" th:each="g : ${groups}">
+    <table><tr th:each="l : ${g}"><td><a th:href="@{/leads/{id}(id=${l.id})}" th:text="${l.name}"></a></td><td th:text="${l.email}"></td><td th:text="${l.website}"></td><td th:text="${l.city}"></td><td th:text="${l.source}"></td></tr></table>
+  </div>
+</main>
+</div>
+</body>
+</html>

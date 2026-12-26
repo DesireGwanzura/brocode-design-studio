@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Business profile')}"></head>
+<body>
+<div class="shell">
+<div th:replace="~{fragments :: nav}"></div>
+<main class="main" style="max-width:900px">
+  <div class="head"><h1>Business profile</h1>
+    <a th:if="${p.published}" class="btn-link" th:href="@{/p/{s}(s=${p.slug})}" target="_blank">View public page ↗</a></div>
+  <div th:replace="~{fragments :: flash}"></div>
+  <form class="card" method="post" th:action="@{/admin/profile}">
+    <div class="grid g2">
+      <div><label>Company name *</label><input name="company" th:value="${p.company}" required></div>
+      <div><label>URL slug (/p/…)</label><input name="slug" th:value="${p.slug}" required pattern="[a-z0-9][a-z0-9-]{1,58}[a-z0-9]"></div>
+      <div><label>Tagline</label><input name="tagline" th:value="${p.tagline}"></div>
+      <div><label>Public contact email</label><input type="email" name="email" th:value="${p.email}"></div>
+      <div><label>Phone</label><input name="phone" th:value="${p.phone}"></div>
+      <div><label>WhatsApp number</label><input name="whatsapp" th:value="${p.whatsapp}"></div>
+      <div><label>Address</label><input name="address" th:value="${p.address}"></div>
+      <div><label>City</label><input name="city" th:value="${p.city}"></div>
+      <div><label>Region</label><input name="region" th:value="${p.region}"></div>
+      <div><label>Country</label><input name="country" th:value="${p.country}"></div>
+    </div>
+    <label>About</label><textarea name="about" th:text="${p.about}"></textarea>
+    <div class="grid g2">
+      <div><label>Services (one per line, "Name | description")</label><textarea name="services" th:text="${p.services}"></textarea></div>
+      <div><label>Service areas (one per line)</label><textarea name="areas" th:text="${p.areas}"></textarea></div>
+    </div>
+    <p class="muted">Lines use "Name | description". Products use "Name | status | description" (be honest about status). Process: "Step | description". FAQ: "Question | answer". Leave a section empty to hide it.</p>
+    <label>Our products (one per line)</label><textarea name="products" rows="5" th:text="${p.products}"></textarea>
+    <div class="grid g2">
+      <div><label>Process steps</label><textarea name="processSteps" rows="5" th:text="${p.processSteps}"></textarea></div>
+      <div><label>Technology (comma separated)</label><textarea name="techStack" rows="5" th:text="${p.techStack}"></textarea></div>
+      <div><label>Why choose us (one per line)</label><textarea name="whyUs" rows="5" th:text="${p.whyUs}"></textarea></div>
+      <div><label>FAQ</label><textarea name="faq" rows="5" th:text="${p.faq}"></textarea></div>
+    </div>
+    <label>Contact call-to-action text</label><input name="ctaText" th:value="${p.ctaText}">
+    <label>Footer privacy note (POPIA)</label><textarea name="footerNote" th:text="${p.footerNote}"></textarea>
+    <label>Email signature / footer (appended to outgoing emails)</label><textarea name="signature" th:text="${p.signature}"></textarea>
+    <label class="chk"><input type="checkbox" name="published" value="true" th:checked="${p.published}"> Publish public page</label>
+    <p><button type="submit">Save profile</button></p>
+  </form>
+  <div class="card"><h3>Logo</h3>
+    <img th:if="${hasLogo}" th:src="@{/p/{s}/logo(s=${p.slug})}" alt="logo" style="max-height:80px;background:#fff;padding:4px;border-radius:8px">
+    <form method="post" enctype="multipart/form-data" th:action="@{/admin/profile/logo}" class="row">
+      <input type="file" name="file" accept="image/png,image/jpeg,image/webp" class="grow"><button type="submit">Upload (PNG/JPEG/WebP, ≤512KB)</button></form>
+    <form th:if="${hasLogo}" method="post" th:action="@{/admin/profile/logo/delete}"><button class="ghost" type="submit">Remove logo</button></form>
+    <p class="muted">The logo is only publicly visible while the page is published.</p>
+  </div>
+  <div class="card"><h3>Testimonials</h3>
+    <div th:each="t : ${testimonials}" class="row" style="margin-bottom:8px">
+      <div class="grow"><b th:text="${t.author}"></b> <span class="muted" th:text="${t.role}"></span><br><span th:text="${t.quote}"></span></div>
+      <form method="post" th:action="@{/admin/profile/testimonials/{id}/toggle(id=${t.id})}"><button class="ghost" type="submit" th:text="${t.visible} ? 'Hide' : 'Show'"></button></form>
+      <form method="post" th:action="@{/admin/profile/testimonials/{id}/delete(id=${t.id})}"><button class="ghost" type="submit" data-confirm="Delete testimonial?">Delete</button></form>
+    </div>
+    <form method="post" th:action="@{/admin/profile/testimonials}">
+      <div class="grid g2"><div><label>Author</label><input name="author" required></div><div><label>Role / company</label><input name="role"></div></div>
+      <label>Quote</label><textarea name="quote" required></textarea>
+      <p><button type="submit">Add testimonial</button></p>
+    </form>
+  </div>
+</main>
+</div>
+</body>
+</html>

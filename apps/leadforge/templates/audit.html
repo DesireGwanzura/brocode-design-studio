@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Audit log')}"></head>
+<body>
+<div class="shell">
+  <div th:replace="~{fragments :: nav}"></div>
+  <main class="main">
+    <div class="head"><div><h1>Audit log</h1></div></div>
+    <p class="muted">Security-relevant events: sign-ins, lockouts, API keys, Google connections, data export/erasure, profile changes and AI-confirmed actions.</p>
+    <div class="card">
+      <table>
+        <tr><th>When (UTC)</th><th>Actor</th><th>Action</th><th>Target</th><th>Detail</th><th>IP</th></tr>
+        <tr th:each="e : ${entries}">
+          <td th:text="${#temporals.format(e.createdAt, 'yyyy-MM-dd HH:mm:ss')}"></td>
+          <td th:text="${e.actor}"></td><td th:text="${e.action}"></td><td th:text="${e.target}"></td>
+          <td th:text="${e.detail}"></td><td th:text="${e.ip}"></td>
+        </tr>
+      </table>
+    </div>
+  </main>
+</div>
+</body>
+</html>

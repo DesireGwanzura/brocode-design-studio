@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Sign-in policy')}"></head>
+<body>
+<div class="shell">
+<div th:replace="~{fragments :: nav}"></div>
+<main class="main" style="max-width:640px">
+  <div class="head"><div><h1>Sign-in policy</h1><p class="muted">Applies to LeadForge, ONE and GAIA sign-in</p></div></div>
+  <div th:replace="~{fragments :: flash}"></div>
+  <div class="card">
+    <h3>Require two-step verification</h3>
+    <form th:action="@{/admin/ecosystem/security}" method="post">
+      <p><label style="display:flex;gap:8px;align-items:center;font-weight:normal"><input type="radio" name="mode" value="none" th:checked="${mode == 'none'}"> Optional for everyone</label></p>
+      <p><label style="display:flex;gap:8px;align-items:center;font-weight:normal"><input type="radio" name="mode" value="admins" th:checked="${mode == 'admins'}"> Required for administrators</label></p>
+      <p><label style="display:flex;gap:8px;align-items:center;font-weight:normal"><input type="radio" name="mode" value="everyone" th:checked="${mode == 'everyone'}"> Required for everyone</label></p>
+      <p class="small muted">Users who are not enrolled are asked to set up an authenticator right after signing in, including when signing in to ONE or GAIA. Environment default (REQUIRE_2FA): <strong th:text="${envDefault}"></strong>. A saved choice here overrides it.</p>
+      <button type="submit">Save</button>
+    </form>
+  </div>
+</main>
+</div>
+</body>
+</html>

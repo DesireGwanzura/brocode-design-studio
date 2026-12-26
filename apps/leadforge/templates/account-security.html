@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Account security')}"></head>
+<body>
+<div class="shell">
+<div th:replace="~{fragments :: nav}"></div>
+<main class="main" style="max-width:760px">
+  <div class="head"><div><h1>LeadForge account</h1><p class="muted">Security for <strong th:text="${email}"></strong> · one sign-in for LeadForge, ONE and GAIA</p></div></div>
+  <div th:replace="~{fragments :: flash}"></div>
+
+  <div class="card" th:if="${!fresh}">
+    <p style="margin:0">To change two-step verification you must first confirm it's you. <a class="btn sec sm" th:href="@{/account/security/reauth}">Verify it's you</a></p>
+  </div>
+
+  <div class="card">
+    <h3>Password <span class="pill" th:text="${hasPassword} ? 'set' : 'not set'"></span></h3>
+    <p class="muted" th:unless="${hasPassword}">You sign in with email codes (or Google). Adding a password is optional.</p>
+    <p class="muted" th:if="${hasPassword}">You can sign in with your password or with an email code.</p>
+    <a class="btn sec" th:href="@{/account/security/password}" th:text="${hasPassword} ? 'Change password' : 'Create a password'">Password</a>
+  </div>
+
+  <div class="card">
+    <h3>Two-step verification <span class="pill" th:text="${enrolled} ? 'on' : 'off'"></span></h3>
+    <p class="muted" th:if="${required and !enrolled}">Your administrator requires two-step verification.</p>
+    <div th:unless="${enrolled}">
+      <p class="muted">Add an authenticator app (TOTP) for stronger protection.</p>
+      <a class="btn" th:href="@{/account/security/2fa/setup}">Set up two-step verification</a>
+    </div>
+    <div th:if="${enrolled}">
+      <p class="muted">Authenticator app active. <span th:text="${recoveryRemaining}">10</span> recovery codes left.</p>
+      <div th:if="${fresh}" style="display:flex;gap:8px;flex-wrap:wrap">
+        <form th:action="@{/account/security/2fa/recovery}" method="post"><button class="sec" type="submit">Generate new recovery codes</button></form>
+        <form th:unless="${required}" th:action="@{/account/security/2fa/disable}" method="post"><button class="bad" type="submit">Turn off</button></form>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" th:if="${enrolled}">
+    <h3>Trusted devices</h3>
+    <p class="muted" th:if="${#lists.isEmpty(devices)}">No devices are remembered. Tick "Remember this device" at the two-step prompt to skip it for 30 days.</p>
+    <table th:unless="${#lists.isEmpty(devices)}">
+      <tr><th>Device</th><th>Added</th><th>Last used</th><th></th></tr>
+      <tr th:each="d : ${devices}">
+        <td th:text="${d.label}"></td>
+        <td th:text="${#temporals.format(d.createdAt.atZone(T(java.time.ZoneOffset).UTC), 'yyyy-MM-dd HH:mm')} + ' UTC'"></td>
+        <td th:text="${d.lastUsedAt != null} ? ${#temporals.format(d.lastUsedAt.atZone(T(java.time.ZoneOffset).UTC), 'yyyy-MM-dd HH:mm')} + ' UTC' : '—'"></td>
+        <td><form th:action="@{/account/security/devices/{id}/revoke(id=${d.id})}" method="post"><button class="sec sm" type="submit">Remove</button></form></td>
+      </tr>
+    </table>
+    <form th:unless="${#lists.isEmpty(devices)}" th:action="@{/account/security/devices/revoke-all}" method="post" style="margin-top:10px"><button class="sec sm" type="submit">Remove all</button></form>
+  </div>
+
+  <div class="card">
+    <h3>Sessions</h3>
+    <p class="muted">Sign out of every browser and device, including LeadForge, ONE and GAIA sessions started with this account. Apps may keep a session until their own token expires; use their sign-out as well.</p>
+    <form th:action="@{/account/security/sessions/revoke-all}" method="post"><button class="sec" type="submit">Sign out everywhere</button></form>
+  </div>
+
+  <div class="card" th:if="${isAdmin}">
+    <h3>Administrator</h3>
+    <a class="btn sec" th:href="@{/admin/ecosystem/security}">Two-step verification policy</a>
+  </div>
+</main>
+</div>
+</body>
+</html>

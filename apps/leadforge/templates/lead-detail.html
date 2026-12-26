@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Lead')}"></head>
+<body>
+<div class="shell">
+<div th:replace="~{fragments :: nav}"></div>
+<main class="main">
+  <div class="head">
+    <div><h1 th:text="${lead.name}">Lead</h1>
+      <div class="sub"><span class="pill" th:classappend="${lead.status}" th:text="${lead.status}"></span>
+        <span class="score" th:classappend="${label == 'HOT' ? 'hot' : label == 'WARM' ? 'warm' : ''}" th:text="${lead.score} + ' ' + ${label}"></span>
+        <span th:text="${lead.city}"></span> <span th:text="${lead.region}"></span> · source <b th:text="${lead.source}"></b></div></div>
+    <div class="row">
+      <a class="btn sec" th:href="@{/leads/{id}/edit(id=${lead.id})}">Edit</a>
+      <a class="btn sec" th:if="${whatsapp}" th:href="${whatsapp}" target="_blank" rel="noopener">WhatsApp</a>
+      <form class="inline" th:action="@{/leads/{id}/ai(id=${lead.id})}" method="post"><button class="sec">AI summary &amp; next step</button></form>
+      <form class="inline" th:action="@{/leads/{id}/audit(id=${lead.id})}" method="post" th:if="${lead.hasWebsite}"><button class="sec">Audit website</button></form>
+      <form class="inline" th:action="@{/leads/{id}/enrich(id=${lead.id})}" method="post" th:if="${lead.hasWebsite and canEnrich}"><button class="sec" title="Find company mailbox and profile via Hunter/Apollo">Enrich</button></form>
+    </div>
+  </div>
+  <div th:replace="~{fragments :: flash}"></div>
+  <div class="flash warn" th:if="${lead.optedOut}">This lead has opted out. Email is blocked.</div>
+  <div class="flash warn" th:if="${duplicate != null and duplicate.id != lead.id}">Possible duplicate of <a th:href="@{/leads/{id}(id=${duplicate.id})}" th:text="${duplicate.name}"></a>.</div>
+
+  <div class="card" th:if="${aiSummary}"><h2>AI summary <span class="small muted" th:text="'via ' + ${aiEngine}"></span></h2>
+    <p th:text="${aiSummary}"></p><p><b>Next best action:</b> <span th:text="${aiNext}"></span></p></div>
+  <div class="grid g21">
+  <div>
+    <div class="card"><h2>Details</h2>
+      <table>
+        <tr><td class="muted">Contact</td><td th:text="${lead.contactName}"></td></tr>
+        <tr><td class="muted">Email</td><td th:text="${lead.email}"></td></tr>
+        <tr><td class="muted">Phone</td><td th:text="${lead.phone}"></td></tr>
+        <tr><td class="muted">Website</td><td><a th:if="${lead.hasWebsite}" th:href="${#strings.startsWith(#strings.toLowerCase(lead.website), 'http') ? lead.website : 'https://' + lead.website}" target="_blank" rel="noopener noreferrer" th:text="${lead.website}"></a><span class="pill WARM" th:unless="${lead.hasWebsite}">no website</span></td></tr>
+        <tr><td class="muted">Industry</td><td th:text="${lead.industry}"></td></tr>
+        <tr><td class="muted">Address</td><td th:text="${lead.address}"></td></tr>
+        <tr><td class="muted">Tags</td><td th:text="${lead.tags}"></td></tr>
+        <tr><td class="muted">Service fit</td><td><span class="pill" style="margin-right:4px" th:each="f : ${fits}" th:text="${f}"></span></td></tr>
+        <tr><td class="muted">Next follow-up</td><td th:text="${@fmt.dt(lead.nextFollowUpAt)}"></td></tr>
+        <tr><td class="muted">Last contacted</td><td th:text="${@fmt.dt(lead.lastContactedAt)}"></td></tr>
+      </table>
+      <p class="small muted" th:text="${lead.description}"></p>
+    </div>
+
+    <div class="card" th:if="${audit != null}"><h2>Website audit <span class="score" th:text="${audit.score} + '/100'"></span></h2>
+      <p class="small muted" th:text="${audit.url} + ' · ' + ${@fmt.dt(audit.createdAt)}"></p>
+      <table><tr th:each="f : ${findings}"><td style="width:80px"><b th:class="'sev-' + ${f.severity()}" th:text="${f.severity()}"></b></td><td><b th:text="${f.title()}"></b><div class="small muted" th:text="${f.detail()}"></div></td></tr></table>
+      <details><summary>Tailored pitch</summary><pre style="white-space:pre-wrap" th:text="${audit.pitch}"></pre></details>
+      <p><a class="btn sm" th:href="@{/leads/{id}(id=${lead.id},pitch=1)}#compose">Use pitch in email</a></p>
+    </div>
+
+    <div class="card" id="compose"><h2>Send email <span class="small muted">via <span th:text="${sender}"></span></span></h2>
+      <form class="row" method="get" th:action="@{/leads/{id}(id=${lead.id})}">
+        <select name="tpl" class="grow"><option value="">Load a template...</option><option th:each="t : ${templates}" th:value="${t.id}" th:text="${t.name}"></option></select>
+        <button class="sec sm">Load</button></form>
+      <form method="post" th:action="@{/leads/{id}/email(id=${lead.id})}">
+        <label>Subject</label><input name="subject" th:value="${subject}" required>
+        <label>Body (unsubscribe link and open pixel are added automatically)</label><textarea name="body" style="min-height:180px" th:text="${body}" required></textarea>
+        <p><button type="submit" th:disabled="${lead.email == null or lead.optedOut}">Send email</button>
+        <span class="small muted" th:if="${lead.email == null}">Lead has no email address.</span></p>
+      </form>
+    </div>
+
+    <div class="card"><h2>Email log</h2>
+      <p class="muted" th:if="${#lists.isEmpty(emails)}">No emails yet.</p>
+      <table th:unless="${#lists.isEmpty(emails)}"><tr><th>Sent</th><th>Subject</th><th>Status</th><th>Opens</th></tr>
+        <tr th:each="e : ${emails}"><td class="small" th:text="${@fmt.dt(e.sentAt)}"></td><td th:text="${e.subject}"></td><td><span class="pill" th:classappend="${e.status}" th:text="${e.status}"></span><div class="small muted" th:text="${e.error}"></div></td><td th:text="${e.openCount}"></td></tr></table>
+    </div>
+  </div>
+
+  <div>
+    <div class="card"><h2>Pipeline</h2>
+      <form class="row" method="post" th:action="@{/leads/{id}/status(id=${lead.id})}">
+        <select name="status" class="grow"><option th:each="s : ${statuses}" th:value="${s}" th:text="${s}" th:selected="${s == lead.status}"></option></select><button class="sm">Set</button></form>
+      <form method="post" th:action="@{/leads/{id}/followup(id=${lead.id})}"><label>Follow-up reminder</label>
+        <div class="row"><input type="datetime-local" name="at" class="grow" th:value="${@fmt.local(lead.nextFollowUpAt)}"><button class="sm sec">Save</button></div></form>
+    </div>
+
+    <div class="card"><h2>Schedule meeting</h2>
+      <p class="small muted" th:unless="${calendarOk}">Connect Google on the Integrations page to create Calendar events.</p>
+      <form method="post" th:action="@{/leads/{id}/meeting(id=${lead.id})}">
+        <label>Start (SAST)</label><input type="datetime-local" name="start" required>
+        <label>Minutes</label><input type="number" name="minutes" value="30" min="15" max="240">
+        <p><button class="sm" th:disabled="${!calendarOk}">Create event</button></p></form>
+    </div>
+
+    <div class="card"><h2>Notes &amp; timeline</h2>
+      <form method="post" th:action="@{/leads/{id}/note(id=${lead.id})}"><textarea name="text" style="min-height:60px" placeholder="Add a note..."></textarea><p><button class="sm">Add note</button></p></form>
+      <div class="timeline"><div class="t" th:each="a : ${timeline}"><div class="small muted" th:text="${@fmt.dt(a.createdAt)} + ' · ' + ${a.type} + ' · ' + ${a.userEmail}"></div><div th:text="${a.text}"></div></div></div>
+    </div>
+
+    <div class="card"><h2>Privacy (POPIA / GDPR)</h2>
+      <p class="small">Consent: <b th:text="${lead.consentStatus}"></b> <span class="muted" th:text="${lead.consentSource}"></span></p>
+      <form method="post" th:action="@{/leads/{id}/consent(id=${lead.id})}" class="row"><input name="source" class="grow" placeholder="How consent was given"><button class="sm sec">Record consent</button></form>
+      <div class="row" style="margin-top:10px">
+        <form th:action="@{/leads/{id}/optout(id=${lead.id})}" method="post"><button class="sm sec" th:disabled="${lead.optedOut}">Mark opted out</button></form>
+        <a class="btn sm sec" th:href="@{/leads/{id}/data.json(id=${lead.id})}">Export data</a>
+        <form th:action="@{/leads/{id}/delete(id=${lead.id})}" method="post" data-confirm="Erase this lead and all related data permanently?"><button class="sm bad">Erase</button></form>
+      </div>
+    </div>
+  </div>
+  </div>
+</main>
+</div>
+</body>
+</html>

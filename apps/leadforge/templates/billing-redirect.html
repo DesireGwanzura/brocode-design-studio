@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Checkout')}"></head>
+<body>
+<div class="auth" style="max-width:520px">
+  <div class="card"><h2>Redirecting to PayFast…</h2>
+    <p>You're subscribing to <b th:text="${plan.label}"></b> for <b th:text="'R' + ${plan.priceCents / 100}"></b> per month.</p>
+    <form th:action="${co.url()}" method="post" data-autosubmit>
+      <input type="hidden" th:each="f : ${co.fields()}" th:name="${f.key}" th:value="${f.value}">
+      <button>Continue to PayFast</button>
+    </form>
+    <p class="small muted">You'll be taken to PayFast's secure page. LeadForge never sees your card details.</p>
+    <p><a class="btn sec" th:href="@{/billing}">Back</a></p></div>
+</div>
+</body>
+</html>

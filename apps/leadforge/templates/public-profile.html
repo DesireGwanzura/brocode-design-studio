@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${p.company} + (${p.tagline} != null ? ' – ' + ${p.tagline} : '')">Company</title>
+  <meta name="description" th:content="${metaDescription}">
+  <link rel="canonical" th:href="${canonical}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" th:content="${p.company}">
+  <meta property="og:description" th:content="${metaDescription}">
+  <meta property="og:url" th:href="${canonical}" th:content="${canonical}">
+  <meta property="og:image" th:if="${hasLogo}" th:content="${logoUrl}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" th:content="${p.company}">
+  <meta name="twitter:description" th:content="${metaDescription}">
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+  <link rel="stylesheet" th:href="@{/css/public.css}">
+  <script type="application/ld+json" th:utext="${jsonLd}"></script>
+</head>
+<body class="pub">
+<nav class="pub-nav"><span class="pub-brand" th:text="${p.company}">Company</span>
+  <span class="pub-links"><a href="#services" th:if="${!services.isEmpty()}">Services</a><a href="#products" th:if="${!products.isEmpty()}">Products</a>
+  <a href="#process" th:if="${!steps.isEmpty()}">Approach</a><a href="#faq" th:if="${!faqs.isEmpty()}">FAQ</a><a href="#contact">Contact</a></span></nav>
+<header class="pub-hero">
+  <img th:if="${hasLogo}" th:src="@{/p/{s}/logo(s=${p.slug})}" alt="" class="pub-logo">
+  <p class="eyebrow">Independent technology company</p>
+  <h1 th:text="${p.company}">Company</h1>
+  <p class="lead" th:text="${p.tagline}" th:if="${p.tagline}"></p>
+  <p><a class="btn" href="#contact">Start a conversation</a></p>
+</header>
+<main class="pub-main">
+  <section th:if="${p.about}"><h2>About us</h2><p class="pre" th:text="${p.about}"></p></section>
+  <section id="services" th:if="${!services.isEmpty()}"><h2>Services</h2>
+    <div class="pub-grid"><div class="pub-card" th:each="s : ${services}"><h3 th:text="${s.get(0)}"></h3><p th:if="${s.size() > 1}" th:text="${s.get(s.size() - 1)}"></p></div></div></section>
+  <section id="process" th:if="${!steps.isEmpty()}"><h2>How we work</h2>
+    <ol class="pub-steps"><li th:each="s : ${steps}"><b th:text="${s.get(0)}"></b><span th:if="${s.size() > 1}" th:text="${s.get(s.size() - 1)}"></span></li></ol></section>
+  <section th:if="${!tech.isEmpty()}"><h2>Technology we work with</h2>
+    <ul class="pub-tags"><li th:each="t : ${tech}" th:text="${t}"></li></ul></section>
+  <section id="products" th:if="${!products.isEmpty()}"><h2>Our products</h2>
+    <p class="muted">Our own ideas and tools. Status is stated honestly; items marked concept or in development are not finished commercial products.</p>
+    <div class="pub-grid"><div class="pub-card" th:each="x : ${products}"><h3 th:text="${x.get(0)}"></h3>
+      <span class="pub-badge" th:if="${x.size() > 2}" th:text="${x.get(1)}"></span>
+      <p th:if="${x.size() > 1}" th:text="${x.get(x.size() - 1)}"></p></div></div></section>
+  <section th:if="${!why.isEmpty()}"><h2>Why choose us</h2>
+    <ul class="pub-list"><li th:each="w : ${why}" th:text="${w}"></li></ul></section>
+  <section th:if="${!areas.isEmpty()}"><h2>Where we work</h2>
+    <ul class="pub-tags"><li th:each="a : ${areas}" th:text="${a}"></li></ul></section>
+  <section th:if="${!testimonials.isEmpty()}"><h2>What clients say</h2>
+    <blockquote th:each="t : ${testimonials}"><p th:text="${t.quote}"></p>
+      <footer>— <span th:text="${t.author}"></span><span th:if="${t.role}" th:text="', ' + ${t.role}"></span></footer></blockquote></section>
+  <section id="faq" th:if="${!faqs.isEmpty()}"><h2>FAQ</h2>
+    <details class="pub-faq" th:each="q : ${faqs}"><summary th:text="${q.get(0)}"></summary><p th:if="${q.size() > 1}" th:text="${q.get(q.size() - 1)}"></p></details></section>
+  <section id="contact"><h2>Contact us</h2>
+    <p th:if="${p.ctaText}" th:text="${p.ctaText}"></p>
+    <div class="flash ok" th:if="${sent}">Thank you! We'll get back to you shortly.</div>
+    <div class="flash error" th:if="${formError}" th:text="${formError}"></div>
+    <form method="post" th:action="@{/p/{s}/contact(s=${p.slug})}" class="card">
+      <input type="hidden" name="form_token" th:value="${formToken}">
+      <div class="hp" aria-hidden="true"><label>Leave this empty</label><input th:name="${honeypot}" tabindex="-1" autocomplete="off"></div>
+      <label>Name *</label><input name="name" th:value="${f_name}" required maxlength="120">
+      <label>Email *</label><input type="email" name="email" th:value="${f_email}" required maxlength="200">
+      <label>Phone</label><input name="phone" th:value="${f_phone}" maxlength="40">
+      <label>How can we help? *</label><textarea name="message" required maxlength="2000" th:text="${f_message}"></textarea>
+      <label class="chk"><input type="checkbox" name="consent" value="true" required> I agree that <span th:text="${p.company}">we</span> may contact me about this enquiry (POPIA/GDPR). I can opt out at any time.</label>
+      <p><button type="submit">Send message</button></p>
+    </form>
+    <p class="muted">
+      <span th:if="${p.email}">Email: <span th:text="${p.email}"></span> · </span>
+      <span th:if="${p.phone}">Phone: <span th:text="${p.phone}"></span> · </span>
+      <a th:if="${whatsappLink}" th:href="${whatsappLink}" rel="noopener nofollow">WhatsApp us</a>
+    </p>
+    <p class="muted" th:if="${p.address}" th:text="${p.address} + (${p.city} != null ? ', ' + ${p.city} : '')"></p>
+  </section>
+</main>
+<footer class="pub-foot"><p>© <span th:text="${p.company}"></span><span th:if="${p.address}" th:text="' · ' + ${p.address}"></span></p>
+  <p class="pub-note" th:if="${p.footerNote}" th:text="${p.footerNote}"></p></footer>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Sign in')}">  <link rel="stylesheet" th:href="@{/css/matte-ecosystem.css}">
+  <script th:src="@{/js/matte-sync.js}" data-bc-app="leadforge" defer></script>
+</head>
+<body>
+<div class="bci-auth">
+  <aside class="bci-auth-hero">
+    <div class="bci-auth-hero-top">
+      <div class="bci-auth-brand">
+        <div class="bci-auth-logo" aria-hidden="true" style="padding:0;overflow:hidden;"><img th:src="@{/icons/app.svg}" alt="" width="38" height="38" style="display:block;border-radius:10px;"/></div>
+        <span>LeadForge</span>
+      </div>
+      <h1>Discover, qualify &amp; reach high-intent leads automatically.</h1>
+      <ul class="bci-auth-features">
+        <li>
+          <span class="bci-auth-feat-ico" aria-hidden="true">🔎</span>
+          <div><strong>Multi-Source Lead Discovery</strong><p>Capture and enrich business leads from directories, web signals, and custom connectors.</p></div>
+        </li>
+        <li>
+          <span class="bci-auth-feat-ico" aria-hidden="true">✉️</span>
+          <div><strong>Tailored Outreach Drafts</strong><p>Generate personalised email sequences directly from each lead's audit findings.</p></div>
+        </li>
+        <li>
+          <span class="bci-auth-feat-ico" aria-hidden="true">🔄</span>
+          <div><strong>Real-Time ONE Auto-Sync</strong><p>Contacted leads sync straight into ONE projects, clients, and sales pipelines.</p></div>
+        </li>
+        <li>
+          <span class="bci-auth-feat-ico" aria-hidden="true">🔐</span>
+          <div><strong>Unified BroCode Identity</strong><p>Single WorkOS &amp; Google sign-in across LeadForge, ONE, GAIA, and ApplyOS.</p></div>
+        </li>
+      </ul>
+    </div>
+    <div class="bci-auth-hero-foot">
+      <a class="bci-auth-demo-btn" th:href="@{/login(demo=1)}">Explore the demo</a>
+      <span class="bci-auth-eco-tag">BroCode Intellect Ecosystem</span>
+    </div>
+    <div class="bci-auth-orb" aria-hidden="true"></div>
+  </aside>
+
+  <main class="bci-auth-panel">
+    <div class="bci-auth-card">
+      <div class="bci-auth-card-head">
+        <span class="bci-auth-badge">LeadForge</span>
+        <h2>Sign in</h2>
+      </div>
+
+      <div class="bci-auth-alert bci-auth-alert-err" th:if="${param.error}">Invalid email or password.</div>
+      <div class="bci-auth-alert bci-auth-alert-err" th:if="${param.link_required}">An account with this email already exists. Sign in with your password first, then click Continue with Google to link your profile.</div>
+      <div class="bci-auth-alert bci-auth-alert-err" th:if="${param.locked}">Too many failed attempts. Try again in 15 minutes.</div>
+      <div class="bci-auth-alert bci-auth-alert-ok" th:if="${param.logout}">Signed out.</div>
+      <div class="bci-auth-alert bci-auth-alert-ok" th:if="${param.registered}">Account created. Sign in below.</div>
+
+      <form id="lfMagicForm" class="bci-auth-form">
+        <div id="lfMagicEmailStep">
+          <label class="bci-auth-label">Email
+            <input id="lfMagicEmail" class="bci-auth-input" type="email" required placeholder="Your email address" autocomplete="email" autofocus>
+          </label>
+          <button id="lfMagicStartBtn" class="bci-auth-btn bci-auth-btn-primary" type="submit" style="margin-top:12px;">Continue with one-time code</button>
+        </div>
+        <div id="lfMagicCodeStep" class="is-hidden">
+          <p class="bci-auth-sub" id="lfMagicHint">Enter the 6-digit code sent to your email.</p>
+          <label class="bci-auth-label" style="margin-top:8px;">One-time code
+            <input id="lfMagicCode" class="bci-auth-input bci-auth-otp" type="text" inputmode="numeric" pattern="\d{6}" maxlength="6" placeholder="000000" autocomplete="one-time-code">
+          </label>
+          <button id="lfMagicVerifyBtn" class="bci-auth-btn bci-auth-btn-primary" type="submit" style="margin-top:12px;">Verify &amp; sign in</button>
+          <button id="lfMagicBackBtn" type="button" class="bci-auth-link" style="margin-top:8px;align-self:center;">Use a different email</button>
+        </div>
+      </form>
+      <div id="lfMagicStatus" class="bci-auth-alert is-hidden" role="status"></div>
+
+      <div class="bci-auth-divider" aria-hidden="true"><span>OR</span></div>
+
+      <a class="bci-auth-btn bci-auth-btn-google" th:if="${workosEnabled or !googleEnabled}" th:href="@{/auth/workos/login(provider='GoogleOAuth')}">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--auth-google-blue)" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="var(--auth-google-green)" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="var(--auth-google-yellow)" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="var(--auth-google-red)" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+        <span>Continue with Google</span>
+      </a>
+      <a class="bci-auth-btn bci-auth-btn-google" th:if="${!workosEnabled and googleEnabled}" th:href="@{/oauth2/authorization/google}">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--auth-google-blue)" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="var(--auth-google-green)" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="var(--auth-google-yellow)" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="var(--auth-google-red)" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+        <span>Continue with Google</span>
+      </a>
+
+      <div class="bci-auth-footer">
+        <span th:if="${registrationOpen}">Don't have an account? <a class="bci-auth-link" th:href="@{/register}">Sign up</a></span>
+        <span th:if="${!registrationOpen}">Don't have an account? <a class="bci-auth-link" th:href="@{/auth/workos/login}">Sign up</a></span>
+        <a class="bci-auth-sso" th:href="@{/auth/workos/login}">Continue with BroCode Profile (SSO)</a>
+      </div>
+
+      <details class="bci-auth-more">
+        <summary>Sign in with password or legacy email code</summary>
+        <div th:replace="~{ecosystem-login :: otp}"></div>
+        <form th:action="@{/login}" method="post" style="margin-top:10px">
+          <label class="bci-auth-label">Email<input class="bci-auth-input" type="email" name="username" required></label>
+          <label class="bci-auth-label" style="margin-top:8px;">Password<input class="bci-auth-input" type="password" name="password" required></label>
+          <p style="margin-top:10px;"><button class="bci-auth-btn bci-auth-btn-google" type="submit">Sign in with password</button></p>
+        </form>
+        <div th:replace="~{ecosystem-login :: forgot}"></div>
+      </details>
+    </div>
+  </main>
+</div>
+<script th:src="@{/js/login-magic.js}" defer></script>
+</body>
+</html>

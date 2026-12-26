@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Assistant')}"></head>
+<body>
+<div class="shell">
+<div th:replace="~{fragments :: nav}"></div>
+<main class="main">
+  <div class="head"><div><h1>Assistant</h1><div class="sub">Engine: <b th:text="${engine}">rules</b>. Without an LLM key the rules-based parser handles common commands.</div></div></div>
+  <div class="card chat">
+    <div class="msgs" id="msgs"></div>
+    <div class="chips">
+      <span class="chip">find 20 Gauteng clinics with no website</span>
+      <span class="chip">show hot leads</span>
+      <span class="chip">draft an email to these leads</span>
+      <span class="chip">stats</span>
+      <span class="chip">help</span>
+    </div>
+    <form id="chat-form" class="row"><input id="chat-input" class="grow" placeholder="Ask LeadForge..." autocomplete="off" autofocus><button type="submit">Send</button></form>
+  </div>
+</main>
+</div>
+<script th:src="@{/js/chat.js}"></script>
+</body>
+</html>

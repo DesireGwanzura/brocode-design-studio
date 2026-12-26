@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Sign out')}"></head>
+<body>
+<main class="bci-auth-panel" style="min-height:100vh;">
+  <div class="bci-auth-card" style="text-align:center;align-items:center;">
+    <span class="bci-auth-badge">LeadForge</span>
+    <th:block th:if="${authenticated}">
+      <h2>Sign out of LeadForge?</h2>
+      <p class="bci-auth-sub">This will end your current LeadForge session on this device.</p>
+      <form th:action="@{/logout}" method="post" style="width:100%;display:flex;flex-direction:column;gap:10px;">
+        <button class="bci-auth-btn bci-auth-btn-primary" type="submit">Sign out now</button>
+        <a class="bci-auth-btn bci-auth-btn-google" th:href="@{/}">Cancel &amp; return to LeadForge</a>
+      </form>
+    </th:block>
+    <th:block th:unless="${authenticated}">
+      <h2>You've been signed out</h2>
+      <p class="bci-auth-sub">Your LeadForge session has been closed on this device. Sign back in anytime with Google, a one-time code, or your BroCode Profile.</p>
+      <a class="bci-auth-btn bci-auth-btn-primary" th:href="@{/login}">Sign in again</a>
+    </th:block>
+    <span class="bci-auth-eco-tag" style="color:var(--text-subtle-dark);margin-top:6px;">BroCode Intellect Ecosystem</span>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Billing admin')}"></head>
+<body>
+<div class="shell">
+<div th:replace="~{fragments :: nav}"></div>
+<main class="main">
+  <div class="head"><div><h1>Billing admin</h1></div></div>
+  <div th:replace="~{fragments :: flash}"></div>
+  <div class="card"><h2>Grant or change a plan</h2>
+    <p class="small muted">For invoiced/EFT customers, trials or comps. Does not charge. Choose Free to downgrade.</p>
+    <form class="row" th:action="@{/admin/billing/grant}" method="post">
+      <select name="email" class="grow"><option th:each="u : ${users}" th:value="${u.email}" th:text="${u.email}"></option></select>
+      <select name="plan"><option th:each="p : ${plans}" th:value="${p.name()}" th:text="${p.label}"></option></select>
+      <input type="number" name="days" value="30" min="1" max="3650" style="width:90px" title="days"><button class="sm">Apply</button></form></div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><h2>Subscriptions</h2>
+      <table><tr><th>User</th><th>Plan</th><th>Status</th><th>Via</th><th>Ends</th></tr>
+        <tr th:each="s : ${subs}"><td th:text="${s.userEmail}"></td><td th:text="${s.planCode}"></td><td th:text="${s.status}"></td><td th:text="${s.provider}"></td>
+          <td class="small" th:text="${@fmt.dt(s.currentPeriodEnd)}"></td></tr></table></div>
+    <div class="card"><h2>Recent payments</h2>
+      <table><tr><th>Date</th><th>User</th><th>Plan</th><th>Amount</th><th>Status</th></tr>
+        <tr th:each="p : ${payments}"><td class="small" th:text="${@fmt.dt(p.createdAt)}"></td><td th:text="${p.userEmail}"></td><td th:text="${p.planCode}"></td>
+          <td th:text="'R' + ${#numbers.formatDecimal(p.amountCents / 100.0, 1, 2)}"></td><td th:text="${p.status}"></td></tr></table></div>
+  </div>
+</main>
+</div>
+</body>
+</html>

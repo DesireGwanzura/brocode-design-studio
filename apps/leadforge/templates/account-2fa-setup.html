@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Set up two-step verification')}"></head>
+<body>
+<div class="auth" style="max-width:480px">
+  <h1 class="logo" style="padding:0;font-size:30px">⚡ LeadForge</h1>
+  <p class="sub">LeadForge account</p>
+  <div class="card">
+    <h3>Set up two-step verification</h3>
+    <div class="flash warn" th:if="${forced}">Two-step verification is required before you can continue.</div>
+    <div th:replace="~{fragments :: flash}"></div>
+    <p>1. Scan this QR code with an authenticator app (1Password, Authy, Google Authenticator, …).</p>
+    <p style="text-align:center"><img th:src="${qr}" alt="QR code for your authenticator app" width="220" height="220" style="background:#fff;border-radius:8px"></p>
+    <p class="small muted">Can't scan? Enter this key manually (time-based, 6 digits):<br><code style="font-size:15px;word-break:break-all" th:text="${secretGrouped}">KEY</code></p>
+    <p>2. Enter the 6-digit code the app shows.</p>
+    <form th:action="@{/account/security/2fa/confirm}" method="post">
+      <input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required autofocus>
+      <p><button type="submit" style="width:100%">Turn on two-step verification</button></p>
+    </form>
+    <p class="small" th:if="${!forced}"><a th:href="@{/account/security}">Cancel</a></p>
+    <form th:if="${forced}" th:action="@{/logout}" method="post"><button class="sec sm" type="submit">Sign out</button></form>
+  </div>
+</div>
+</body>
+</html>

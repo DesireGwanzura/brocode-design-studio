@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Unsubscribe')}"></head>
+<body>
+<div class="auth">
+  <div class="card" th:unless="${done}">
+    <h2>Unsubscribe</h2>
+    <p class="muted">Confirm that you no longer want to receive emails from us. You will be added to our suppression list immediately.</p>
+    <form th:action="@{/unsubscribe/{t}(t=${token})}" method="post"><button type="submit">Confirm unsubscribe</button></form>
+  </div>
+  <div class="card" th:if="${done}">
+    <h2 th:text="${found} ? 'You are unsubscribed' : 'Link not recognised'"></h2>
+    <p class="muted" th:text="${found} ? 'We will not email you again. Your preference has been recorded.' : 'This unsubscribe link is invalid or has already been used.'"></p>
+  </div>
+</div>
+</body>
+</html>

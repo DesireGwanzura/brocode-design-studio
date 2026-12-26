@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Ecosystem')}"></head>
+<body>
+<div class="shell">
+<div th:replace="~{fragments :: nav}"></div>
+<main class="main">
+  <div class="head"><div><h1>Ecosystem</h1><p class="muted">ONE integration, GAIA events and single sign-on</p></div></div>
+  <div th:replace="~{fragments :: flash}"></div>
+
+  <div class="card">
+    <h3>ONE integration <span class="pill" th:text="${oneEnabled} ? 'enabled' : 'disabled'"></span></h3>
+    <table>
+      <tr><td>ONE_BASE_URL</td><td th:text="${oneBaseUrl}"></td></tr>
+      <tr><td>ONE_SERVICE_KEY_ID</td><td th:text="${oneKeyId}"></td></tr>
+      <tr><td>ONE_SERVICE_SECRET</td><td th:text="${oneSecret}"></td></tr>
+      <tr><td>ONE_WEBHOOK_SECRET</td><td th:text="${oneWebhookSecret}"></td></tr>
+      <tr><td>ONE_CREATE_QUOTE</td><td th:text="${oneCreateQuote}"></td></tr>
+    </table>
+    <form th:action="@{/ecosystem/test-connection}" method="post" style="margin-top:10px"><button class="sec sm" type="submit">Test connection</button></form>
+  </div>
+
+  <div class="card">
+    <h3>Outbox</h3>
+    <p>
+      <span class="pill" th:each="c : ${counts}" th:text="${c.key} + ': ' + ${c.value}" style="margin-right:6px"></span>
+    </p>
+    <form th:action="@{/ecosystem/retry-dead}" method="post"><button class="sec sm" type="submit">Retry dead events</button></form>
+    <table th:if="${!errors.isEmpty()}" style="margin-top:10px">
+      <tr><th>Event</th><th>Type</th><th>Status</th><th>Attempts</th><th>Last error</th></tr>
+      <tr th:each="e : ${errors}">
+        <td th:text="${e.eventId}"></td><td th:text="${e.type}"></td><td th:text="${e.status}"></td><td th:text="${e.attempts}"></td><td th:text="${e.lastError}"></td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Other</h3>
+    <p>GAIA events: <span class="pill" th:text="${gaiaEnabled} ? 'enabled' : 'disabled'"></span>
+       &nbsp; Single sign-on provider: <span class="pill" th:text="${ssoEnabled} ? 'enabled' : 'disabled'"></span></p>
+  </div>
+</main>
+</div>
+</body>
+</html>

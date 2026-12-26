@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Register')}">  <link rel="stylesheet" th:href="@{/css/matte-ecosystem.css}">
+  <script th:src="@{/js/matte-sync.js}" data-bc-app="leadforge" defer></script>
+</head>
+<body>
+<div class="auth">
+  <h1 class="logo" style="padding:0;font-size:30px">⚡ LeadForge</h1>
+  <div class="card">
+    <div class="flash error" th:if="${error}" th:text="${error}"></div>
+    <form th:action="@{/register}" method="post" th:if="${registrationOpen}">
+      <label>Name</label><input name="name" th:value="${name}">
+      <label>Email</label><input type="email" name="email" th:value="${email}" required>
+      <label>Password (min 8 characters)</label><input type="password" name="password" minlength="8" required>
+      <p><button type="submit" style="width:100%">Create account</button></p>
+    </form>
+    <p class="muted" th:unless="${registrationOpen}">Registration is closed.</p>
+    <p class="small"><a th:href="@{/login}">Back to sign in</a></p>
+  </div>
+</div>
+</body>
+</html>

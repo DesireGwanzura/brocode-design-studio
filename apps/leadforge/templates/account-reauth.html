@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Verify it is you')}"></head>
+<body>
+<div class="shell">
+<div th:replace="~{fragments :: nav}"></div>
+<main class="main" style="max-width:640px">
+  <div class="head"><div><h1>Verify it's you</h1><p class="muted">LeadForge account · confirm before changing security settings</p></div></div>
+  <div th:replace="~{fragments :: flash}"></div>
+  <div class="card">
+    <h3>Email code</h3>
+    <form th:unless="${codeSent}" th:action="@{/account/security/reauth/send}" method="post">
+      <input type="hidden" name="next" th:value="${next}">
+      <p class="muted">We will email a 6-digit code to <strong th:text="${email}"></strong>.</p>
+      <button type="submit">Email me a code</button>
+    </form>
+    <form th:if="${codeSent}" th:action="@{/account/security/reauth/verify}" method="post">
+      <input type="hidden" name="next" th:value="${next}">
+      <label>6-digit code</label>
+      <input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required autofocus>
+      <p><button type="submit">Verify</button></p>
+    </form>
+  </div>
+  <div class="card" th:if="${hasPassword}">
+    <h3>Or use your password</h3>
+    <form th:action="@{/account/security/reauth/password}" method="post">
+      <input type="hidden" name="next" th:value="${next}">
+      <label>Current password</label><input type="password" name="password" autocomplete="current-password" required>
+      <p><button type="submit">Verify</button></p>
+    </form>
+  </div>
+</main>
+</div>
+</body>
+</html>
