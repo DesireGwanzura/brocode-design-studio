@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FX Engine (FXE-001) — Institutional Trading & Wealth Terminal</title>
+  <link rel="stylesheet" href="/dashboard/static/styles.css?v=8" />
+  <link rel="icon" type="image/svg+xml" href="/dashboard/static/icons/app.svg" />
+  <link rel="stylesheet" href="/dashboard/static/matte-ecosystem.css" />
+  <script src="/dashboard/static/matte-sync.js" data-bc-app="fxengine" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="mobileBackdrop" class="drawer-backdrop"></div>
+
+    <!-- Collapsible Left Navigation Sidebar (248px -> 68px) -->
+    <aside id="sidebar" class="sidebar-shell" aria-label="Primary Sidebar">
+      <div class="sidebar-header">
+        <div class="brand-mark">
+          <img src="/dashboard/static/icons/app.svg" alt="FX Engine" width="32" height="32" style="border-radius:10px;display:block;flex-shrink:0;" />
+          <div class="sidebar-label">
+            <div class="brand-title">FX Engine</div>
+            <div class="brand-sub font-mono-num">FXE-001 · BroCode</div>
+          </div>
+        </div>
+        <button id="collapseSidebarBtn" class="btn btn-icon desktop-only" title="Collapse sidebar" style="background:transparent;border:none;color:#9CA3AF;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/></svg>
+        </button>
+        <button id="closeMobileSidebarBtn" class="btn btn-icon mobile-only" title="Close menu" style="background:transparent;border:none;color:#9CA3AF;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- 6-Item Institutional Navigation (STD-UX-001) -->
+      <nav class="sidebar-nav" aria-label="Primary navigation">
+        <div class="sidebar-label nav-section-label">Desk &amp; Markets</div>
+        <button class="nav-item active" data-view="command">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+          <span class="sidebar-label">Command Center</span>
+        </button>
+        <button class="nav-item" data-view="markets">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5v4"/><rect width="4" height="6" x="7" y="9" rx="1"/><path d="M9 15v2"/><path d="M17 3v2"/><rect width="4" height="8" x="15" y="5" rx="1"/><path d="M17 13v3"/><path d="M3 3v18h18"/></svg>
+          <span class="sidebar-label">Markets &amp; Multi-Asset</span>
+          <span id="navInstBadge" class="sidebar-label nav-badge tag-gold font-mono-num">0</span>
+        </button>
+        <button class="nav-item" data-view="intelligence">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          <span class="sidebar-label">Intelligence &amp; Macro</span>
+        </button>
+
+        <div class="sidebar-label nav-section-label">Risk, Ledger &amp; Governance</div>
+        <button class="nav-item" data-view="strategies">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
+          <span class="sidebar-label">Strategies &amp; Simulator</span>
+        </button>
+        <button class="nav-item" data-view="portfolio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+          <span class="sidebar-label">Portfolio, Risk &amp; Ledger</span>
+        </button>
+        <button class="nav-item" data-view="ops">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span class="sidebar-label">12-Gate Lock &amp; Ops</span>
+          <span id="navGateBadge" class="sidebar-label nav-badge tag-sim font-mono-num">--/12</span>
+        </button>
+      </nav>
+
+      <!-- Sidebar Safety Footer -->
+      <div class="sidebar-footer">
+        <div class="lock-pill-sidebar" title="Live capital execution is permanently locked in code and config">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span class="sidebar-label">LIVE TRADING LOCKED</span>
+        </div>
+        <div class="sidebar-label" style="font-size:10px;color:#6E7480;display:flex;justify-content:space-between;">
+          <span>Mode: <strong id="sidebarExecMode" style="color:#E5E7EB;">PAPER</strong></span>
+          <span id="sidebarDbState" class="font-mono-num">DB: --</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Main Workspace -->
+    <div class="main-column">
+      <!-- Sticky 56px Top Command Bar -->
+      <header class="topbar-shell">
+        <div class="topbar-left">
+          <button id="openMobileSidebarBtn" class="btn btn-icon mobile-only" title="Open menu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          </button>
+          <div class="breadcrumb">
+            <span class="desktop-only">FX Engine</span>
+            <span class="desktop-only">/</span>
+            <span id="topbarViewTitle" class="breadcrumb-active">Command Center</span>
+          </div>
+          <button id="openCmdPaletteBtn" class="cmd-trigger" title="Open Command Palette (⌘K)">
+            <span style="display:flex;align-items:center;gap:6px;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <span class="desktop-only">Search instruments, gates, views...</span>
+            </span>
+            <span class="kbd-chip font-mono-num">⌘K</span>
+          </button>
+        </div>
+
+        <div class="topbar-right">
+          <span id="topbarHealthPill" class="tag tag-sim font-mono-num desktop-only">
+            <span class="pulse-dot" style="background:currentColor;"></span>
+            <span>SYNCING...</span>
+          </span>
+          <span id="lastSyncLabel" class="text-muted font-mono-num desktop-only" aria-live="polite">Not synced</span>
+          <button id="authActionBtn" class="btn btn-sm" title="Operator Authentication">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span id="authBtnLabel">Sign In</span>
+          </button>
+          <button id="themeToggleBtn" class="btn btn-icon" title="Toggle Dark / Light Theme">
+            <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </button>
+          <button id="openKillSwitchBtn" class="btn btn-sm btn-danger" title="2-Step Emergency Kill Switch">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" x2="12" y1="2" y2="12"/></svg>
+            <span id="killSwitchBtnLabel">Kill Switch: OFF</span>
+          </button>
+          <button id="syncAllBtn" class="btn btn-sm btn-gold" title="Refresh all live backend endpoints">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+            <span class="desktop-only">Sync</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Live Instrument & FX Quote Ribbon -->
+      <div id="tickerRibbon" class="ticker-ribbon">
+        <span class="tag tag-gold font-mono-num">LIVE TAPE</span>
+        <span class="text-muted">Connecting to FastAPI /api/v1/instruments &amp; market-data...</span>
+      </div>
+
+      <!-- Main Workspace Container -->
+      <main class="workspace-content">
+
+        <!-- ==============================================================
+             VIEW 1: COMMAND CENTER
+             ============================================================== -->
+        <section id="view-command" class="view-panel active">
+          <!-- KPI Row -->
+          <div class="grid-4">
+            <div class="surface-card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Net Asset Value (NAV)</span>
+                <span id="kpiPortfolioMandate" class="tag tag-gold font-mono-num">--</span>
+              </div>
+              <div id="kpiNavValue" class="kpi-value font-mono-num">--</div>
+              <div class="kpi-meta">
+                <span>Initial: <strong id="kpiInitialCap" class="font-mono-num">--</strong></span>
+                <span id="kpiTwrBadge" class="font-mono-num">TWR --</span>
+              </div>
+            </div>
+
+            <div class="surface-card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Net PnL &amp; Milestone</span>
+                <span class="tag tag-muted font-mono-num">NON-GUARANTEED</span>
+              </div>
+              <div id="kpiNetPnl" class="kpi-value font-mono-num">--</div>
+              <div class="progress-track" style="margin:2px 0;">
+                <div id="kpiMilestoneBar" class="progress-fill" style="width:0%;"></div>
+              </div>
+              <div class="kpi-meta">
+                <span>Fees: <strong id="kpiFees" class="font-mono-num">--</strong></span>
+                <span id="kpiMilestonePct" class="font-mono-num">0.0% of target</span>
+              </div>
+            </div>
+
+            <div class="surface-card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Risk &amp; Circuit Breaker</span>
+                <span id="kpiBreakerTag" class="tag tag-live font-mono-num">ACTIVE</span>
+              </div>
+              <div id="kpiDrawdown" class="kpi-value font-mono-num">0.00%</div>
+              <div class="kpi-meta">
+                <span>Scale: <strong id="kpiRiskScale" class="font-mono-num">1.00x</strong></span>
+                <span>HWM: <strong id="kpiHwm" class="font-mono-num">--</strong></span>
+              </div>
+            </div>
+
+            <div class="surface-card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">12-Gate Live Lock</span>
+                <span class="tag tag-sim font-mono-num">PAPER ONLY</span>
+              </div>
+              <div id="kpiGatesRatio" class="kpi-value font-mono-num">-- / 12</div>
+              <div class="kpi-meta">
+                <span id="kpiGatesSummary">Checking prerequisites...</span>
+                <span class="text-gold" style="cursor:pointer;" onclick="window.FXApp.switchView('ops')">Inspect →</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts Row: Capital Allocation & Performance + 12-Gate Readiness Gauge -->
+          <div class="grid-12">
+            <div class="surface-card col-8">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Portfolio Capital, Cost Basis &amp; PnL Decomposition</h2>
+                <div class="card-sub">A clear view of capital, cash, invested value and realised performance.</div>
+                </div>
+                <div class="toolbar-row">
+                  <span id="cmdPortfolioName" class="tag tag-gold font-mono-num">Loading portfolio...</span>
+                  <button class="btn btn-sm" onclick="window.FXApp.inspectPortfolioSummary()">Inspect JSON</button>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="chart-wrap">
+                  <canvas id="cmdCapitalChart" class="chart-canvas"></canvas>
+                  <div id="cmdCapitalTooltip" class="chart-tooltip font-mono-num"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="surface-card col-4">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">12-Gate Safety Lock</h2>
+                  <div class="card-sub">The safeguards that keep live execution unavailable until it is genuinely ready.</div>
+                </div>
+                <span id="cmdLockStateBadge" class="tag tag-sim font-mono-num">LOCKED</span>
+              </div>
+              <div class="card-body" style="display:flex;flex-direction:column;gap:12px;">
+                <div class="chart-wrap-sm">
+                  <canvas id="cmdGateDonut" class="chart-canvas"></canvas>
+                </div>
+                <div id="cmdGateMiniList" style="display:flex;flex-direction:column;gap:6px;max-height:110px;overflow-y:auto;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Positions + Recent Trade Intents -->
+          <div class="grid-12">
+            <div class="surface-card col-7">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Active Positions</h2>
+                  <div class="card-sub">Click any row to open the 420px Detail Drawer · 3-state sortable columns</div>
+                </div>
+                <div class="toolbar-row">
+                  <input id="cmdPosSearch" class="inp" type="search" placeholder="Filter symbol..." style="width:140px;" />
+                  <button id="cmdDensityBtn" class="btn btn-sm">Compact</button>
+                  <button id="cmdExportPosBtn" class="btn btn-sm">CSV</button>
+                </div>
+              </div>
+              <div class="table-scroll">
+                <table id="cmdPositionsTable" class="data-table">
+                  <thead>
+                    <tr>
+                      <th class="sortable" data-sort="instrument_id">Instrument</th>
+                      <th class="sortable num" data-sort="quantity">Qty</th>
+                      <th class="sortable num" data-sort="average_cost">Avg Cost</th>
+                      <th class="sortable num" data-sort="market_price">Mkt Price</th>
+                      <th class="sortable num" data-sort="market_value_base">Mkt Value</th>
+                      <th class="sortable num" data-sort="unrealized_pnl_base">Unrealized PnL</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cmdPositionsBody">
+                    <tr><td colspan="6" class="empty-state">Loading portfolio positions...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="surface-card col-5">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Latest Trade Intents &amp; Forecasts</h2>
+                  <div class="card-sub">Research signals only — never automatic orders.</div>
+                </div>
+                <span id="cmdSignalsCount" class="tag tag-info font-mono-num">0</span>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table compact">
+                  <thead>
+                    <tr>
+                      <th>Symbol</th>
+                      <th>Dir</th>
+                      <th class="num">Entry / Est</th>
+                      <th class="num">Conf</th>
+                      <th>Source</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cmdSignalsBody">
+                    <tr><td colspan="5" class="empty-state">Loading signals...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Empirical Study Proof Strip -->
+          <div class="surface-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Empirical Study &amp; Deterministic Proof Runner</h2>
+                <div class="card-sub">Runs <span class="font-mono-num">POST /api/v1/controls/study/run</span> to verify end-to-end paper-only invariants &amp; SHA-256 study digest</div>
+              </div>
+              <div class="toolbar-row">
+                <span id="studyDigestChip" class="tag tag-muted font-mono-num" style="cursor:pointer;" title="Click to copy SHA-256 digest">Digest: --</span>
+                <button id="runStudyBtn" class="btn btn-sm btn-gold">Run Empirical Study</button>
+              </div>
+            </div>
+            <div id="studyProofsGrid" class="card-body grid-4">
+              <div class="empty-state" style="grid-column:span 4;">Loading latest empirical study proofs...</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================================
+             VIEW 2: MARKETS & MULTI-ASSET
+             ============================================================== -->
+        <section id="view-markets" class="view-panel">
+          <!-- OHLCV Chart + Live FX Quote -->
+          <div class="surface-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Market Data Terminal — OHLCV Candlestick &amp; Volume</h2>
+                <div class="card-sub">Price action, volume and a short-term trend line from point-in-time market data.</div>
+              </div>
+              <div class="toolbar-row">
+                <select id="mktSymbolSelect" class="inp font-mono-num"></select>
+                <div id="mktTimeframePills" class="pill-group">
+                  <button class="pill-btn" data-tf="15m">15M</button>
+                  <button class="pill-btn active" data-tf="1h">1H</button>
+                  <button class="pill-btn" data-tf="4h">4H</button>
+                  <button class="pill-btn" data-tf="1d">1D</button>
+                </div>
+                <button id="mktReloadBarsBtn" class="btn btn-sm">Load Bars</button>
+              </div>
+            </div>
+            <div class="card-body">
+              <div id="mktQuoteStrip" class="toolbar-row" style="margin-bottom:12px;justify-content:space-between;">
+                <div class="toolbar-row">
+                  <span id="mktActiveSymbol" class="font-mono-num" style="font-size:18px;font-weight:700;">EUR/USD</span>
+                  <span id="mktLatestPrice" class="font-mono-num text-gold" style="font-size:18px;font-weight:700;">--</span>
+                  <span id="mktBarMeta" class="tag tag-muted font-mono-num">0 bars</span>
+                </div>
+                <div id="mktFxRateBox" class="toolbar-row font-mono-num" style="font-size:11px;color:var(--text-secondary);">
+                  <span>Bid: --</span> · <span>Ask: --</span> · <span>Mid: --</span>
+                </div>
+              </div>
+              <div class="chart-wrap-tall">
+                <canvas id="mktCandleChart" class="chart-canvas"></canvas>
+                <div id="mktCandleTooltip" class="chart-tooltip font-mono-num"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Instruments Universe Table -->
+          <div class="surface-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Canonical Instrument Universe</h2>
+                  <div class="card-sub">Choose an instrument to chart it or inspect its trading rules.</div>
+              </div>
+              <div class="toolbar-row">
+                <div id="instClassFilter" class="pill-group">
+                  <button class="pill-btn active" data-class="">All</button>
+                  <button class="pill-btn" data-class="FX">FX</button>
+                  <button class="pill-btn" data-class="EQUITY">Equity</button>
+                  <button class="pill-btn" data-class="ETF">ETF</button>
+                  <button class="pill-btn" data-class="COMMODITY">Commodity</button>
+                  <button class="pill-btn" data-class="FIXED_INCOME">Fixed Inc</button>
+                  <button class="pill-btn" data-class="DIGITAL_ASSET">Digital</button>
+                </div>
+                <input id="instSearch" class="inp" type="search" placeholder="Search symbol/name..." style="width:160px;" />
+                <button id="exportInstBtn" class="btn btn-sm">CSV</button>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th class="sortable" data-sort="canonical_symbol">Symbol</th>
+                    <th class="sortable" data-sort="name">Name</th>
+                    <th class="sortable" data-sort="asset_class">Asset Class</th>
+                    <th>Base / Quote</th>
+                    <th class="num">Tick Size</th>
+                    <th class="num">Min / Max Qty</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="instrumentsBody">
+                  <tr><td colspan="7" class="empty-state">Loading instruments...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Multi-Asset & Equities Research Workbench -->
+          <div class="surface-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Equities Screener &amp; Multi-Asset Valuation Workbench</h2>
+                <div class="card-sub">Explore supported assets without leaving the market workspace.</div>
+              </div>
+              <div class="toolbar-row">
+                <select id="assetWorkbenchType" class="inp">
+                  <option value="equity_screen">Equity Screener (/equities/screen)</option>
+                  <option value="equity_profiles">Company Profiles (/equities/profiles)</option>
+                  <option value="equity_valuation">Equity Valuation (/equities/{sym}/valuation)</option>
+                  <option value="equity_fundamentals">Equity Fundamentals (/equities/{sym}/fundamentals)</option>
+                  <option value="etf">ETF Analysis (/assets/etfs/{sym}/analysis)</option>
+                  <option value="commodity">Commodity Analysis (/assets/commodities/{sym}/analysis)</option>
+                  <option value="fixed_income">Fixed Income (/assets/fixed-income/{sym}/analysis)</option>
+                  <option value="digital_asset">Digital Asset (/assets/digital-assets/{sym}/analysis)</option>
+                </select>
+                <input id="assetWorkbenchSymbol" class="inp font-mono-num" type="text" placeholder="Symbol (e.g. AAPL, SPY, XAU)" style="width:180px;" />
+                <button id="runAssetQueryBtn" class="btn btn-sm btn-gold">Run Analysis</button>
+              </div>
+            </div>
+            <div id="assetWorkbenchOutput" class="card-body">
+              <div class="empty-state">Select an analysis mode and click <strong>Run Analysis</strong> to query live equity or multi-asset valuation endpoints.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================================
+             VIEW 3: INTELLIGENCE & MACRO
+             ============================================================== -->
+        <section id="view-intelligence" class="view-panel">
+          <!-- Currency Strength + Correlation Matrix -->
+          <div class="grid-12">
+            <div class="surface-card col-6">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">G8 Currency Strength Meter</h2>
+                  <div class="card-sub">A relative view of current currency momentum.</div>
+                </div>
+                <span id="csStrongestWeakest" class="tag tag-gold font-mono-num">--</span>
+              </div>
+              <div class="card-body">
+                <div class="chart-wrap">
+                  <canvas id="currencyStrengthChart" class="chart-canvas"></canvas>
+                  <div id="currencyStrengthTooltip" class="chart-tooltip font-mono-num"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="surface-card col-6">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">FX Pair Correlation Matrix &amp; Cluster Alerts</h2>
+                  <div class="card-sub">Spot positions that may move together before they concentrate risk.</div>
+                </div>
+                <span id="corrAlertsBadge" class="tag tag-info font-mono-num">0 alerts</span>
+              </div>
+              <div class="card-body" id="correlationMatrixContainer">
+                <div class="empty-state">Loading correlation matrix...</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Deep Forex Analysis Workbench -->
+          <div class="surface-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Deep Forex Technical, Regime &amp; Fundamental Synthesis</h2>
+                <div class="card-sub">Technical context and research guidance, clearly separated from execution.</div>
+              </div>
+              <div class="toolbar-row">
+                <input id="fxAnalysisSymbol" class="inp font-mono-num" value="EUR/USD" style="width:110px;" />
+                <select id="fxAnalysisTf" class="inp font-mono-num">
+                  <option value="1h" selected>1H</option>
+                  <option value="4h">4H</option>
+                  <option value="1d">1D</option>
+                </select>
+                <button id="runFxAnalysisBtn" class="btn btn-sm btn-gold">Analyze Pair</button>
+              </div>
+            </div>
+            <div id="fxAnalysisBody" class="card-body">
+              <div class="empty-state">Click <strong>Analyze Pair</strong> to inspect technical indicators (SMA/EMA/RSI/ATR/MACD/Bollinger), regime classification, and advisory forecast.</div>
+            </div>
+          </div>
+
+          <!-- Macro Calendar & News Feed -->
+          <div class="grid-12">
+            <div class="surface-card col-6">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Macro Economic Calendar</h2>
+                  <div class="card-sub">Upcoming events that can move markets.</div>
+                </div>
+                <select id="macroCurrencyFilter" class="inp font-mono-num">
+                  <option value="">All CCY</option>
+                  <option value="USD">USD</option>
+                  <option value="EUR">EUR</option>
+                  <option value="GBP">GBP</option>
+                  <option value="JPY">JPY</option>
+                  <option value="ZAR">ZAR</option>
+                </select>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table compact">
+                  <thead>
+                    <tr>
+                      <th>Time (UTC)</th>
+                      <th>CCY</th>
+                      <th>Event</th>
+                      <th>Impact</th>
+                      <th class="num">Act / Fcst</th>
+                    </tr>
+                  </thead>
+                  <tbody id="macroCalendarBody">
+                    <tr><td colspan="5" class="empty-state">Loading macro calendar...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="surface-card col-6">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Market Intelligence News &amp; Sentiment</h2>
+                  <div class="card-sub">Recent research headlines and their classified sentiment.</div>
+                </div>
+                <span id="macroSentimentBadge" class="tag tag-muted font-mono-num">Sentiment: --</span>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table compact">
+                  <thead>
+                    <tr>
+                      <th>Published</th>
+                      <th>Headline</th>
+                      <th>Sentiment</th>
+                      <th class="num">Score</th>
+                    </tr>
+                  </thead>
+                  <tbody id="macroNewsBody">
+                    <tr><td colspan="4" class="empty-state">Loading intelligence news...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================================
+             VIEW 4: STRATEGIES, BACKTESTS & MONTE CARLO SIMULATOR
+             ============================================================== -->
+        <section id="view-strategies" class="view-panel">
+          <!-- Monte Carlo Drawdown Simulator (Analytical Only) -->
+          <div class="surface-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Analytical Monte Carlo Equity &amp; Drawdown Simulator</h2>
+                <div class="card-sub">250-path P10 / P50 / P90 compounding &amp; tail-risk explorer · <strong>Analytical Simulation Only — No Returns Guaranteed</strong></div>
+              </div>
+              <div class="toolbar-row">
+                <span class="tag tag-sim font-mono-num">SIMULATION ONLY</span>
+                <button id="rerunSimBtn" class="btn btn-sm btn-gold">Re-Simulate 250 Paths</button>
+              </div>
+            </div>
+            <div class="card-body grid-12">
+              <div class="col-4">
+                <div class="slider-row">
+                  <div class="slider-header"><span>Initial Capital ($)</span><strong id="simCapVal" class="font-mono-num text-gold">$10,000</strong></div>
+                  <input id="simCap" type="range" min="1000" max="250000" step="1000" value="10000" />
+                </div>
+                <div class="slider-row">
+                  <div class="slider-header"><span>Risk Per Trade (%)</span><strong id="simRiskVal" class="font-mono-num">1.0%</strong></div>
+                  <input id="simRisk" type="range" min="0.25" max="3.0" step="0.25" value="1.0" />
+                </div>
+                <div class="slider-row">
+                  <div class="slider-header"><span>Win Rate (%)</span><strong id="simWinVal" class="font-mono-num">48%</strong></div>
+                  <input id="simWin" type="range" min="30" max="70" step="1" value="48" />
+                </div>
+                <div class="slider-row">
+                  <div class="slider-header"><span>Reward : Risk Ratio</span><strong id="simRrVal" class="font-mono-num">1.8R</strong></div>
+                  <input id="simRr" type="range" min="1.0" max="3.5" step="0.1" value="1.8" />
+                </div>
+                <div class="slider-row">
+                  <div class="slider-header"><span>Horizon (Trades)</span><strong id="simTradesVal" class="font-mono-num">120</strong></div>
+                  <input id="simTrades" type="range" min="40" max="300" step="10" value="120" />
+                </div>
+                <div class="kv-grid" style="margin-top:10px;">
+                  <div class="kv-box"><div class="kv-k">Median (P50)</div><div id="simP50" class="kv-v font-mono-num text-positive">--</div></div>
+                  <div class="kv-box"><div class="kv-k">Tail Floor (P10)</div><div id="simP10" class="kv-v font-mono-num text-warning">--</div></div>
+                  <div class="kv-box"><div class="kv-k">Worst Max DD</div><div id="simMaxDd" class="kv-v font-mono-num text-negative">--</div></div>
+                  <div class="kv-box"><div class="kv-k">Expectancy / Trade</div><div id="simExp" class="kv-v font-mono-num text-gold">--</div></div>
+                </div>
+              </div>
+              <div class="col-8">
+                <div class="chart-wrap-tall">
+                  <canvas id="monteCarloChart" class="chart-canvas"></canvas>
+                  <div id="monteCarloTooltip" class="chart-tooltip font-mono-num"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Registered Strategies & Backtest Runs -->
+          <div class="grid-12">
+            <div class="surface-card col-5">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Registered Strategies</h2>
+                  <div class="card-sub"><span class="font-mono-num">GET /api/v1/strategies</span></div>
+                </div>
+                <span id="stratCatalogCount" class="tag tag-gold font-mono-num">0</span>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table compact">
+                  <thead>
+                    <tr>
+                      <th>Code</th>
+                      <th>Ver</th>
+                      <th>Mandate</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody id="strategiesBody">
+                    <tr><td colspan="4" class="empty-state">Loading strategies...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="surface-card col-7">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Backtest Runs</h2>
+                  <div class="card-sub"><span class="font-mono-num">GET /api/v1/backtests/runs</span> — click any run to load full trade-by-trade detail</div>
+                </div>
+                <button id="exportBacktestsBtn" class="btn btn-sm">CSV</button>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table compact">
+                  <thead>
+                    <tr>
+                      <th>Run Key</th>
+                      <th>Strategy</th>
+                      <th>Symbol</th>
+                      <th class="num">Return</th>
+                      <th class="num">Max DD</th>
+                      <th class="num">Sharpe</th>
+                      <th class="num">Trades</th>
+                    </tr>
+                  </thead>
+                  <tbody id="backtestsBody">
+                    <tr><td colspan="7" class="empty-state">Loading backtest runs...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================================
+             VIEW 5: PORTFOLIO, RISK AUTHORITY & APPEND-ONLY LEDGER
+             ============================================================== -->
+        <section id="view-portfolio" class="view-panel">
+          <!-- Risk Decisions & Execution Orders -->
+          <div class="grid-12">
+            <div class="surface-card col-6">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Central Risk Authority Decisions</h2>
+                  <div class="card-sub"><span class="font-mono-num">GET /api/v1/risk/portfolios/{id}/decisions</span></div>
+                </div>
+                <span id="riskDecisionsCount" class="tag tag-info font-mono-num">0</span>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table compact">
+                  <thead>
+                    <tr>
+                      <th>Time</th>
+                      <th>Symbol</th>
+                      <th>Status</th>
+                      <th class="num">Approved Qty</th>
+                      <th class="num">Drawdown</th>
+                    </tr>
+                  </thead>
+                  <tbody id="riskDecisionsBody">
+                    <tr><td colspan="5" class="empty-state">Loading risk decisions...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="surface-card col-6">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Paper Execution Orders &amp; Reconciliations</h2>
+                  <div class="card-sub"><span class="font-mono-num">/execution/portfolios/{id}/orders</span> &amp; <span class="font-mono-num">/reconciliations</span></div>
+                </div>
+                <span id="reconStatusPill" class="tag tag-muted font-mono-num">Recon: --</span>
+              </div>
+              <div class="table-scroll">
+                <table class="data-table compact">
+                  <thead>
+                    <tr>
+                      <th>Symbol</th>
+                      <th>Side</th>
+                      <th>Mode</th>
+                      <th>Status</th>
+                      <th class="num">Filled / Req</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ordersBody">
+                    <tr><td colspan="5" class="empty-state">Loading orders...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Append-Only Double-Entry Ledger -->
+          <div class="surface-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Append-Only Double-Entry Ledger</h2>
+                <div class="card-sub"><span class="font-mono-num">GET /api/v1/portfolios/{id}/ledger</span> — click any transaction to inspect balanced debit/credit legs</div>
+              </div>
+              <div class="toolbar-row">
+                <input id="ledgerSearch" class="inp" type="search" placeholder="Search event / ref..." style="width:170px;" />
+                <button id="exportLedgerBtn" class="btn btn-sm">CSV</button>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Effective (UTC)</th>
+                    <th>Event Type</th>
+                    <th>Description</th>
+                    <th>External Ref</th>
+                    <th class="num">Legs</th>
+                    <th>Idempotency Key</th>
+                  </tr>
+                </thead>
+                <tbody id="ledgerBody">
+                  <tr><td colspan="6" class="empty-state">Loading double-entry ledger...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================================
+             VIEW 6: 12-GATE LOCK, LEARNING FIREWALL & OPS
+             ============================================================== -->
+        <section id="view-ops" class="view-panel">
+          <!-- 12-Gate Live Readiness Matrix -->
+          <div class="surface-card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">12-Gate Live-Trading Safety Lock Matrix</h2>
+                <div class="card-sub"><span class="font-mono-num">GET /api/v1/governance/readiness</span> — Live execution remains permanently locked until all technical &amp; human governance gates pass</div>
+              </div>
+              <div class="toolbar-row">
+                <span id="opsEvidenceDigest" class="tag tag-muted font-mono-num" style="cursor:pointer;">Digest: --</span>
+                <span class="tag tag-sim font-mono-num">LIVE TRADING LOCKED</span>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Gate Code</th>
+                    <th>Prerequisite</th>
+                    <th>Status</th>
+                    <th>Evidence Ref</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody id="gatesTableBody">
+                  <tr><td colspan="5" class="empty-state">Loading 12-Gate readiness report...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ML Learning & Drift Firewall -->
+          <div class="grid-12">
+            <div class="surface-card col-7">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">ML Learning Registry, Calibration &amp; Drift Firewall</h2>
+                  <div class="card-sub"><span class="font-mono-num">/api/v1/learning/models/{model}/registry</span>, <span class="font-mono-num">/evaluations</span> &amp; <span class="font-mono-num">/drift</span></div>
+                </div>
+                <div class="toolbar-row">
+                  <input id="learningModelInput" class="inp font-mono-num" value="baseline_linear" style="width:150px;" />
+                  <button id="loadLearningBtn" class="btn btn-sm btn-gold">Inspect Model</button>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="chart-wrap-sm">
+                  <canvas id="learningChart" class="chart-canvas"></canvas>
+                </div>
+                <div id="learningDriftSummary" style="margin-top:12px;"></div>
+              </div>
+            </div>
+
+            <div class="surface-card col-5">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Data Sources &amp; Connectors Catalog</h2>
+                  <div class="card-sub"><span class="font-mono-num">/market-data/sources</span> &amp; <span class="font-mono-num">/controls/connectors</span></div>
+                </div>
+                <span id="connectorsCountBadge" class="tag tag-gold font-mono-num">0</span>
+              </div>
+              <div class="table-scroll" style="max-height:310px;overflow-y:auto;">
+                <table class="data-table compact">
+                  <thead>
+                    <tr>
+                      <th>Connector / Source</th>
+                      <th>Category</th>
+                      <th>Tier</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="connectorsBody">
+                    <tr><td colspan="4" class="empty-state">Loading connectors...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- 420px Right Slide-Over Detail Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="detailDrawer" class="drawer-panel" aria-label="Detail Inspector">
+    <div class="drawer-header">
+      <div>
+        <div id="drawerTitle" style="font-size:14px;font-weight:700;">Inspector</div>
+        <div id="drawerSubtitle" class="font-mono-num" style="font-size:11px;color:var(--text-muted);">--</div>
+      </div>
+      <div class="toolbar-row">
+        <button id="drawerCopyBtn" class="btn btn-sm">Copy JSON</button>
+        <button id="drawerCloseBtn" class="btn btn-icon" title="Close drawer (Esc)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+  </aside>
+
+  <!-- ⌘K Command Palette Modal -->
+  <div id="cmdModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="padding:12px 14px;border-bottom:1px solid var(--border-subtle);display:flex;align-items:center;gap:10px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent);"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="cmdInput" type="text" placeholder="Type a command, view, or instrument..." style="flex:1;background:transparent;border:none;outline:none;font-size:13px;" />
+        <span class="kbd-chip font-mono-num">ESC</span>
+      </div>
+      <div id="cmdList" class="cmd-list"></div>
+    </div>
+  </div>
+
+  <!-- 2-Step Emergency Kill Switch Modal -->
+  <div id="killSwitchModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="card-header">
+        <h3 class="card-title" style="color:var(--negative);">Emergency Kill Switch Control</h3>
+        <button id="closeKillModalBtn" class="btn btn-icon">✕</button>
+      </div>
+      <div class="card-body" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="kv-grid">
+          <div class="kv-box"><div class="kv-k">Current DB Kill Switch</div><div id="ksModalDbState" class="kv-v font-mono-num">--</div></div>
+          <div class="kv-box"><div class="kv-k">Env Kill Switch</div><div id="ksModalEnvState" class="kv-v font-mono-num">--</div></div>
+        </div>
+        <p style="margin:0;font-size:12px;color:var(--text-secondary);">
+          Toggling the PostgreSQL Emergency Kill Switch immediately halts or resumes paper execution decisions in the Central Risk Authority. Live capital trading remains permanently locked.
+        </p>
+        <input id="ksReasonInput" class="inp" type="text" placeholder="Operator audit reason (required, e.g. Volatility review)" />
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button id="cancelKillModalBtn" class="btn">Cancel</button>
+          <button id="confirmKillSwitchBtn" class="btn btn-danger">Confirm Toggle</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Multi-User Authentication Modal -->
+  <div id="authModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="card-header">
+        <h3 class="card-title">Operator Authentication</h3>
+        <button id="closeAuthModalBtn" class="btn btn-icon">✕</button>
+      </div>
+      <div class="card-body" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="pill-group" style="align-self:flex-start;">
+          <button id="authTabLogin" class="pill-btn active">Sign In</button>
+          <button id="authTabRegister" class="pill-btn">Register</button>
+        </div>
+        <div id="authFullNameWrap" style="display:none;">
+          <input id="authFullName" class="inp" type="text" placeholder="Full Name" style="width:100%;" />
+        </div>
+        <input id="authEmail" class="inp" type="email" placeholder="Operator Email" style="width:100%;" />
+        <input id="authPassword" class="inp" type="password" placeholder="Password (min 8 chars)" style="width:100%;" />
+        <div id="authErrorMsg" style="font-size:11px;color:var(--negative);display:none;"></div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button id="cancelAuthModalBtn" class="btn">Cancel</button>
+          <button id="submitAuthBtn" class="btn btn-gold">Sign In</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="/dashboard/static/app.js?v=8"></script>
+</body>
+</html>

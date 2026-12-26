@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FX Engine — Complete Matte Glass &amp; 3D-Outline UI v2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root { --bg-canvas:#090A0F; --surface-matte:rgba(20,22,30,0.78); --surface-well:rgba(11,13,19,0.78); --border-matte:rgba(255,255,255,0.075); --rim-top:rgba(255,255,255,0.055); --app-accent:#F59E0B; --app-accent-2:#FDE68A; --app-glow:rgba(245,158,11,0.34); }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#090A0F; color:#EFEFF3; font-family:'Inter',sans-serif; overflow-x:hidden; }
+    .matte-backdrop { position:fixed; inset:0; z-index:-3; pointer-events:none; background:radial-gradient(680px circle at 12% 10%, rgba(245,158,11,0.16), transparent 62%), radial-gradient(580px circle at 88% 84%, rgba(253,230,138,0.1), transparent 64%), #090A0F; }
+    .matte-grain { position:fixed; inset:0; z-index:-2; pointer-events:none; opacity:0.038; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    .matte-glass { background:var(--surface-matte); backdrop-filter:blur(22px) saturate(135%); -webkit-backdrop-filter:blur(22px) saturate(135%); border:1px solid var(--border-matte); box-shadow:inset 0 1px 0 var(--rim-top), 0 18px 42px -18px rgba(0,0,0,0.84), 0 0 34px -16px var(--app-glow); }
+    .matte-well { background:var(--surface-well); border:1px solid rgba(255,255,255,0.06); box-shadow:inset 0 2px 10px rgba(0,0,0,0.45); }
+    .matte-btn-accent { background:linear-gradient(180deg,#FBBF24,#F59E0B); color:#191003; font-weight:600; box-shadow:inset 0 1px 0 rgba(255,255,255,0.3), 0 10px 24px -10px var(--app-glow); }
+    .matte-btn-ghost { background:rgba(255,255,255,0.045); border:1px solid rgba(255,255,255,0.095); color:#E4E4EA; }
+    .icon-3d-wrap { display:inline-flex; align-items:center; justify-content:center; border-radius:12px; background:linear-gradient(160deg,rgba(255,255,255,0.065),rgba(255,255,255,0.015)); border:1px solid rgba(255,255,255,0.085); box-shadow:inset 0 1px 0 rgba(255,255,255,0.09), 0 8px 18px -8px rgba(0,0,0,0.78), 0 0 18px -6px var(--app-glow); flex-shrink:0; }
+    .nav-item-3d { border:1px solid transparent; transition:all 0.2s ease; }
+    .nav-item-3d.active { background:linear-gradient(90deg,rgba(245,158,11,0.16),rgba(255,255,255,0.02)); border-color:rgba(245,158,11,0.4); }
+    .accent-pill { background:rgba(245,158,11,0.15); border:1px solid rgba(245,158,11,0.38); color:#FDE68A; }
+    /* FX Engine Arrow Slowly Climbing Up Then Shooting Sharply Up at Finish */
+    @keyframes fxSlowClimbThenShoot {
+      0%   { transform:translate(-10px, 12px) scale(0.92); opacity:0.5; }
+      68%  { transform:translate(2px, 0px) scale(1); opacity:1; }
+      86%  { transform:translate(10px, -13px) scale(1.14); opacity:1; filter:drop-shadow(0 0 14px #F59E0B); }
+      100% { transform:translate(12px, -16px) scale(1.1); opacity:0; }
+    }
+    .fx-arrow-shoot { animation:fxSlowClimbThenShoot 2.3s cubic-bezier(0.22,1,0.36,1) infinite; }
+    @keyframes viewEnter { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+    .view-enter { animation:viewEnter 0.24s ease both; }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <div class="matte-backdrop"></div>
+  <div class="matte-grain"></div>
+  <div id="boot-splash" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#090A0F]/95 backdrop-blur-xl transition-opacity duration-500">
+    <div class="matte-glass rounded-3xl p-8 flex flex-col items-center gap-5 border border-amber-400/30">
+      <div class="w-24 h-24 rounded-2xl matte-well flex items-center justify-center border border-amber-400/25 shadow-[0_0_40px_-8px_rgba(245,158,11,0.55)] overflow-hidden">
+        <svg width="68" height="68" viewBox="0 0 64 64" fill="none">
+          <rect x="8" y="12" width="48" height="40" rx="10" fill="rgba(245,158,11,0.14)" stroke="#FBBF24" stroke-width="2"/>
+          <g class="fx-arrow-shoot">
+            <path d="M16 42L26 33L34 37L46 21" stroke="#FEF3C7" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M39 21H46V28" stroke="#FDE68A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </svg>
+      </div>
+      <div class="text-center"><div class="text-sm font-semibold tracking-[0.22em] uppercase text-amber-300">FX Engine Terminal</div><div class="text-xs font-mono text-zinc-400 mt-1">Climbing execution curve → verifying 12-Gate lock…</div></div>
+      <button onclick="dismissSplash()" class="text-xs text-zinc-400 hover:text-amber-300 cursor-pointer">Skip intro →</button>
+    </div>
+  </div>
+  <div class="sticky top-0 z-40 border-b border-white/10 bg-[#090A0F]/85 backdrop-blur-xl">
+    <div class="max-w-[1600px] mx-auto px-4 h-11 flex items-center justify-between gap-2 overflow-x-auto">
+      <div class="flex items-center gap-2 shrink-0"><span class="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_10px_#F59E0B]"></span><span class="text-xs font-semibold">FX Engine Full UI · <span class="text-amber-300 font-mono">branch: fx-engine</span></span></div>
+      <div class="flex items-center gap-1.5 text-xs shrink-0">
+        <button onclick="switchSurface('console')" id="surf-console" class="surf-btn px-2.5 py-1 rounded-lg cursor-pointer">Terminal (6 Decks)</button>
+        <button onclick="switchSurface('login')" id="surf-login" class="surf-btn px-2.5 py-1 rounded-lg cursor-pointer">Login</button>
+        <button onclick="switchSurface('logout')" id="surf-logout" class="surf-btn px-2.5 py-1 rounded-lg cursor-pointer">Logout</button>
+        <button onclick="replaySplash()" class="px-2.5 py-1 rounded-lg matte-btn-ghost text-amber-300 cursor-pointer">Replay Arrow Loader</button>
+      </div>
+    </div>
+  </div>
+  <div id="app-root"></div>
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden matte-glass px-4 py-2.5 rounded-xl border border-amber-400/35 text-xs font-medium text-amber-200"></div>
+<script>
+const FX_SVG = `<svg width="18" height="18" viewBox="0 0 32 32" fill="none"><rect x="4.5" y="6.5" width="23" height="19" rx="5.5" fill="rgba(245,158,11,0.22)" stroke="#FBBF24" stroke-width="1.75"/><path d="M9.5 19.5L13.5 14.5L17.2 17L22.5 11.5" stroke="#FEF3C7" stroke-width="1.75" stroke-linecap="round"/><circle cx="22.5" cy="11.5" r="1.7" fill="#FEF3C7"/></svg>`;
+function ic(sz='sm'){ const c=sz==='lg'?'w-11 h-11 rounded-2xl':sz==='md'?'w-9 h-9 rounded-xl':'w-7 h-7 rounded-lg'; return `<span class="icon-3d-wrap ${c}">${FX_SVG}</span>`; }
+const NAV = [['command','Command Deck'],['markets','Markets Terminal'],['intelligence','Intelligence & Macro'],['strategies','Strategies & Risk'],['portfolio','Portfolio & Ledger'],['ops','12-Gate Safety & ML']];
+const S = { surface:'console', page:'command', mcRuns:1000, mcWinRate:62 };
+function toast(m){ const e=document.getElementById('toast'); e.textContent=m; e.classList.remove('hidden'); clearTimeout(window._tt); window._tt=setTimeout(()=>e.classList.add('hidden'),2400); }
+function dismissSplash(){ const e=document.getElementById('boot-splash'); e.classList.add('opacity-0','pointer-events-none'); setTimeout(()=>e.classList.add('hidden'),400); }
+function replaySplash(){ const e=document.getElementById('boot-splash'); e.classList.remove('hidden','opacity-0','pointer-events-none'); clearTimeout(window._st); window._st=setTimeout(dismissSplash,2100); }
+function switchSurface(s){ S.surface=s; render(); }
+function goPage(p){ S.surface='console'; S.page=p; render(); }
+function pageBody(){
+  switch(S.page){
+    case 'command': return `<div class="space-y-6 view-enter"><div class="flex flex-wrap justify-between gap-3"><div><h1 class="text-2xl font-bold">Command Deck</h1><p class="text-xs text-zinc-400">Portfolio Capital, Cost Basis, PnL Decomposition &amp; 12-Gate Live-Trading Safety Lock</p></div><button onclick="toast('Deterministic proof verified · 0 ledger drift')" class="matte-btn-accent px-4 py-2 rounded-xl text-xs cursor-pointer">Run Empirical Proof</button></div><div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">${[['Net Liquidation','R1,284,420'],['Realised PnL (30d)','+R86,910 (+7.2%)'],['12-Gate Safety Lock','12 / 12 GREEN'],['Active Positions','4 Open']].map(([l,v])=>`<div class="matte-glass rounded-2xl p-5"><div class="text-xs text-zinc-400">${l}</div><div class="text-xl font-extrabold font-mono text-amber-300 mt-1">${v}</div></div>`).join('')}</div><div class="grid lg:grid-cols-2 gap-5"><div class="matte-glass rounded-2xl p-5 space-y-3"><h2 class="text-sm font-semibold">Active Positions</h2>${[['XAUUSD','LONG · 0.40 lots','+R14,220'],['USDZAR','SHORT · 1.00 lot','+R8,640'],['EURUSD','LONG · 0.60 lots','+R4,110'],['NAS100','LONG · 0.25 lots','-R1,240']].map(([s,d,p])=>`<div class="matte-well rounded-xl px-4 py-3 flex justify-between text-xs font-mono"><span><strong class="text-amber-200">${s}</strong> · ${d}</span><span class="${p.startsWith('+')?'text-emerald-300':'text-rose-300'}">${p}</span></div>`).join('')}</div><div class="matte-glass rounded-2xl p-5 space-y-3"><h2 class="text-sm font-semibold">Latest Trade Intents &amp; Forecasts</h2>${[['XAUUSD Breakout Momentum','Confidence 0.84 · Approved by CRA'],['USDZAR Mean-Reversion Hedge','Confidence 0.79 · Paper Executed']].map(([t,s])=>`<div class="matte-well rounded-xl p-3.5 text-xs"><div class="font-semibold">${t}</div><div class="text-amber-300/90 font-mono text-[11px] mt-1">${s}</div></div>`).join('')}</div></div></div>`;
+    case 'markets': return `<div class="space-y-5 view-enter"><h1 class="text-2xl font-bold">Markets Terminal &amp; G8 Currency Strength</h1><div class="grid lg:grid-cols-12 gap-5"><div class="lg:col-span-7 matte-glass rounded-2xl p-5 space-y-3"><div class="flex justify-between text-xs"><span class="font-semibold">XAUUSD · 1H OHLCV</span><span class="font-mono text-amber-300">2,648.40 (+0.82%)</span></div><div class="matte-well rounded-xl p-4 h-44 flex items-end gap-2">${[42,48,45,56,62,59,68,74,70,79,84,88,82,91].map(h=>`<div class="flex-1 rounded-t bg-amber-400/75" style="height:${h}%"></div>`).join('')}</div></div><div class="lg:col-span-5 matte-glass rounded-2xl p-5 space-y-2.5"><h2 class="text-sm font-semibold">G8 Currency Strength Meter</h2>${[['USD',84],['JPY',71],['EUR',62],['GBP',58],['AUD',44],['ZAR',52]].map(([c,v])=>`<div class="text-xs flex items-center gap-3"><span class="w-10 font-mono font-bold text-amber-300">${c}</span><div class="flex-1 h-2 rounded-full bg-white/5"><div class="h-full bg-amber-400 rounded-full" style="width:${v}%"></div></div><span class="w-8 font-mono text-right">${v}</span></div>`).join('')}</div></div></div>`;
+    case 'intelligence': return `<div class="space-y-5 view-enter"><h1 class="text-2xl font-bold">Market Intelligence &amp; Monte Carlo Simulator</h1><div class="grid lg:grid-cols-2 gap-5 text-xs"><div class="matte-glass rounded-2xl p-5 space-y-3"><h2 class="text-sm font-semibold">Macro Economic Calendar</h2>${[['14:30 SAST','US Core PCE Price Index','High Impact'],['16:00 SAST','SARB Quarterly Bulletin','Medium Impact']].map(([t,e,i])=>`<div class="matte-well rounded-xl p-3 flex justify-between"><span class="font-mono text-amber-300">${t}</span><span>${e}</span><span class="accent-pill px-2 py-0.5 rounded">${i}</span></div>`).join('')}</div><div class="matte-glass rounded-2xl p-5 space-y-4"><h2 class="text-sm font-semibold">Analytical Monte Carlo Equity &amp; Drawdown</h2><div><div class="flex justify-between mb-1"><span>Assumed Win Rate</span><span class="font-mono text-amber-300">${S.mcWinRate}%</span></div><input type="range" min="45" max="75" value="${S.mcWinRate}" oninput="S.mcWinRate=Number(this.value);render()" class="w-full accent-amber-400 cursor-pointer"/></div><div class="matte-well rounded-xl p-4 font-mono">Median 12m Return: <strong class="text-emerald-300">+${((S.mcWinRate-48)*2.4).toFixed(1)}%</strong> · 95% Max DD: <strong class="text-amber-300">-${(18 - (S.mcWinRate-45)*0.32).toFixed(1)}%</strong></div></div></div></div>`;
+    case 'strategies': return `<div class="space-y-4 view-enter"><h1 class="text-2xl font-bold">Registered Strategies, Backtests &amp; Central Risk Authority</h1><div class="matte-glass rounded-2xl p-5 space-y-2.5 text-xs">${[['RegimeTrend_XAU_v4','Sharpe 2.18 · MaxDD -4.2%','CRA Approved'],['CarryMeanRev_ZAR_v2','Sharpe 1.74 · MaxDD -5.8%','CRA Approved']].map(([n,m,s])=>`<div class="matte-well rounded-xl p-4 flex justify-between items-center"><div><strong class="text-sm">${n}</strong><div class="font-mono text-zinc-400 mt-0.5">${m}</div></div><span class="accent-pill px-2.5 py-1 rounded-full">${s}</span></div>`).join('')}</div></div>`;
+    case 'portfolio': return `<div class="space-y-4 view-enter"><h1 class="text-2xl font-bold">Paper Execution Orders &amp; Append-Only Double-Entry Ledger</h1><div class="matte-glass rounded-2xl overflow-hidden"><table class="w-full text-left text-xs font-mono"><thead class="border-b border-white/10 text-zinc-400"><tr><th class="p-4">Entry ID</th><th class="p-4">Account</th><th class="p-4">Debit / Credit</th><th class="p-4">Hash</th></tr></thead><tbody class="divide-y divide-white/5"><tr><td class="p-4 text-amber-300">LED-99214</td><td class="p-4">REALIZED_PNL_ZAR</td><td class="p-4 text-emerald-300">+R14,220.00</td><td class="p-4 text-zinc-500">sha256:9f82…a1</td></tr><tr><td class="p-4 text-amber-300">LED-99213</td><td class="p-4">MARGIN_ESCROW</td><td class="p-4 text-zinc-200">-R45,000.00</td><td class="p-4 text-zinc-500">sha256:4c11…e9</td></tr></tbody></table></div></div>`;
+    case 'ops': return `<div class="space-y-4 view-enter"><h1 class="text-2xl font-bold">12-Gate Live-Trading Safety Lock &amp; ML Drift Firewall</h1><div class="grid sm:grid-cols-3 lg:grid-cols-4 gap-3 text-xs">${['1. Capital Cap','2. Daily Loss Limit','3. Drawdown Breaker','4. Slippage Guard','5. Spread Ceiling','6. Broker Heartbeat','7. Double-Entry Hash','8. Drift Firewall','9. News Blackout','10. Correlation Cap','11. GAIA Audit Stream','12. Owner Kill-Switch'].map(g=>`<div class="matte-glass rounded-xl p-3.5 flex items-center justify-between"><span>${g}</span><span class="text-emerald-300 font-mono">PASS</span></div>`).join('')}</div></div>`;
+  }
+}
+function render(){
+  document.querySelectorAll('.surf-btn').forEach(b=>{ const a=b.id==='surf-'+S.surface; b.className=`surf-btn px-2.5 py-1 rounded-lg cursor-pointer ${a?'matte-btn-accent':'text-zinc-400 hover:bg-white/5'}`; });
+  const root=document.getElementById('app-root');
+  if(S.surface==='login'){ root.innerHTML=`<div class="min-h-[calc(100vh-44px)] flex items-center justify-center p-6 view-enter"><div class="matte-glass max-w-md w-full rounded-3xl p-8 space-y-5 text-center"><div class="flex justify-center">${ic('lg')}</div><h1 class="text-2xl font-bold">FX Engine Terminal Auth</h1><button onclick="switchSurface('console')" class="matte-btn-accent w-full py-2.5 rounded-xl text-xs cursor-pointer">Unlock Command Deck</button></div></div>`; return; }
+  if(S.surface==='logout'){ root.innerHTML=`<div class="min-h-[calc(100vh-44px)] flex items-center justify-center p-6 view-enter"><div class="matte-glass max-w-md w-full rounded-3xl p-8 space-y-5 text-center"><div class="flex justify-center">${ic('lg')}</div><h1 class="text-2xl font-bold">FX Engine Session Closed</h1><button onclick="switchSurface('login')" class="matte-btn-accent px-6 py-2.5 rounded-xl text-xs cursor-pointer">Sign in again</button></div></div>`; return; }
+  root.innerHTML=`<div class="flex min-h-[calc(100vh-44px)] max-w-[1600px] mx-auto"><aside class="w-60 shrink-0 hidden md:flex flex-col justify-between p-4 border-r border-white/10 bg-[#0C0E14]/90 backdrop-blur-2xl"><div class="space-y-4"><div class="flex items-center gap-3 px-2">${ic('md')}<div><div class="font-bold">FX Engine</div><div class="text-[10px] font-mono text-amber-300">QUANT TERMINAL v2</div></div></div><nav class="space-y-1">${NAV.map(([id,label])=>`<button onclick="goPage('${id}')" class="nav-item-3d ${S.page===id?'active text-white':'text-zinc-400'} w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-medium cursor-pointer">${ic('sm')}<span>${label}</span></button>`).join('')}</nav></div><div class="matte-well rounded-xl p-3 text-[11px] flex justify-between"><span class="text-emerald-300 font-mono">● 12/12 Gates</span><span class="text-zinc-500">Paper Live</span></div></aside><div class="flex-1 flex flex-col min-w-0"><header class="h-14 px-5 border-b border-white/10 bg-[#090A0F]/75 backdrop-blur-xl flex items-center justify-between"><span class="text-xs font-mono text-zinc-400">FX Engine · Institutional Quantitative Desk</span><button onclick="switchSurface('logout')" class="matte-btn-ghost px-3 py-1.5 rounded-xl text-xs cursor-pointer">Sign out</button></header><main class="p-6 flex-1">${pageBody()}</main></div></div>`;
+}
+render();
+setTimeout(dismissSplash, 1900);
+</script>
+</body>
+</html>

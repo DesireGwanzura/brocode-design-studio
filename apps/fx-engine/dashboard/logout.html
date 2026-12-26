@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signed out — FX Engine</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="./src/theme/tokens.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg-obsidian); color: var(--text-crisp); -webkit-font-smoothing: antialiased; }
+    .bci-logout-shell { min-height: 100vh; display: grid; place-items: center; padding: 32px 20px; background: var(--bg-obsidian); }
+    .bci-logout-card { width: min(440px, 100%); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; background: var(--bg-charcoal); border: 1px solid var(--border-subtle); border-radius: 20px; padding: 36px 32px; box-shadow: var(--auth-card-shadow); }
+    .bci-auth-badge { display: inline-flex; align-items: center; padding: 4px 11px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-gold); background: var(--accent-gold-glow); border: 1px solid var(--accent-gold); }
+    h1 { margin: 0; font-size: 25px; letter-spacing: -0.025em; color: var(--text-crisp); }
+    p { margin: 0; font-size: 13.5px; color: var(--text-muted-dark); line-height: 1.5; }
+    .bci-btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 11px 16px; border-radius: 10px; font-size: 14px; font-weight: 700; text-decoration: none; background: var(--accent-gold); color: var(--accent-gold-ink); }
+    .bci-btn:hover { background: var(--accent-gold-hover); }
+    .bci-btn-sec { background: var(--bg-surface-elevated); color: var(--text-crisp); border: 1px solid var(--border-strong); font-weight: 600; }
+    .bci-btn-sec:hover { border-color: var(--accent-gold); }
+    .bci-eco { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-subtle-dark); margin-top: 6px; }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/dashboard/static/icons/app.svg" />
+  <link rel="stylesheet" href="/dashboard/static/matte-ecosystem.css" />
+  <script src="/dashboard/static/matte-sync.js" data-bc-app="fxengine" defer></script>
+</head>
+<body>
+  <main class="bci-logout-shell">
+    <div class="bci-logout-card">
+      <span class="bci-auth-badge">FX Engine</span>
+      <h1 id="logoutTitle">Signing you out…</h1>
+      <p id="logoutMsg">Ending your FX Engine session securely.</p>
+      <a class="bci-btn" href="/login">Sign in again</a>
+      <a class="bci-btn bci-btn-sec" href="/dashboard">Return to dashboard</a>
+      <span class="bci-eco">BroCode Intellect Ecosystem</span>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var title = document.getElementById('logoutTitle');
+      var msg = document.getElementById('logoutMsg');
+      fetch('/api/v1/auth/logout', { method: 'POST', credentials: 'same-origin' })
+        .catch(function () {})
+        .finally(function () {
+          title.textContent = "You've been signed out";
+          msg.textContent = 'Your FX Engine session has been closed on this device. Sign back in anytime with Google, a one-time code, or your BroCode Profile.';
+        });
+    })();
+  </script>
+</body>
+</html>

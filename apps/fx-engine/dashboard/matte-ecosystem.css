@@ -1,0 +1,396 @@
+html, html:root, html[data-k-theme='dark'], html[data-theme='dark'] {
+  --app-accent: #F59E0B;
+  --app-accent-2: #FDE68A;
+  --app-glow: rgba(245, 158, 11, 0.36);
+}
+/* ============================================================================
+   BroCode Intellect — Matte Glass & 3D-Outline Ecosystem UI v2.5
+   Unified visual system, 3D-outline icon language & signature logo preloaders
+   for ONE, GAIA, LeadForge, ApplyOS, FX Engine, and BroCode Studio.
+   ============================================================================ */
+html,
+html:root,
+html[data-k-theme="dark"],
+html[data-theme="dark"] {
+  --bc-canvas: #090A0F;
+  --bc-surface: rgba(20, 22, 30, 0.78);
+  --bc-elevated: rgba(25, 28, 38, 0.84);
+  --bc-well: rgba(11, 13, 19, 0.76);
+  --bc-border: rgba(255, 255, 255, 0.075);
+  --bc-border-hover: rgba(255, 255, 255, 0.14);
+  --bc-rim: rgba(255, 255, 255, 0.055);
+  --bc-radius: 22px;
+  --bc-radius-sm: 12px;
+  --bc-blur: 22px;
+  --bc-sat: 135%;
+  --bc-border-w: 1px;
+  --bc-border-s: solid;
+  --bc-glow-strength: 1;
+
+  /* Bridge -> Kasi UI (ONE & GAIA) */
+  --k-bg: var(--bc-canvas);
+  --k-surface: var(--bc-surface);
+  --k-surface-2: var(--bc-elevated);
+  --k-border: var(--bc-border);
+  --k-accent: var(--app-accent);
+  --k-accent-2: var(--app-accent-2);
+  --k-radius: var(--bc-radius);
+  --k-radius-lg: calc(var(--bc-radius) + 6px);
+  --k-shadow: inset 0 1px 0 var(--bc-rim), 0 18px 42px -18px rgba(0, 0, 0, 0.82), 0 0 calc(34px * var(--bc-glow-strength)) -16px var(--app-glow);
+
+  /* Bridge -> ApplyOS, LeadForge & FX Engine */
+  --bg-canvas: var(--bc-canvas);
+  --bg-obsidian: var(--bc-canvas);
+  --bg-surface: var(--bc-surface);
+  --bg-charcoal: var(--bc-surface);
+  --bg-surface-elevated: var(--bc-elevated);
+  --bg-sidebar: rgba(14, 16, 24, 0.82);
+  --bg-topbar: rgba(14, 16, 24, 0.78);
+  --bg-input: var(--bc-well);
+  --border-subtle: var(--bc-border);
+  --accent: var(--app-accent);
+  --accent-hover: var(--app-accent-2);
+  --accent-gold: var(--app-accent);
+  --accent-gold-hover: var(--app-accent-2);
+  --accent-gold-glow: var(--app-glow);
+  --accent-soft: color-mix(in srgb, var(--app-accent) 16%, transparent);
+  --accent-border: color-mix(in srgb, var(--app-accent) 40%, transparent);
+  accent-color: var(--app-accent);
+}
+
+html[data-bc-finish="deep-matte"], body.deep-matte {
+  --bc-surface: rgba(19, 21, 28, 0.94);
+  --bc-elevated: rgba(24, 27, 36, 0.97);
+  --bc-blur: 10px;
+  --bc-rim: rgba(255, 255, 255, 0.035);
+}
+html[data-bc-glow="off"], body.glow-off { --bc-glow-strength: 0; }
+
+/* 11 Surface Worlds */
+html[data-bc-surface="anodized"]  { --bc-canvas: #07080B; --bc-surface: rgba(18, 20, 26, 0.96); --bc-elevated: rgba(24, 27, 35, 0.98); --bc-radius: 14px; --bc-blur: 10px; }
+html[data-bc-surface="smoked"]    { --bc-canvas: #0B0D14; --bc-surface: rgba(28, 32, 44, 0.64); --bc-elevated: rgba(34, 39, 54, 0.76); --bc-blur: 30px; --bc-sat: 155%; }
+html[data-bc-surface="carbon"]    { --bc-canvas: #050608; --bc-surface: rgba(14, 15, 20, 0.94); --bc-elevated: rgba(19, 21, 28, 0.97); --bc-radius: 12px; }
+html[data-bc-surface="editorial"] { --bc-canvas: #0A0A0D; --bc-surface: rgba(21, 20, 24, 0.88); --bc-border: rgba(250, 240, 202, 0.14); --bc-radius: 18px; }
+html[data-bc-surface="swiss"]     { --bc-canvas: #07080B; --bc-surface: rgba(14, 16, 22, 0.95); --bc-border: rgba(255, 255, 255, 0.14); --bc-radius: 8px; --bc-radius-sm: 5px; }
+html[data-bc-surface="bento"]     { --bc-canvas: #0B0D15; --bc-surface: rgba(28, 32, 46, 0.66); --bc-radius: 26px; --bc-blur: 32px; }
+html[data-bc-surface="cartoon"]   { --bc-canvas: #141226; --bc-surface: #1F1C3A; --bc-elevated: #28244A; --bc-border: #06060D; --bc-border-w: 2.5px; --bc-blur: 0px; --bc-radius: 22px; }
+html[data-bc-surface="clay"]      { --bc-canvas: #121521; --bc-surface: #1D2236; --bc-elevated: #252B43; --bc-radius: 28px; }
+html[data-bc-surface="retro"]     { --bc-canvas: #070612; --bc-surface: #110E24; --bc-elevated: #191436; --bc-border-w: 2px; --bc-radius: 4px; --bc-radius-sm: 2px; --bc-blur: 0px; }
+html[data-bc-surface="sketch"]    { --bc-canvas: #101318; --bc-surface: rgba(20, 24, 32, 0.94); --bc-border: rgba(255, 255, 255, 0.24); --bc-border-w: 1.5px; --bc-border-s: dashed; }
+
+/* Matte Backdrop + Grain + Drifting Ambient Orbs */
+html body {
+  background-color: var(--bc-canvas) !important;
+  color: #EFEFF3;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-image:
+    radial-gradient(640px circle at 14% 12%, color-mix(in srgb, var(--app-accent) 16%, transparent), transparent 62%),
+    radial-gradient(560px circle at 88% 82%, color-mix(in srgb, var(--app-accent-2) 11%, transparent), transparent 64%) !important;
+  background-attachment: fixed !important;
+}
+
+.bc-matte-grain {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.036;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.bc-ambient-orb {
+  position: fixed; border-radius: 9999px; filter: blur(110px); pointer-events: none; z-index: 0;
+  opacity: calc(0.24 * var(--bc-glow-strength)); background: var(--app-accent);
+  animation: bcDriftMatte 22s ease-in-out infinite alternate;
+}
+.bc-ambient-orb-1 { width: 420px; height: 420px; top: -140px; right: -80px; }
+.bc-ambient-orb-2 { width: 340px; height: 340px; bottom: -100px; left: 18%; animation-delay: -9s; opacity: calc(0.16 * var(--bc-glow-strength)); }
+@keyframes bcDriftMatte {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(28px, 34px, 0) scale(1.08); }
+}
+
+/* Core Matte Glass Cards & Surfaces Across All Apps */
+html .matte-glass,
+html .k-card, html .g-panel, html .card, html .panel, html .stat-card, html .metric-card,
+html .kpi-card, html .bci-auth-card, html .k-auth-card, html .modal-card, html .k-modal,
+html .table-card, html .chart-card, html .gate-card {
+  position: relative;
+  background: var(--bc-surface) !important;
+  backdrop-filter: blur(var(--bc-blur)) saturate(var(--bc-sat));
+  -webkit-backdrop-filter: blur(var(--bc-blur)) saturate(var(--bc-sat));
+  border: var(--bc-border-w) var(--bc-border-s) var(--bc-border) !important;
+  border-radius: var(--bc-radius) !important;
+  box-shadow:
+    inset 0 1px 0 0 var(--bc-rim),
+    0 18px 42px -18px rgba(0, 0, 0, 0.82),
+    0 0 calc(34px * var(--bc-glow-strength)) -16px var(--app-glow) !important;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.32s ease;
+}
+
+html .k-card::before, html .g-panel::before, html .card::before, html .panel::before, html .stat-card::before, html .metric-card::before {
+  content: "";
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--app-accent) 11%, transparent), transparent 62%);
+}
+html .k-card:hover::before, html .g-panel:hover::before, html .card:hover::before, html .panel:hover::before, html .stat-card:hover::before, html .metric-card:hover::before {
+  opacity: calc(1 * var(--bc-glow-strength));
+}
+
+/* Recessed Matte Wells */
+html .matte-well, html input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), html textarea, html select {
+  background-color: var(--bc-well);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.38);
+}
+
+/* Matte Frosted Sidebars & Topbars */
+html .g-side, html .one-side, html .sidebar, html .sidebar-shell, html aside.side, html div.side,
+html .topbar, html .topbar-shell, html .g-top, html header.topbar, html .g-pubnav {
+  background: rgba(14, 16, 24, 0.84) !important;
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  border-color: var(--bc-border) !important;
+}
+
+/* 3D-Outline Expressive Icon Container */
+.icon-3d-wrap, .bc-icon-3d {
+  position: relative;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  border-radius: 10px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.015) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 6px 14px -6px rgba(0, 0, 0, 0.78),
+    0 0 calc(16px * var(--bc-glow-strength)) -5px var(--icon-glow, var(--app-glow));
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+  flex-shrink: 0;
+}
+.bc-icon-3d svg, .icon-3d-wrap svg {
+  width: 18px !important;
+  height: 18px !important;
+  display: block;
+}
+.bc-icon-3d.bc-icon-sm { width: 24px; height: 24px; min-width: 24px; border-radius: 8px; }
+.bc-icon-3d.bc-icon-sm svg { width: 15px !important; height: 15px !important; }
+.bc-icon-3d.bc-icon-lg { width: 38px; height: 38px; min-width: 38px; border-radius: 13px; }
+.bc-icon-3d.bc-icon-lg svg { width: 22px !important; height: 22px !important; }
+
+/* Nav Hover & Active States with Per-App Ambient Glow */
+html .g-nav, html .one-nav, html .side a.nav, html .sidebar-nav .nav-item {
+  border: 1px solid transparent;
+  border-radius: 14px !important;
+  transition: background 0.22s ease, border-color 0.22s ease, box-shadow 0.25s ease;
+}
+html .g-nav:hover, html .one-nav:hover, html .side a.nav:hover, html .sidebar-nav .nav-item:hover {
+  background: rgba(255, 255, 255, 0.038) !important;
+}
+html .g-nav:hover .bc-icon-3d, html .one-nav:hover .bc-icon-3d, html .side a.nav:hover .bc-icon-3d, html .sidebar-nav .nav-item:hover .bc-icon-3d,
+html .g-nav.is-active .bc-icon-3d, html .one-nav.is-active .bc-icon-3d, html .side a.nav.on .bc-icon-3d, html .sidebar-nav .nav-item.active .bc-icon-3d {
+  transform: translateY(-1px) scale(1.05);
+  border-color: color-mix(in srgb, var(--icon-color, var(--app-accent)) 54%, rgba(255, 255, 255, 0.14));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 10px 20px -8px rgba(0, 0, 0, 0.85),
+    0 0 calc(22px * var(--bc-glow-strength)) -4px var(--icon-glow, var(--app-glow));
+}
+html .g-nav.is-active, html .one-nav.is-active, html .side a.nav.on, html .sidebar-nav .nav-item.active {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--app-accent) 16%, rgba(255, 255, 255, 0.025)) 0%, rgba(255, 255, 255, 0.02) 100%) !important;
+  border-color: color-mix(in srgb, var(--app-accent) 36%, rgba(255, 255, 255, 0.06)) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 0 calc(22px * var(--bc-glow-strength)) -12px var(--app-glow) !important;
+}
+
+/* Tactile Matte Primary Buttons & Auth Highlights */
+html .k-btn-primary, html .btn-primary, html button.pri, html .bci-auth-primary,
+html .k-auth-primary-btn, html .bci-auth-btn-primary, html button.bci-auth-btn-primary {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--app-accent) 92%, white 8%), var(--app-accent)) !important;
+  color: #090A0F !important;
+  font-weight: 700 !important;
+  border: 1px solid rgba(0, 0, 0, 0.24) !important;
+  border-radius: var(--bc-radius-sm) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 10px 24px -10px var(--app-glow) !important;
+}
+html .k-auth-badge, html .bci-auth-badge {
+  background: color-mix(in srgb, var(--app-accent) 15%, rgba(16, 18, 24, 0.72)) !important;
+  border: 1px solid color-mix(in srgb, var(--app-accent) 40%, transparent) !important;
+  color: var(--app-accent-2) !important;
+}
+html .k-auth-link, html .bci-auth-link, html .bci-auth-foot a { color: var(--app-accent-2) !important; }
+
+/* ============================================================================
+   SIGNATURE LOGO LOADING SCREENS (ONE, GAIA, LeadForge, ApplyOS, FX Engine, Studio)
+   ============================================================================ */
+#bc-loader-overlay {
+  position: fixed; inset: 0; z-index: 99999;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  background:
+    radial-gradient(520px circle at 50% 44%, color-mix(in srgb, var(--app-accent) 20%, transparent), transparent 65%),
+    #090A0F;
+  transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.48s ease;
+}
+#bc-loader-overlay.bc-loader-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.bc-boot-stage {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+}
+.bc-loader-frame {
+  position: relative;
+  width: 108px; height: 108px; border-radius: 28px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(20, 22, 30, 0.84);
+  border: 1px solid color-mix(in srgb, var(--app-accent) 32%, rgba(255, 255, 255, 0.1));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 54px -18px rgba(0, 0, 0, 0.9),
+    0 0 44px -12px var(--app-glow);
+}
+.bc-loader-label {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--app-accent-2);
+}
+.bc-loader-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: #8B90A3; margin-top: -10px;
+}
+
+/* 1. GAIA — Eye Spin, then Glow */
+.bc-anim-gaia-ring {
+  transform-origin: 32px 32px;
+  animation: bcGaiaEyeSpin 2.2s cubic-bezier(0.34, 1.12, 0.64, 1) infinite;
+}
+.bc-anim-gaia-core {
+  transform-origin: 32px 32px;
+  animation: bcGaiaEyeGlow 2.2s ease-in-out infinite;
+}
+@keyframes bcGaiaEyeSpin {
+  0%   { transform: rotate(0deg) scale(0.95); opacity: 0.82; }
+  52%  { transform: rotate(360deg) scale(1); opacity: 1; }
+  75%  { transform: rotate(360deg) scale(1.04); filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.85)); }
+  100% { transform: rotate(360deg) scale(0.95); opacity: 0.88; }
+}
+@keyframes bcGaiaEyeGlow {
+  0%, 48% { transform: scale(0.86); filter: drop-shadow(0 0 2px rgba(16, 185, 129, 0.3)); }
+  72%     { transform: scale(1.26); filter: drop-shadow(0 0 16px rgba(110, 231, 183, 1)); }
+  100%    { transform: scale(0.86); filter: drop-shadow(0 0 2px rgba(16, 185, 129, 0.3)); }
+}
+
+/* 2. LeadForge — Inner Flame First, Then Big Outer Flame Over It */
+.bc-anim-lf-inner {
+  transform-origin: 32px 47px;
+  animation: bcLfInnerFlame 2.4s ease-in-out infinite;
+}
+.bc-anim-lf-outer {
+  transform-origin: 32px 54px;
+  animation: bcLfOuterFlame 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@keyframes bcLfInnerFlame {
+  0%   { transform: scale(0.35, 0.35); opacity: 0.25; }
+  22%  { transform: scale(1.06, 1.12) rotate(-2deg); opacity: 1; filter: drop-shadow(0 0 10px rgba(230, 201, 135, 0.9)); }
+  40%  { transform: scale(0.96, 1.04) rotate(2deg); opacity: 1; }
+  75%  { transform: scale(1.04, 1.08) rotate(-1deg); opacity: 1; filter: drop-shadow(0 0 12px rgba(250, 240, 202, 0.95)); }
+  100% { transform: scale(0.85, 0.88); opacity: 0.7; }
+}
+@keyframes bcLfOuterFlame {
+  0%, 36% { transform: scale(0.2, 0.12); opacity: 0; }
+  62%     { transform: scale(1.05, 1.06); opacity: 1; filter: drop-shadow(0 0 16px rgba(91, 140, 255, 0.92)); }
+  84%     { transform: scale(1, 1.02); opacity: 0.96; filter: drop-shadow(0 0 14px rgba(147, 197, 253, 0.85)); }
+  100%    { transform: scale(0.92, 0.9); opacity: 0.2; }
+}
+
+/* 3. ApplyOS — Arrow Going Around the Globe */
+.bc-anim-apply-orbit {
+  transform-origin: 32px 32px;
+  animation: bcApplyOrbit 2.1s linear infinite;
+}
+.bc-anim-apply-ring {
+  transform-origin: 32px 32px;
+  animation: bcApplyRingSpin 6s linear infinite reverse;
+}
+@keyframes bcApplyOrbit {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes bcApplyRingSpin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 4. FX Engine — Arrow Slowly Going Up, Then Shoots Up on Finish */
+.bc-anim-fx-line {
+  stroke-dasharray: 56;
+  stroke-dashoffset: 56;
+  animation: bcFxClimb 2.4s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+}
+.bc-anim-fx-shoot {
+  transform-origin: 45px 22px;
+  animation: bcFxShoot 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+@keyframes bcFxClimb {
+  0%   { stroke-dashoffset: 56; opacity: 0.5; }
+  66%  { stroke-dashoffset: 12; opacity: 1; }
+  84%  { stroke-dashoffset: 0; opacity: 1; filter: drop-shadow(0 0 10px rgba(253, 230, 138, 0.95)); }
+  100% { stroke-dashoffset: 0; opacity: 0.35; }
+}
+@keyframes bcFxShoot {
+  0%, 64% { transform: translate(-7px, 7px) scale(0.7); opacity: 0; }
+  74%     { transform: translate(0px, 0px) scale(1); opacity: 1; }
+  90%     { transform: translate(7px, -9px) scale(1.22); opacity: 1; filter: drop-shadow(0 0 14px rgba(245, 158, 11, 1)); }
+  100%    { transform: translate(11px, -14px) scale(0.9); opacity: 0; }
+}
+
+/* 5. ONE — Folders Adding a Paper One at a Time While Keeping Exact Same 3-Layer Count */
+.bc-anim-one-in {
+  animation: bcOnePaperIn 1.65s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.bc-anim-one-s1 {
+  animation: bcOneShift1 1.65s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.bc-anim-one-s2 {
+  animation: bcOneShift2 1.65s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.bc-anim-one-out {
+  animation: bcOnePaperOut 1.65s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@keyframes bcOnePaperIn {
+  0%   { transform: translateY(-13px) scale(0.92); opacity: 0; }
+  55%  { transform: translateY(0px) scale(1); opacity: 1; filter: drop-shadow(0 0 10px rgba(196, 181, 253, 0.7)); }
+  100% { transform: translateY(0px) scale(1); opacity: 1; }
+}
+@keyframes bcOneShift1 {
+  0%   { transform: translateY(0px); opacity: 1; }
+  55%  { transform: translateY(9px); opacity: 0.92; }
+  100% { transform: translateY(9px); opacity: 0.92; }
+}
+@keyframes bcOneShift2 {
+  0%   { transform: translateY(0px); opacity: 0.92; }
+  55%  { transform: translateY(9px); opacity: 0.84; }
+  100% { transform: translateY(9px); opacity: 0.84; }
+}
+@keyframes bcOnePaperOut {
+  0%   { transform: translateY(0px); opacity: 0.84; }
+  55%  { transform: translateY(11px); opacity: 0; }
+  100% { transform: translateY(11px); opacity: 0; }
+}
+
+/* 6. BroCode Studio — Optical Emblem Pulse */
+.bc-anim-studio-hex {
+  transform-origin: 32px 32px;
+  animation: bcStudioPulse 2.2s ease-in-out infinite;
+}
+@keyframes bcStudioPulse {
+  0%, 100% { transform: scale(0.96); filter: drop-shadow(0 0 4px rgba(197, 160, 89, 0.35)); }
+  50%      { transform: scale(1.04); filter: drop-shadow(0 0 16px rgba(230, 201, 135, 0.9)); }
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: #090A0F; }
+::-webkit-scrollbar-thumb { background: #222532; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--app-accent); }

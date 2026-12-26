@@ -1,0 +1,51 @@
+/* BroCode Intellect Ecosystem semantic auth & surface tokens (DES-UX-001 / STD-UX-001) */
+:root {
+  color-scheme: dark;
+  accent-color: #C5A059;
+  --bg-obsidian: #141519;
+  --bg-charcoal: #1E1F24;
+  --bg-surface-elevated: #262830;
+  --border-subtle: rgba(248, 249, 250, 0.10);
+  --border-strong: rgba(248, 249, 250, 0.18);
+  --accent-gold: #C5A059;
+  --accent-gold-hover: #D6B36E;
+  --accent-gold-ink: #141519;
+  --accent-gold-glow: rgba(197, 160, 89, 0.22);
+  --text-crisp: #F8F9FA;
+  --text-muted-dark: #9CA3AF;
+  --text-subtle-dark: #6B7280;
+  --auth-hero-grad: radial-gradient(900px 540px at 14% 12%, rgba(16, 185, 129, 0.36), transparent 62%),
+    radial-gradient(760px 520px at 88% 86%, rgba(197, 160, 89, 0.44), transparent 60%),
+    linear-gradient(145deg, #102a27 0%, #162133 50%, #141519 100%);
+  --auth-orb-grad: conic-gradient(from 0deg, rgba(16, 185, 129, 0.6), rgba(197, 160, 89, 0.65), rgba(56, 189, 248, 0.5), rgba(16, 185, 129, 0.6));
+  --auth-glass-bg: rgba(255, 255, 255, 0.08);
+  --auth-glass-border: rgba(255, 255, 255, 0.16);
+  --auth-card-shadow: 0 24px 64px -20px rgba(0, 0, 0, 0.65);
+  --auth-err-bg: rgba(239, 68, 68, 0.14);
+  --auth-err-border: rgba(239, 68, 68, 0.35);
+  --auth-err-text: #FCA5A5;
+  --auth-ok-bg: rgba(16, 185, 129, 0.14);
+  --auth-ok-border: rgba(16, 185, 129, 0.35);
+  --auth-ok-text: #6EE7B7;
+  --auth-google-blue: #4285F4;
+  --auth-google-green: #34A853;
+  --auth-google-yellow: #FBBC05;
+  --auth-google-red: #EA4335;
+}
+
+/* BroCode Native Control CSS Standard (DES-UX-001) */
+[data-theme='light'] { color-scheme: light; accent-color: #A07B32; }
+* { scrollbar-color: #2E323D #141519; scrollbar-width: thin; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-track { background: #141519; }
+*::-webkit-scrollbar-thumb { background: #2E323D; border-radius: 999px; border: 2px solid #141519; }
+*::-webkit-scrollbar-thumb:hover { background: #C5A059; }
+*::-webkit-scrollbar-corner { background: #141519; }
+input[type="checkbox"], input[type="radio"] { accent-color: #C5A059; color-scheme: dark; cursor: pointer; }
+input[type="range"] { -webkit-appearance: none; appearance: none; height: 6px; padding: 0; border-radius: 999px; background: #262830; accent-color: #C5A059; cursor: pointer; }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #C5A059; border: 2px solid #141519; cursor: pointer; }
+input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #C5A059; border: 2px solid #141519; cursor: pointer; }
+input[type="file"]::file-selector-button { background: #262830; color: #F4F5F7; border: 1px solid #2E323D; border-radius: 6px; padding: 5px 10px; margin-right: 10px; font-weight: 600; cursor: pointer; }
+input[type="file"]::file-selector-button:hover { border-color: #C5A059; }
+select option { background-color: #1E1F24; color: #F4F5F7; }
+:focus:not(:focus-visible) { outline: none; }
