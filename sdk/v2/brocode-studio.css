@@ -63,6 +63,18 @@
   --bc-color-primary-glow: rgba(245, 158, 11, 0.36);
   --bc-color-primary-ink: #191003;
 }
+:root[data-bc-app="kulalend"] {
+  --bc-color-primary: #14B8A6;
+  --bc-color-primary-2: #5EEAD4;
+  --bc-color-primary-glow: rgba(20, 184, 166, 0.36);
+  --bc-color-primary-ink: #041917;
+}
+:root[data-bc-app="studio"] {
+  --bc-color-primary: #C5A059;
+  --bc-color-primary-2: #E6C987;
+  --bc-color-primary-glow: rgba(197, 160, 89, 0.36);
+  --bc-color-primary-ink: #090A0F;
+}
 
 :root[data-bc-finish="deep-matte"],
 body.deep-matte {
@@ -699,9 +711,23 @@ button:hover .bc-icon-3d,
   100% { transform: translate(10px, -13px) scale(1.08); opacity: 0; }
 }
 
+.bc-anim-kl-vault { transform-origin: 32px 32px; animation: bcKlVault 2.3s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+.bc-anim-kl-seed { transform-origin: 32px 42px; animation: bcKlSeed 2.3s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+@keyframes bcKlVault {
+  0% { transform: scale(0.92); opacity: 0.55; }
+  45% { transform: scale(1.03); opacity: 1; filter: drop-shadow(0 0 10px rgba(20, 184, 166, 0.6)); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes bcKlSeed {
+  0%, 28% { transform: translateY(10px) scale(0.75); opacity: 0; }
+  62% { transform: translateY(-2px) scale(1.1); opacity: 1; filter: drop-shadow(0 0 14px #E6C987); }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .bc-ambient-orb, .bc-anim-gaia-ring, .bc-anim-gaia-core,
   .bc-anim-one-top, .bc-anim-one-mid, .bc-anim-one-bot,
   .bc-anim-lf-inner, .bc-anim-lf-outer,
-  .bc-anim-ao-orbit, .bc-anim-fx-pulse { animation: none; }
+  .bc-anim-ao-orbit, .bc-anim-fx-pulse,
+  .bc-anim-kl-vault, .bc-anim-kl-seed { animation: none; }
 }

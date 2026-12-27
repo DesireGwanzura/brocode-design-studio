@@ -1,825 +1,947 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bc-app="studio">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BroCode Intellect — Master Ecosystem Design, Icon &amp; Motion Studio v2.1</title>
-  <link rel="stylesheet" href="./sdk/v1/brocode-ui.css" />
+  <title>BroCode Design Studio — Ecosystem UI Hub (Matte Glass v2.2)</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/brocode-studio-logo-tile.svg" />
+  <link rel="stylesheet" href="./sdk/v2/brocode-studio.css" />
+  <script defer src="./sdk/v2/brocode-studio.js" data-bc-app="studio"></script>
   <style>
-    * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; min-height: 100vh; }
-    body { overflow-x: hidden; line-height: 1.5; }
-    button { color: var(--bc-text-main); font-family: inherit; }
+    *, *::before, *::after { box-sizing: border-box; }
 
-    .st-topbar {
-      position: sticky; top: 0; z-index: 45;
-      border-bottom: 1px solid rgba(255,255,255,0.09);
-      background: rgba(9,10,15,0.88);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    }
-    .st-topbar-inner {
-      max-width: 1560px; margin: 0 auto; padding: 11px 18px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-    }
-    .st-brand { display: flex; align-items: center; gap: 11px; }
-    .st-brand-title { font-size: 0.98rem; font-weight: 800; margin: 0; line-height: 1.15; }
-    .st-brand-sub { font-size: 0.72rem; opacity: 0.68; margin: 2px 0 0; }
-    .st-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
-    .st-btn-xs { padding: 6px 10px; font-size: 0.73rem; font-weight: 600; }
-    .st-btn-sm { padding: 8px 13px; font-size: 0.79rem; font-weight: 600; }
-    .st-badge { padding: 4px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; }
-
-    .st-workspace {
-      max-width: 1560px; margin: 0 auto; padding: 18px 18px 64px;
-      display: grid; grid-template-columns: 325px 1fr; gap: 20px; align-items: start;
-    }
-    @media (max-width: 1040px) { .st-workspace { grid-template-columns: 1fr; } }
-
-    .st-inspector {
-      position: sticky; top: 72px; max-height: calc(100vh - 88px); overflow-y: auto;
-      padding: 16px; display: flex; flex-direction: column; gap: 15px;
-    }
-    @media (max-width: 1040px) { .st-inspector { position: static; max-height: none; } }
-    .st-sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px; }
-    .st-sec-lbl { font-size: 0.67rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.68; margin: 0; }
-    .st-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .st-grid-1 { display: grid; grid-template-columns: 1fr; gap: 6px; }
-
-    .st-chip {
-      text-align: left; padding: 7px 9px; border-radius: 10px;
-      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.085);
-      color: #C9CDDC; font-size: 0.73rem; font-weight: 600; cursor: pointer;
-      transition: all 0.16s ease;
-    }
-    .st-chip:hover { background: rgba(255,255,255,0.075); color: #FFF; }
-    .st-chip.active {
-      background: color-mix(in srgb, var(--bc-accent) 20%, rgba(18,20,30,0.92));
-      border-color: var(--bc-accent); color: #FFF;
-      box-shadow: 0 0 16px -6px var(--bc-glow);
-    }
-    .st-chip-sub { font-size: 0.62rem; opacity: 0.62; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    .st-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
-    .st-tab {
-      display: inline-flex; align-items: center; gap: 7px; padding: 9px 13px;
-      border-radius: var(--bc-radius-sm); background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.085); color: #D5D8E4;
-      font-size: 0.79rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease;
-    }
-    .st-tab:hover { border-color: color-mix(in srgb, var(--bc-accent) 45%, rgba(255,255,255,0.14)); color: #FFF; }
-    .st-tab.active {
-      background: color-mix(in srgb, var(--bc-accent) 18%, rgba(20,22,30,0.88));
-      border-color: var(--bc-accent); color: var(--bc-accent-2);
-      box-shadow: 0 0 22px -10px var(--bc-glow);
+    :root {
+      --bg-page: #07080D;
+      --surface-1: rgba(15, 17, 26, 0.82);
+      --surface-2: rgba(20, 23, 35, 0.72);
+      --border-soft: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-main: #F4F5F8;
+      --text-muted: #9BA3B8;
+      --text-dim: #6C7489;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+      --accent: #C5A059;
+      --accent-soft: #E6C987;
     }
 
-    .st-stage { min-width: 0; display: flex; flex-direction: column; gap: 18px; }
-    .st-row-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: var(--bc-gap-grid); }
-    .st-row-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--bc-gap-grid); }
-    .st-row-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; }
-    .st-flex-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-    .st-app-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
-    .st-app-pill {
-      display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px;
-      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.09);
-      color: #DFE2EC; font-size: 0.77rem; font-weight: 600; cursor: pointer; transition: all 0.18s ease;
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
     }
-    .st-app-pill.active {
-      border-color: var(--bc-accent);
-      background: color-mix(in srgb, var(--bc-accent) 20%, rgba(16,18,26,0.9)); color: #FFF;
-    }
-    .st-dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
-    .st-pad-well { padding: 12px 14px; }
-    .st-input-pad { width: 100%; padding: 9px 12px; font-size: 0.82rem; }
-    .st-code { margin: 8px 0 0; padding: 13px; overflow-x: auto; font-size: 0.73rem; line-height: 1.55; color: #DCE3F5; white-space: pre-wrap; word-break: break-all; }
 
-    .st-icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 11px; }
-    .st-icon-tile {
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-      padding: 15px 10px; text-align: center; cursor: pointer;
+    .studio-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
     }
-    .st-kanban { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-    .st-table { width: 100%; border-collapse: collapse; font-size: 0.79rem; }
-    .st-table th { text-align: left; padding: 10px 12px; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.62; border-bottom: 1px solid rgba(255,255,255,0.07); }
-    .st-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.05); }
 
-    .st-switch {
-      width: 44px; height: 24px; border-radius: 999px; padding: 2px; border: 0; cursor: pointer;
-      background: #33384A; transition: background 0.2s ease; display: inline-flex; align-items: center; flex-shrink: 0;
+    /* Top Matte Navigation Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 18px;
+      border-radius: 18px;
+      background: rgba(13, 15, 23, 0.84);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1px solid var(--border-soft);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 18px 42px -18px rgba(0, 0, 0, 0.75);
+      flex-wrap: wrap;
     }
-    .st-switch.on { background: var(--bc-accent); }
-    .st-switch-knob {
-      width: 20px; height: 20px; border-radius: 999px; background: #FFF;
-      transition: transform 0.2s ease; transform: translateX(0);
-    }
-    .st-switch.on .st-switch-knob { transform: translateX(20px); }
 
-    .st-toast {
-      position: fixed; right: 20px; bottom: 20px; z-index: 95;
-      padding: 10px 16px; border-radius: 999px; font-size: 0.79rem; font-weight: 600;
-      background: rgba(14,16,24,0.96); border: 1px solid var(--bc-accent); color: #FFF;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.7), 0 0 24px -8px var(--bc-glow);
-      opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.22s ease;
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
     }
-    .st-toast.show { opacity: 1; transform: translateY(0); }
 
-    .st-check-grid { display: flex; flex-wrap: wrap; gap: 7px; }
-    .st-check-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px;
-      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.14);
-      color: #D8DCE8; font-size: 0.74rem; font-weight: 600; cursor: pointer; user-select: none;
+    .brand-tile {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: rgba(197, 160, 89, 0.12);
+      border: 1px solid rgba(230, 201, 135, 0.32);
+      overflow: hidden;
+      flex-shrink: 0;
     }
-    .st-check-pill.on { border-color: var(--bc-accent); background: color-mix(in srgb, var(--bc-accent) 18%, rgba(16,18,26,0.9)); color: #FFF; }
+
+    .brand-tile img {
+      width: 32px;
+      height: 32px;
+      display: block;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      margin-top: 2px;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(197, 160, 89, 0.14);
+      color: #E6C987;
+      border: 1px solid rgba(230, 201, 135, 0.3);
+    }
+
+    /* Main View Tabs */
+    .tab-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border-soft);
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .tab-btn.active {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(230, 201, 135, 0.34);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      appearance: none;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+      color: #FFFFFF;
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .ctrl-btn.active {
+      color: #FFFFFF;
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 18%, rgba(15, 17, 26, 0.85));
+    }
+
+    /* Section Panels */
+    .view-panel { display: none; flex-direction: column; gap: 16px; }
+    .view-panel.active { display: flex; }
+
+    /* 6-App Ecosystem Branch Dock */
+    .app-dock {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 1120px) {
+      .app-dock { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .app-dock { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .app-chip {
+      position: relative;
+      appearance: none;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 13px;
+      border-radius: 15px;
+      background: rgba(15, 17, 26, 0.78);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+      overflow: hidden;
+    }
+
+    .app-chip:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      background: rgba(22, 25, 38, 0.86);
+    }
+
+    .app-chip.active {
+      border-color: var(--chip-accent, #C5A059);
+      background: color-mix(in srgb, var(--chip-accent, #C5A059) 14%, rgba(15, 17, 26, 0.9));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 14px 32px -16px color-mix(in srgb, var(--chip-accent, #C5A059) 65%, transparent);
+    }
+
+    .app-chip-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: color-mix(in srgb, var(--chip-accent, #C5A059) 14%, rgba(255, 255, 255, 0.03));
+      border: 1px solid color-mix(in srgb, var(--chip-accent, #C5A059) 34%, transparent);
+    }
+
+    .app-chip-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .app-chip-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .app-chip-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Interactive Stage Card */
+    .stage-card {
+      border-radius: 20px;
+      background: rgba(13, 15, 23, 0.86);
+      border: 1px solid var(--border-soft);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 24px 60px -22px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.02);
+      flex-wrap: wrap;
+    }
+
+    .stage-app-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .stage-app-title {
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stage-app-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .stage-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .viewport-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border-soft);
+    }
+
+    .vp-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .vp-btn.active {
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+    }
+
+    .stage-viewport {
+      background: #06070B;
+      padding: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      min-height: 760px;
+    }
+
+    .stage-frame-wrap {
+      width: 100%;
+      height: 760px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #08090F;
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 24px 64px -20px rgba(0, 0, 0, 0.9);
+    }
+
+    .stage-frame-wrap.vp-tablet { width: 820px; max-width: 100%; }
+    .stage-frame-wrap.vp-mobile { width: 412px; max-width: 100%; }
+
+    .stage-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #08090F;
+    }
+
+    /* Logos & Boot Loaders Showcase */
+    .section-card {
+      border-radius: 18px;
+      padding: 20px;
+      background: rgba(15, 17, 26, 0.82);
+      border: 1px solid var(--border-soft);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .section-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 12px;
+    }
+
+    .logo-card {
+      padding: 16px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .logo-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .logo-preview-pair {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-tile-lg {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: color-mix(in srgb, var(--card-accent, #C5A059) 14%, rgba(10, 12, 18, 0.9));
+      border: 1px solid color-mix(in srgb, var(--card-accent, #C5A059) 38%, transparent);
+    }
+
+    .logo-tile-lg img {
+      width: 28px;
+      height: 28px;
+      display: block;
+    }
+
+    .favicon-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-soft);
+      font-size: 10.5px;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+    }
+
+    .favicon-pill img {
+      width: 14px;
+      height: 14px;
+      display: block;
+    }
+
+    .logo-card-name {
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .logo-card-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .boot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .boot-card {
+      padding: 18px 14px;
+      border-radius: 15px;
+      background: rgba(9, 11, 18, 0.88);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+    }
+
+    /* SDK v2.2 Visual Kit Grid */
+    .kit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .kit-grid { grid-template-columns: 1fr; }
+    }
+
+    .kit-card {
+      padding: 18px;
+      border-radius: 16px;
+      background: rgba(15, 17, 26, 0.82);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .kit-card-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .rings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 0;
+    }
+
+    .ring-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+    }
   </style>
 </head>
-<body class="bc-theme-root"
-      data-bc-surface="velvet"
-      data-bc-icon="3d-outline-signature"
-      data-bc-logo="emblem-badge"
-      data-bc-element="matte-float"
-      data-bc-button="matte-tactile"
-      data-bc-motion="spring"
-      data-bc-layout="editorial-showcase"
-      data-bc-finish="satin"
-      data-bc-glow="on"
-      data-bc-orbs="on"
-      data-bc-idle="false">
-  <div class="bc-backdrop"></div>
-  <div class="bc-orb bc-orb-1"></div>
-  <div class="bc-orb bc-orb-2"></div>
-  <div class="bc-pattern"></div>
-
-  <header class="st-topbar">
-    <div class="st-topbar-inner">
-      <div class="st-brand">
-        <div id="brandLogoSlot"></div>
+<body>
+  <div class="studio-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <a class="brand-lockup" href="#ecosystem">
+        <span class="brand-tile">
+          <img src="./assets/brocode-studio-logo-tile.svg" alt="BroCode Design Studio" />
+        </span>
         <div>
-          <h1 class="st-brand-title">BroCode Intellect &mdash; Master Design Studio <span class="bc-accent-text">v2.1</span></h1>
-          <p id="activeRecipeSummary" class="st-brand-sub">Owner Only (0 AI Credits) &middot; Original Matte Velvet &middot; 3D-Outline Signature</p>
+          <div class="brand-name">
+            BroCode Design Studio
+            <span class="pill-badge">Matte Glass v2.2</span>
+          </div>
+          <div class="brand-sub">6 Live Branch UIs · 7 Unified Canonical App Icons</div>
         </div>
-      </div>
+      </a>
 
-      <div class="st-actions">
-        <span id="rolloutScopePill" class="bc-pill st-badge">Owner Only</span>
-        <button id="btnFinishToggle" type="button" class="st-chip st-btn-xs">Finish: Satin Glass</button>
-        <button id="btnGlowToggle" type="button" class="st-chip active st-btn-xs">Glow: ON</button>
-        <button id="btnOrbsToggle" type="button" class="st-chip active st-btn-xs">Orbs: ON</button>
-        <button id="btnIdleToggle" type="button" class="st-chip st-btn-xs">Idle: OFF</button>
-        <button id="btnSurprise" type="button" class="bc-btn-ghost st-btn-xs">Surprise Mix</button>
-        <button id="btnPublishLiveTop" type="button" class="bc-btn-primary st-btn-xs">Publish Live (0 Credits)</button>
-      </div>
-    </div>
-  </header>
-
-  <div class="st-workspace">
-    <!-- LEFT STICKY INSPECTOR -->
-    <aside class="bc-card st-inspector">
-      <div>
-        <div class="st-sec-head"><h2 class="st-sec-lbl">Quick Studio Recipes (12)</h2></div>
-        <div id="recipesList" class="st-grid-2"></div>
-      </div>
-
-      <div>
-        <div class="st-sec-head">
-          <h2 class="st-sec-lbl">1. Surface World (11)</h2>
-          <span id="tagSurface" class="bc-mono bc-accent-text" style="font-size:0.68rem;">velvet</span>
-        </div>
-        <div id="surfaceControls" class="st-grid-2"></div>
-      </div>
-
-      <div>
-        <div class="st-sec-head">
-          <h2 class="st-sec-lbl">2. Icon Style Pack (10)</h2>
-          <span id="tagIcon" class="bc-mono bc-accent-text" style="font-size:0.68rem;">3d-outline-signature</span>
-        </div>
-        <div id="iconControls" class="st-grid-2"></div>
-      </div>
-
-      <div>
-        <div class="st-sec-head">
-          <h2 class="st-sec-lbl">3. App Logo Style (5)</h2>
-          <span id="tagLogo" class="bc-mono bc-accent-text" style="font-size:0.68rem;">emblem-badge</span>
-        </div>
-        <div id="logoControls" class="st-grid-2"></div>
-      </div>
-
-      <div>
-        <div class="st-sec-head">
-          <h2 class="st-sec-lbl">4. Ecosystem Layout Combo (5)</h2>
-          <span id="tagLayout" class="bc-mono bc-accent-text" style="font-size:0.68rem;">ecosystem-signature</span>
-        </div>
-        <div id="layoutControls" class="st-grid-1"></div>
-      </div>
-
-      <div>
-        <div class="st-sec-head">
-          <h2 class="st-sec-lbl">5. Element / Card Look (6)</h2>
-          <span id="tagElement" class="bc-mono bc-accent-text" style="font-size:0.68rem;">matte-float</span>
-        </div>
-        <div id="elementControls" class="st-grid-1"></div>
-      </div>
-
-      <div>
-        <div class="st-sec-head">
-          <h2 class="st-sec-lbl">6. Button Style (6)</h2>
-          <span id="tagButton" class="bc-mono bc-accent-text" style="font-size:0.68rem;">matte-tactile</span>
-        </div>
-        <div id="buttonControls" class="st-grid-2"></div>
-      </div>
-
-      <div>
-        <div class="st-sec-head">
-          <h2 class="st-sec-lbl">7. Animation Engine (5)</h2>
-          <span id="tagMotion" class="bc-mono bc-accent-text" style="font-size:0.68rem;">spring</span>
-        </div>
-        <div id="motionControls" class="st-grid-2"></div>
-      </div>
-
-      <div>
-        <div class="st-sec-head"><h2 class="st-sec-lbl">8. Active App Palette (6)</h2></div>
-        <div id="appControls" class="st-grid-2"></div>
-      </div>
-    </aside>
-
-    <!-- RIGHT LIVE STUDIO STAGE -->
-    <main class="st-stage">
-      <nav class="st-tabs" aria-label="Studio workspace tabs">
-        <button type="button" class="st-tab active" data-tab="ecosystem"><bc-icon name="brandCube" size="16" box="26"></bc-icon> Interactive Ecosystem (6 Apps)</button>
-        <button type="button" class="st-tab" data-tab="matrix"><bc-icon name="grid" size="16" box="26"></bc-icon> All 6 Apps Live Matrix</button>
-        <button type="button" class="st-tab" data-tab="icons"><bc-icon name="spark" size="16" box="26"></bc-icon> Icon &amp; Live Emoji Lab (42 &times; 10)</button>
-        <button type="button" class="st-tab" data-tab="rollout"><bc-icon name="shield" size="16" box="26"></bc-icon> Owner Rollout, Tiers &amp; Per-App Layouts</button>
-        <button type="button" class="st-tab" data-tab="elements"><bc-icon name="sliders" size="16" box="26"></bc-icon> Elements &amp; Buttons</button>
+      <nav class="tab-bar" aria-label="Studio views">
+        <button class="tab-btn active" type="button" data-tab="ecosystem">Interactive Ecosystem (6)</button>
+        <button class="tab-btn" type="button" data-tab="logos">Logos &amp; Boot Loaders</button>
+        <button class="tab-btn" type="button" data-tab="kit">SDK v2.2 Visual Kit</button>
       </nav>
 
-      <div id="stageContent"></div>
-    </main>
+      <div class="topbar-controls">
+        <button id="toggleFinishBtn" class="ctrl-btn" type="button">Finish: Matte</button>
+        <button id="toggleGlowBtn" class="ctrl-btn" type="button">Glow: On</button>
+      </div>
+    </header>
+
+    <!-- TAB 1: Interactive 6-Branch Ecosystem -->
+    <section id="panel-ecosystem" class="view-panel active">
+      <div id="appDock" class="app-dock" role="tablist" aria-label="BroCode Ecosystem Branches"></div>
+
+      <div class="stage-card">
+        <div class="stage-header">
+          <div class="stage-app-info">
+            <div id="stageIcon" class="app-chip-icon"></div>
+            <div>
+              <div class="stage-app-title">
+                <span id="stageTitle">ONE Workspace</span>
+                <span id="stageBranchBadge" class="pill-badge">branch: one</span>
+              </div>
+              <div id="stageDesc" class="stage-app-desc">14-page Business OS workspace · Matte Glass v2</div>
+            </div>
+          </div>
+
+          <div class="stage-actions">
+            <div class="viewport-group" role="group" aria-label="Viewport size">
+              <button class="vp-btn active" type="button" data-vp="desktop">Desktop</button>
+              <button class="vp-btn" type="button" data-vp="tablet">Tablet</button>
+              <button class="vp-btn" type="button" data-vp="mobile">Mobile</button>
+            </div>
+            <button id="reloadFrameBtn" class="ctrl-btn" type="button">Reload</button>
+            <a id="openFullBtn" class="ctrl-btn" href="./one/index.html" target="_blank" rel="noopener">Open Full Screen ↗</a>
+          </div>
+        </div>
+
+        <div class="stage-viewport">
+          <div id="stageFrameWrap" class="stage-frame-wrap">
+            <iframe id="stageFrame" class="stage-frame" src="./one/index.html" title="BroCode Ecosystem Branch Preview"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Unified Logos, Favicons & Boot Loaders -->
+    <section id="panel-logos" class="view-panel">
+      <div class="section-card">
+        <div class="section-head">
+          <h2 class="section-title">Canonical App Icons &amp; Favicons (Synced Everywhere)</h2>
+          <span class="section-note">assets/icons/*.svg · sdk/v2/brocode-studio.js</span>
+        </div>
+        <div id="logoGrid" class="icon-grid"></div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-head">
+          <h2 class="section-title">Branded Matte Glass Boot Loaders</h2>
+          <span class="section-note">data-bc-boot="&lt;app&gt;"</span>
+        </div>
+        <div class="boot-grid">
+          <div class="boot-card" data-bc-boot="one"></div>
+          <div class="boot-card" data-bc-boot="gaia"></div>
+          <div class="boot-card" data-bc-boot="leadforge"></div>
+          <div class="boot-card" data-bc-boot="applyos"></div>
+          <div class="boot-card" data-bc-boot="fx-engine"></div>
+          <div class="boot-card" data-bc-boot="kulalend"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SDK v2.2 Visual Kit -->
+    <section id="panel-kit" class="view-panel">
+      <div class="kit-grid">
+        <div class="kit-card">
+          <div class="kit-card-title">
+            <span>Ecosystem Pipeline &amp; Telemetry Curve</span>
+            <span class="pill-badge">&lt;bc-area-chart&gt;</span>
+          </div>
+          <bc-area-chart
+            series="[28, 39, 46, 58, 69, 82, 94]"
+            secondary="[22, 30, 35, 44, 52, 65, 76]"
+            labels='["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]'
+            color="#8B5CF6"
+            height="175"
+          ></bc-area-chart>
+        </div>
+
+        <div class="kit-card">
+          <div class="kit-card-title">
+            <span>ApplyOS HCE 5-Priority Weights Radar</span>
+            <span class="pill-badge">&lt;bc-hce-radar&gt;</span>
+          </div>
+          <bc-hce-radar
+            weights='{"role":5,"experience":4,"skills":5,"education":3,"location":4}'
+            color="#38BDF8"
+          ></bc-hce-radar>
+        </div>
+
+        <div class="kit-card">
+          <div class="kit-card-title">
+            <span>Fit, Lead &amp; Vault Health Score Rings</span>
+            <span class="pill-badge">&lt;bc-score-ring&gt;</span>
+          </div>
+          <div class="rings-row">
+            <div class="ring-item">
+              <bc-score-ring value="96" suffix="%" size="58" color="#10B981"></bc-score-ring>
+              <span>GAIA Uptime</span>
+            </div>
+            <div class="ring-item">
+              <bc-score-ring value="91" suffix="%" size="58" color="#8B5CF6"></bc-score-ring>
+              <span>ONE Ops</span>
+            </div>
+            <div class="ring-item">
+              <bc-score-ring value="88" suffix="%" size="58" color="#38BDF8"></bc-score-ring>
+              <span>HCE Match</span>
+            </div>
+            <div class="ring-item">
+              <bc-score-ring value="94" suffix="%" size="58" color="#14B8A6"></bc-score-ring>
+              <span>KulaLend NCR</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="kit-card">
+          <div class="kit-card-title">
+            <span>FX Engine 12-Gate Safety &amp; LeadForge Funnel</span>
+            <span class="pill-badge">&lt;bc-gate-gauge&gt; &amp; &lt;bc-funnel&gt;</span>
+          </div>
+          <div style="display:grid;grid-template-columns:140px 1fr;gap:14px;align-items:center;">
+            <bc-gate-gauge passed="12" total="12"></bc-gate-gauge>
+            <bc-funnel stages='[{"label":"Inbound Leads","count":420,"pct":100,"color":"#5B8CFF"},{"label":"Qualified","count":265,"pct":63,"color":"#8B5CF6"},{"label":"Proposal Sent","count":148,"pct":35,"color":"#14B8A6"},{"label":"Closed Won","count":74,"pct":18,"color":"#10B981"}]'></bc-funnel>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
 
-  <div id="toast" class="st-toast"></div>
-
-  <script src="./sdk/v1/brocode-ui.js"></script>
   <script>
     (function () {
-      'use strict';
-
-      const GAIA_API = 'https://brocode-gaia.pages.dev';
-
-      const SURFACES = [
-        { id: 'velvet',    name: 'Matte Velvet ★',  font: 'Plus Jakarta Sans' },
-        { id: 'anodized',  name: 'Anodized Matte',  font: 'Manrope' },
-        { id: 'smoked',    name: 'Smoked Slate',    font: 'Plus Jakarta Sans' },
-        { id: 'bento',     name: 'Frosted Bento',   font: 'Outfit' },
-        { id: 'editorial', name: 'Editorial Lux',   font: 'Instrument Serif' },
-        { id: 'swiss',     name: 'Swiss Terminal',  font: 'Space Grotesk' },
-        { id: 'carbon',    name: 'Obsidian Carbon', font: 'Sora + Fira Code' },
-        { id: 'cartoon',   name: 'Cartoon Pop',     font: 'Fredoka + Nunito' },
-        { id: 'clay',      name: 'Soft 3D Clay',    font: 'Outfit' },
-        { id: 'retro',     name: 'Retro Arcade',    font: 'Silkscreen' },
-        { id: 'sketch',    name: 'Blueprint Sketch',font: 'Space Grotesk' }
+      var BRANCH_APPS = [
+        {
+          id: 'one',
+          name: 'ONE Workspace',
+          subtitle: '14 pages · Business OS',
+          desc: '14-page Business OS control plane, Drive Docs provisioning, billing & owner console.',
+          accent: '#8B5CF6',
+          path: './one/index.html',
+          iconPath: './assets/icons/one.svg',
+          branch: 'one'
+        },
+        {
+          id: 'gaia',
+          name: 'GAIA Engine',
+          subtitle: '16 screens · Telemetry',
+          desc: '16-screen observability, incident intelligence, journey graphs & real-time telemetry hub.',
+          accent: '#10B981',
+          path: './gaia/index.html',
+          iconPath: './assets/icons/gaia.svg',
+          branch: 'gaia'
+        },
+        {
+          id: 'leadforge',
+          name: 'LeadForge CRM',
+          subtitle: '12 views · Growth CRM',
+          desc: '12-view revenue CRM, duplicate guard, email sequences & ONE ecosystem handoff.',
+          accent: '#5B8CFF',
+          path: './leadforge/index.html',
+          iconPath: './assets/icons/leadforge.svg',
+          branch: 'leadforge'
+        },
+        {
+          id: 'applyos',
+          name: 'ApplyOS + HCE',
+          subtitle: '10 views · Hiring Engine',
+          desc: '10-view Candidate & Recruiter platform with 5-Priority-Weights HCE matching.',
+          accent: '#38BDF8',
+          path: './applyos/index.html',
+          iconPath: './assets/icons/applyos.svg',
+          branch: 'applyos'
+        },
+        {
+          id: 'fx-engine',
+          name: 'FX Engine',
+          subtitle: '6 decks · Quant & Risk',
+          desc: '6-deck institutional trading terminal, 12-Gate safety lock & Monte Carlo risk curves.',
+          accent: '#F59E0B',
+          path: './fx-engine/index.html',
+          iconPath: './assets/icons/fx-engine.svg',
+          branch: 'fx-engine'
+        },
+        {
+          id: 'kulalend',
+          name: 'KulaLend OS',
+          subtitle: '9 views · Capital Vault',
+          desc: '9-view NCA-compliant lending OS, double-entry capital ledger & FICA/POP verification.',
+          accent: '#14B8A6',
+          path: './kulalend/index.html',
+          iconPath: './assets/icons/kulalend.svg',
+          branch: 'kulalend'
+        }
       ];
 
-      const ICON_PACKS = [
-        { id: '3d-outline-signature', name: '3D-Outline v1 ★', anim: 'Proto-1 Matte Glow' },
-        { id: 'live-emoji',           name: 'Live Emojis ★',   anim: 'Pop · Hover · Burst' },
-        { id: 'glass-prism',          name: 'Glass Prism',     anim: 'Translucent Specular' },
-        { id: 'monoline-gold',        name: 'Monoline Gold',   anim: 'Brushed Gold Hairline' },
-        { id: '3d-outline',           name: '3D-Outline Pro',  anim: 'Magnetic Lift' },
-        { id: 'cartoon',              name: 'Cartoon Anim',    anim: 'Squash & Wiggle' },
-        { id: 'clay',                 name: 'Clay 3D Plush',   anim: 'Jelly Bounce' },
-        { id: 'neon',                 name: 'Neon Duotone',    anim: 'Energy Pulse' },
-        { id: 'minimal',              name: 'Minimal Line',    anim: 'Stroke Draw' },
-        { id: 'pixel',                name: '8-Bit Pixel',     anim: 'Arcade Hop' }
-      ];
-
-      const LOGO_STYLES = [
-        { id: 'emblem-badge',    name: 'Emblem Badge ★' },
-        { id: 'glass-medallion', name: 'Glass Medallion' },
-        { id: 'split-monogram',  name: 'Split Monogram' },
-        { id: 'neon-circuit',    name: 'Neon Circuit' },
-        { id: 'live-totem',      name: 'Live Emoji Totem' }
-      ];
-
-      const ELEMENTS = [
-        { id: 'matte-float',  name: 'Soft Matte Floating ★', desc: 'Ambient halo + elevation' },
-        { id: 'comic-offset', name: 'Comic Hard-Offset',     desc: 'Ink border + solid shadow' },
-        { id: 'clay-plush',   name: 'Pillowy 3D Clay',       desc: 'Dual inner specular light' },
-        { id: 'bento-wells',  name: 'Bento Recessed Wells',  desc: 'Inset modular trays' },
-        { id: 'beveled-hw',   name: 'Beveled Hardware',      desc: 'Metallic industrial rims' },
-        { id: 'pill-island',  name: 'Floating Pill Islands', desc: 'Ultra-rounded capsules' }
-      ];
-
-      const BUTTONS = [
-        { id: 'matte-tactile', name: 'Matte Tactile ★' },
-        { id: 'comic-hard',    name: 'Comic Offset' },
-        { id: 'pill-capsule',  name: 'Pill Capsule' },
-        { id: 'neon-outline',  name: 'Neon Wireframe' },
-        { id: 'beveled-metal', name: 'Beveled Metal' },
-        { id: 'glass-soft',    name: 'Soft Glass' }
-      ];
-
-      const MOTIONS = [
-        { id: 'spring', name: 'Smooth Spring ★' },
-        { id: 'bouncy', name: 'Cartoon Bounce' },
-        { id: 'float',  name: 'Magnetic Float' },
-        { id: 'arcade', name: 'Snappy Arcade' },
-        { id: 'calm',   name: 'Calm Minimal' }
-      ];
-
-      const PER_APP_LAYOUT_OPTIONS = [
-        { id: 'ops-rail-split',     label: 'Ops Rail Split (Left Nav + Wide Stage)' },
-        { id: 'telemetry-cockpit',  label: 'Telemetry Cockpit (Long Right Heartbeat Rail)' },
-        { id: 'kanban-wide',        label: 'Kanban Ultra-Wide (Horizontal Pipeline)' },
-        { id: 'dual-pane-match',    label: 'Dual-Pane Match (Sticky Left Tuner + Cards)' },
-        { id: 'quant-terminal',     label: 'Quant Terminal (Hero Chart + Long 12-Gate Rail)' },
-        { id: 'editorial-showcase', label: 'Editorial Showcase (Split Hero + Calculator)' },
-        { id: 'command-rail',       label: 'Command Side Rail (Pinned Utility Rail)' },
-        { id: 'focus-zen',          label: 'Focus Zen (Centered Editorial Stage)' }
-      ];
-
-      const RECIPES = [
-        { preset_name: 'Original Matte Velvet ★', surface: 'velvet',    icon_pack: '3d-outline-signature', logo_style: 'emblem-badge',    element_skin: 'matte-float',  button_style: 'matte-tactile', motion: 'spring', layout_combo: 'ecosystem-signature', finish: 'satin',      glow: 'on', orbs: 'on',  idle_motion: false },
-        { preset_name: 'Live Emoji Executive ★',  surface: 'smoked',    icon_pack: 'live-emoji',           logo_style: 'live-totem',      element_skin: 'matte-float',  button_style: 'glass-soft',    motion: 'bouncy', layout_combo: 'ecosystem-signature', finish: 'satin',      glow: 'on', orbs: 'on',  idle_motion: true  },
-        { preset_name: 'BroCode Gold Prism',      surface: 'velvet',    icon_pack: 'glass-prism',          logo_style: 'glass-medallion', element_skin: 'pill-island',  button_style: 'pill-capsule',  motion: 'float',  layout_combo: 'executive-bento',     finish: 'satin',      glow: 'on', orbs: 'on',  idle_motion: false },
-        { preset_name: 'Deep Anodized Pro',       surface: 'anodized',  icon_pack: 'monoline-gold',        logo_style: 'split-monogram',  element_skin: 'beveled-hw',   button_style: 'beveled-metal', motion: 'calm',   layout_combo: 'command-rail',        finish: 'deep-matte', glow: 'on', orbs: 'off', idle_motion: false },
-        { preset_name: 'Smoked Frosted Slate',    surface: 'smoked',    icon_pack: '3d-outline',           logo_style: 'glass-medallion', element_skin: 'matte-float',  button_style: 'glass-soft',    motion: 'float',  layout_combo: 'ecosystem-signature', finish: 'satin',      glow: 'on', orbs: 'on',  idle_motion: false },
-        { preset_name: 'Frosted Bento',           surface: 'bento',     icon_pack: '3d-outline',           logo_style: 'emblem-badge',    element_skin: 'pill-island',  button_style: 'pill-capsule',  motion: 'spring', layout_combo: 'executive-bento',     finish: 'satin',      glow: 'on', orbs: 'on',  idle_motion: true  },
-        { preset_name: 'Editorial Atelier',       surface: 'editorial', icon_pack: 'minimal',              logo_style: 'split-monogram',  element_skin: 'matte-float',  button_style: 'matte-tactile', motion: 'float',  layout_combo: 'focus-zen',           finish: 'satin',      glow: 'on', orbs: 'on',  idle_motion: false },
-        { preset_name: 'Swiss Precision',         surface: 'swiss',     icon_pack: 'minimal',              logo_style: 'emblem-badge',    element_skin: 'bento-wells',  button_style: 'beveled-metal', motion: 'calm',   layout_combo: 'dense-warroom',       finish: 'deep-matte', glow: 'on', orbs: 'off', idle_motion: false },
-        { preset_name: 'Obsidian Carbon',         surface: 'carbon',    icon_pack: 'neon',                 logo_style: 'neon-circuit',    element_skin: 'beveled-hw',   button_style: 'neon-outline',  motion: 'spring', layout_combo: 'dense-warroom',       finish: 'deep-matte', glow: 'on', orbs: 'on',  idle_motion: false },
-        { preset_name: 'Saturday Cartoon',        surface: 'cartoon',   icon_pack: 'cartoon',              logo_style: 'live-totem',      element_skin: 'comic-offset', button_style: 'comic-hard',    motion: 'bouncy', layout_combo: 'executive-bento',     finish: 'satin',      glow: 'on', orbs: 'off', idle_motion: true  },
-        { preset_name: 'Soft 3D Clay',            surface: 'clay',      icon_pack: 'clay',                 logo_style: 'glass-medallion', element_skin: 'clay-plush',   button_style: 'pill-capsule',  motion: 'bouncy', layout_combo: 'ecosystem-signature', finish: 'satin',      glow: 'on', orbs: 'on',  idle_motion: true  },
-        { preset_name: 'Retro Arcade',            surface: 'retro',     icon_pack: 'pixel',                logo_style: 'neon-circuit',    element_skin: 'comic-offset', button_style: 'neon-outline',  motion: 'arcade', layout_combo: 'dense-warroom',       finish: 'deep-matte', glow: 'on', orbs: 'off', idle_motion: true  }
-      ];
-
-      const ALL_TIERS = ['starter', 'growth', 'enterprise', 'internal'];
-
-      let style = Object.assign({}, window.BroCodeUI.DEFAULT_ECOSYSTEM_STYLE);
-      let rollout = {
-        apply_to_everyone: false,
-        client_rollout_enabled: false,
-        allowed_client_tiers: ['enterprise', 'internal'],
-        allowed_client_packs: ['3d-outline-signature', '3d-outline', 'minimal', 'monoline-gold'],
-        allowed_client_presets: ['Original Matte Velvet ★', 'Deep Anodized Pro', 'Swiss Precision'],
-        allowed_client_orgs: ['brocode-intellect']
-      };
-
-      const appDemoState = {
-        studioBudget: 45000,
-        onePartition: 'bus001',
-        gaiaApprovals: { adv1: false, adv2: false },
-        deals: [
-          { id: 1, title: 'Apex Logistics Multi-Branch', value: 68000, stage: 0, tag: 'SaaS Core' },
-          { id: 2, title: 'Pretoria Dental Triage',      value: 38000, stage: 1, tag: 'Medical' },
-          { id: 3, title: 'Kudu Hospitality Portal',     value: 52000, stage: 2, tag: 'Hospitality' },
-          { id: 4, title: 'Fintech Claude Triage API',   value: 29500, stage: 3, tag: 'Claude AI' }
-        ],
-        stages: ['Inbound', 'Discovery', 'Proposal', 'Won'],
-        applyMode: 'recruiter',
-        weights: { skills: 35, exp: 25, domain: 20, location: 10, velocity: 10 },
-        iconCategory: 'All',
-        publishStatus: 'Ready (0 AI Credits · Owner Session)'
-      };
-
-      const STORAGE_STYLE = 'bc_studio_v21_active_style';
-      const STORAGE_ROLLOUT = 'bc_studio_v21_rollout';
-      let activeApp = 'gaia';
-      let activeTab = 'ecosystem';
-
-      try {
-        const s = JSON.parse(localStorage.getItem(STORAGE_STYLE) || 'null');
-        if (s && s.surface) style = Object.assign({}, style, s);
-        const r = JSON.parse(localStorage.getItem(STORAGE_ROLLOUT) || 'null');
-        if (r && typeof r.apply_to_everyone === 'boolean') rollout = Object.assign({}, rollout, r);
-      } catch (_) {}
-
-      function showToast(msg) {
-        const el = document.getElementById('toast');
-        el.textContent = msg;
-        el.classList.add('show');
-        clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => el.classList.remove('show'), 2400);
-      }
-
-      function getPublishPayload() {
+      var ALL_LOGOS = [
+        {
+          id: 'studio',
+          name: 'BroCode Studio',
+          role: 'Design System Hub',
+          accent: '#C5A059',
+          iconPath: './assets/brocode-studio-logo-tile.svg',
+          faviconLabel: 'brocode-studio-logo-tile.svg'
+        }
+      ].concat(BRANCH_APPS.map(function (a) {
         return {
-          preset_name: style.preset_name || 'Custom Mix',
-          surface: style.surface,
-          icon_pack: style.icon_pack,
-          logo_style: style.logo_style || 'emblem-badge',
-          element_skin: style.element_skin,
-          button_style: style.button_style,
-          motion: style.motion,
-          layout_combo: style.layout_combo || 'ecosystem-signature',
-          finish: style.finish,
-          glow: style.glow,
-          orbs: style.orbs,
-          idle_motion: !!style.idle_motion,
-          app_layouts: style.app_layouts || window.BroCodeUI.LAYOUT_COMBOS['ecosystem-signature'].apps,
-          apply_to_everyone: !!rollout.apply_to_everyone,
-          client_rollout_enabled: !!rollout.client_rollout_enabled,
-          allowed_client_tiers: rollout.allowed_client_tiers,
-          allowed_client_packs: rollout.allowed_client_packs,
-          allowed_client_presets: rollout.allowed_client_presets,
-          allowed_client_orgs: rollout.allowed_client_orgs
+          id: a.id,
+          name: a.name,
+          role: a.subtitle,
+          accent: a.accent,
+          iconPath: a.iconPath,
+          faviconLabel: 'assets/icons/' + a.id + '.svg'
         };
-      }
+      }));
 
-      async function loadLiveFromGaia() {
-        try {
-          const res = await fetch(GAIA_API + '/api/v1/design-studio/config', { credentials: 'include' });
-          if (!res.ok) return;
-          const data = await res.json();
-          if (data && data.config) {
-            const c = data.config;
-            style = Object.assign({}, style, {
-              preset_name: c.preset_name, surface: c.surface, icon_pack: c.icon_pack,
-              logo_style: c.logo_style, element_skin: c.element_skin, button_style: c.button_style,
-              motion: c.motion, layout_combo: c.layout_combo, finish: c.finish,
-              glow: c.glow, orbs: c.orbs, idle_motion: c.idle_motion, app_layouts: c.app_layouts || style.app_layouts
-            });
-            rollout = {
-              apply_to_everyone: !!c.apply_to_everyone,
-              client_rollout_enabled: !!c.client_rollout_enabled,
-              allowed_client_tiers: c.allowed_client_tiers || rollout.allowed_client_tiers,
-              allowed_client_packs: c.allowed_client_packs || rollout.allowed_client_packs,
-              allowed_client_presets: c.allowed_client_presets || rollout.allowed_client_presets,
-              allowed_client_orgs: c.allowed_client_orgs || rollout.allowed_client_orgs
-            };
-            appDemoState.publishStatus = 'Synced with Supabase ecosystem-core (' + new Date(c.updated_at).toLocaleTimeString() + ')';
-            renderAll();
-          }
-        } catch (_) {}
-      }
+      var activeAppId = 'one';
+      var dockEl = document.getElementById('appDock');
+      var stageIcon = document.getElementById('stageIcon');
+      var stageTitle = document.getElementById('stageTitle');
+      var stageBranchBadge = document.getElementById('stageBranchBadge');
+      var stageDesc = document.getElementById('stageDesc');
+      var stageFrame = document.getElementById('stageFrame');
+      var stageFrameWrap = document.getElementById('stageFrameWrap');
+      var openFullBtn = document.getElementById('openFullBtn');
+      var reloadFrameBtn = document.getElementById('reloadFrameBtn');
 
-      async function publishLiveToEcosystem() {
-        appDemoState.publishStatus = 'Publishing to Supabase ecosystem-core...';
-        renderAll();
-        try {
-          const res = await fetch(GAIA_API + '/api/v1/design-studio/config', {
-            method: 'PUT',
-            credentials: 'include',
-            headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'kasi' },
-            body: JSON.stringify(getPublishPayload())
+      function renderDock() {
+        dockEl.innerHTML = BRANCH_APPS.map(function (app) {
+          var isActive = app.id === activeAppId;
+          return (
+            '<button class="app-chip' + (isActive ? ' active' : '') + '" type="button" role="tab" aria-selected="' + isActive + '" data-app="' + app.id + '" style="--chip-accent:' + app.accent + '">' +
+              '<span class="app-chip-icon"><img src="' + app.iconPath + '" alt="" width="22" height="22" /></span>' +
+              '<span class="app-chip-meta">' +
+                '<div class="app-chip-title">' + app.name + '</div>' +
+                '<div class="app-chip-sub">' + app.subtitle + '</div>' +
+              '</span>' +
+            '</button>'
+          );
+        }).join('');
+
+        var chips = dockEl.querySelectorAll('.app-chip');
+        for (var i = 0; i < chips.length; i++) {
+          chips[i].addEventListener('click', function () {
+            selectApp(this.getAttribute('data-app'));
           });
-          if (res.status === 401 || res.status === 403) {
-            appDemoState.publishStatus = 'Owner sign-in required on GAIA first — click "Sign in to GAIA as Owner" below.';
-            showToast('Sign in to GAIA as owner first to publish live');
-            renderAll();
-            return;
+        }
+      }
+
+      function selectApp(id) {
+        var found = BRANCH_APPS.find(function (a) { return a.id === id; }) || BRANCH_APPS[0];
+        activeAppId = found.id;
+        document.documentElement.setAttribute('data-bc-app', found.id);
+        stageIcon.style.setProperty('--chip-accent', found.accent);
+        stageIcon.innerHTML = '<img src="' + found.iconPath + '" alt="' + found.name + '" width="22" height="22" />';
+        stageTitle.textContent = found.name;
+        stageBranchBadge.textContent = 'branch: ' + found.branch;
+        stageDesc.textContent = found.desc;
+        openFullBtn.setAttribute('href', found.path);
+        if (stageFrame.getAttribute('src') !== found.path) {
+          stageFrame.setAttribute('src', found.path);
+        }
+        renderDock();
+      }
+
+      function renderLogos() {
+        var grid = document.getElementById('logoGrid');
+        grid.innerHTML = ALL_LOGOS.map(function (item) {
+          return (
+            '<div class="logo-card" style="--card-accent:' + item.accent + '">' +
+              '<div class="logo-card-top">' +
+                '<div class="logo-preview-pair">' +
+                  '<div class="logo-tile-lg"><img src="' + item.iconPath + '" alt="' + item.name + '" /></div>' +
+                  '<span data-bc-icon="' + item.id + '" data-bc-size="md"></span>' +
+                '</div>' +
+                '<span class="favicon-pill"><img src="' + item.iconPath + '" alt="" />tab</span>' +
+              '</div>' +
+              '<div>' +
+                '<div class="logo-card-name">' + item.name + '</div>' +
+                '<div class="logo-card-meta">' + item.role + ' · ' + item.accent + '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+        if (window.BroCodeStudio && window.BroCodeStudio.mountIcons) {
+          window.BroCodeStudio.mountIcons(grid);
+        }
+      }
+
+      // Tabs
+      var tabBtns = document.querySelectorAll('.tab-btn');
+      var panels = {
+        ecosystem: document.getElementById('panel-ecosystem'),
+        logos: document.getElementById('panel-logos'),
+        kit: document.getElementById('panel-kit')
+      };
+      for (var t = 0; t < tabBtns.length; t++) {
+        tabBtns[t].addEventListener('click', function () {
+          var target = this.getAttribute('data-tab');
+          for (var j = 0; j < tabBtns.length; j++) {
+            tabBtns[j].classList.toggle('active', tabBtns[j].getAttribute('data-tab') === target);
           }
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          appDemoState.publishStatus = 'Published LIVE at ' + new Date().toLocaleTimeString() + ' (0 AI Credits used!)';
-          showToast('Published live to Ecosystem (0 AI Credits)!');
-          renderAll();
-        } catch (err) {
-          appDemoState.publishStatus = 'Publish error: ' + err.message;
-          showToast('Publish failed: ' + err.message);
-          renderAll();
-        }
+          Object.keys(panels).forEach(function (key) {
+            panels[key].classList.toggle('active', key === target);
+          });
+          if (target === 'logos' && window.BroCodeStudio && window.BroCodeStudio.mountIcons) {
+            window.BroCodeStudio.mountIcons(panels.logos);
+          }
+        });
       }
 
-      function syncBodyAndHeader() {
-        try {
-          localStorage.setItem(STORAGE_STYLE, JSON.stringify(style));
-          localStorage.setItem(STORAGE_ROLLOUT, JSON.stringify(rollout));
-        } catch (_) {}
-        window.BroCodeUI.applyEcosystemStyle(style, activeApp);
-        document.getElementById('brandLogoSlot').innerHTML = '<bc-icon name="brandCube" logo size="24" box="42" idle></bc-icon>';
-        const scopeLabel = rollout.apply_to_everyone
-          ? 'Global · Everyone'
-          : (rollout.client_rollout_enabled ? 'Owner + Selected Tiers (' + rollout.allowed_client_tiers.join(', ') + ')' : 'Owner Only (gwanzuradesire@gmail.com)');
-        document.getElementById('rolloutScopePill').textContent = scopeLabel;
-        document.getElementById('activeRecipeSummary').textContent =
-          (style.preset_name || 'Custom Mix') + ' · ' + style.surface + ' · ' + style.icon_pack + ' · ' + (style.logo_style || 'emblem-badge') + ' · ' + (style.layout_combo || 'ecosystem-signature');
-        document.getElementById('tagSurface').textContent = style.surface;
-        document.getElementById('tagIcon').textContent = style.icon_pack;
-        document.getElementById('tagLogo').textContent = style.logo_style || 'emblem-badge';
-        document.getElementById('tagLayout').textContent = style.layout_combo || 'ecosystem-signature';
-        document.getElementById('tagElement').textContent = style.element_skin;
-        document.getElementById('tagButton').textContent = style.button_style;
-        document.getElementById('tagMotion').textContent = style.motion;
-
-        const finBtn = document.getElementById('btnFinishToggle');
-        finBtn.textContent = 'Finish: ' + (style.finish === 'deep-matte' ? 'Deep Matte' : 'Satin Glass');
-        finBtn.classList.toggle('active', style.finish === 'deep-matte');
-        const glowBtn = document.getElementById('btnGlowToggle');
-        glowBtn.textContent = 'Glow: ' + (style.glow === 'on' ? 'ON' : 'OFF');
-        glowBtn.classList.toggle('active', style.glow === 'on');
-        const orbBtn = document.getElementById('btnOrbsToggle');
-        orbBtn.textContent = 'Orbs: ' + (style.orbs === 'on' ? 'ON' : 'OFF');
-        orbBtn.classList.toggle('active', style.orbs === 'on');
-        const idleBtn = document.getElementById('btnIdleToggle');
-        idleBtn.textContent = 'Idle: ' + (style.idle_motion ? 'ON' : 'OFF');
-        idleBtn.classList.toggle('active', !!style.idle_motion);
-
-        document.querySelectorAll('.st-tab').forEach((t) => t.classList.toggle('active', t.getAttribute('data-tab') === activeTab));
+      // Viewport switcher
+      var vpBtns = document.querySelectorAll('.vp-btn');
+      for (var v = 0; v < vpBtns.length; v++) {
+        vpBtns[v].addEventListener('click', function () {
+          var vp = this.getAttribute('data-vp');
+          for (var j = 0; j < vpBtns.length; j++) {
+            vpBtns[j].classList.toggle('active', vpBtns[j].getAttribute('data-vp') === vp);
+          }
+          stageFrameWrap.classList.remove('vp-tablet', 'vp-mobile');
+          if (vp === 'tablet') stageFrameWrap.classList.add('vp-tablet');
+          if (vp === 'mobile') stageFrameWrap.classList.add('vp-mobile');
+        });
       }
 
-      function renderInspector() {
-        document.getElementById('recipesList').innerHTML = RECIPES.map((r, i) => {
-          const on = r.surface === style.surface && r.icon_pack === style.icon_pack && r.logo_style === style.logo_style;
-          return '<button type="button" class="st-chip' + (on ? ' active' : '') + '" data-recipe="' + i + '">' + r.preset_name + '</button>';
-        }).join('');
-
-        document.getElementById('surfaceControls').innerHTML = SURFACES.map((s) =>
-          '<button type="button" class="st-chip' + (style.surface === s.id ? ' active' : '') + '" data-set-surface="' + s.id + '"><div>' + s.name + '</div><div class="st-chip-sub">' + s.font + '</div></button>'
-        ).join('');
-
-        document.getElementById('iconControls').innerHTML = ICON_PACKS.map((ic) =>
-          '<button type="button" class="st-chip' + (style.icon_pack === ic.id ? ' active' : '') + '" data-set-icon="' + ic.id + '"><div>' + ic.name + '</div><div class="st-chip-sub">' + ic.anim + '</div></button>'
-        ).join('');
-
-        document.getElementById('logoControls').innerHTML = LOGO_STYLES.map((l) =>
-          '<button type="button" class="st-chip' + ((style.logo_style || 'emblem-badge') === l.id ? ' active' : '') + '" data-set-logo="' + l.id + '">' + l.name + '</button>'
-        ).join('');
-
-        const combos = window.BroCodeUI.LAYOUT_COMBOS;
-        document.getElementById('layoutControls').innerHTML = Object.keys(combos).map((id) => {
-          const c = combos[id];
-          return '<button type="button" class="st-chip' + ((style.layout_combo || 'ecosystem-signature') === id ? ' active' : '') + '" data-set-layout-combo="' + id + '"><div>' + c.name + '</div><div class="st-chip-sub">' + c.desc + '</div></button>';
-        }).join('');
-
-        document.getElementById('elementControls').innerHTML = ELEMENTS.map((el) =>
-          '<button type="button" class="st-chip' + (style.element_skin === el.id ? ' active' : '') + '" data-set-element="' + el.id + '" style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><span>' + el.name + '</span><span style="font-size:0.62rem;opacity:0.6;">' + el.desc + '</span></button>'
-        ).join('');
-
-        document.getElementById('buttonControls').innerHTML = BUTTONS.map((b) =>
-          '<button type="button" class="st-chip' + (style.button_style === b.id ? ' active' : '') + '" data-set-button="' + b.id + '">' + b.name + '</button>'
-        ).join('');
-
-        document.getElementById('motionControls').innerHTML = MOTIONS.map((m) =>
-          '<button type="button" class="st-chip' + (style.motion === m.id ? ' active' : '') + '" data-set-motion="' + m.id + '">' + m.name + '</button>'
-        ).join('');
-
-        const pals = window.BroCodeUI.APP_PALETTES;
-        document.getElementById('appControls').innerHTML = Object.keys(pals).map((id) => {
-          const a = pals[id];
-          return '<button type="button" class="st-chip' + (activeApp === id ? ' active' : '') + '" data-set-app="' + id + '" style="display:flex;align-items:center;gap:7px;"><span class="st-dot" style="background:' + a.accent + ';box-shadow:0 0 8px ' + a.glow + ';"></span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + a.name.split(' ')[0] + '</span></button>';
-        }).join('');
-      }
-
-      function renderEcosystemTab() {
-        const pals = window.BroCodeUI.APP_PALETTES;
-        const app = pals[activeApp] || pals.gaia;
-        const appLayout = (style.app_layouts && style.app_layouts[activeApp]) || 'ops-rail-split';
-
-        const appBar = '<div class="st-flex-between" style="margin-bottom:10px;"><div class="st-app-pills" style="margin:0;">' + Object.keys(pals).map((id) => {
-          const a = pals[id];
-          return '<button type="button" class="st-app-pill' + (id === activeApp ? ' active' : '') + '" data-set-app="' + id + '"><bc-icon name="' + id + '" logo size="15" box="24" accent="' + a.accent + '" accent2="' + a.accent2 + '"></bc-icon><span>' + a.name + '</span></button>';
-        }).join('') + '</div><span class="bc-pill st-badge bc-mono">Layout: ' + appLayout + '</span></div>';
-
-        let bodyHtml = '';
-        if (activeApp === 'gaia') {
-          bodyHtml =
-            '<div class="bc-grid bc-stage-layout bc-anim-stagger">' +
-              '<div style="display:flex;flex-direction:column;gap:14px;">' +
-                '<div class="bc-card bc-aura">' +
-                  '<div class="st-flex-between" style="margin-bottom:10px;"><div style="display:flex;align-items:center;gap:10px;"><bc-icon name="gaia" logo size="22" box="42" idle></bc-icon><div><div class="bc-accent-text" style="font-size:0.68rem;font-weight:700;text-transform:uppercase;">GAIA Telemetry Cockpit</div><h2 style="margin:0;font-size:1.15rem;">6-Property Hard-Gate &amp; Two-Ledger Mission Control</h2></div></div><span class="bc-pill st-badge">6/6 Services HTTP 200</span></div>' +
-                  '<div class="st-row-2"><div class="bc-well st-pad-well"><div style="font-size:0.68rem;opacity:0.68;">LABOUR LEDGER · GROSS CAPACITY</div><strong class="bc-display bc-accent-text" style="font-size:1.4rem;">R 12 572 / mo</strong></div><div class="bc-well st-pad-well"><div style="font-size:0.68rem;opacity:0.68;">WAITING LEDGER · CUSTOMER CLOCK</div><strong class="bc-display" style="font-size:1.4rem;">803m WIP</strong></div></div>' +
-                '</div>' +
-                '<div class="bc-card bc-aura">' +
-                  '<h3 style="margin:0 0 8px;">L2 Business OS Policy Approvals</h3>' +
-                  '<div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" data-gaia-approve="adv1" class="' + (appDemoState.gaiaApprovals.adv1 ? 'bc-btn-ghost' : 'bc-btn-primary') + ' st-btn-sm">' + (appDemoState.gaiaApprovals.adv1 ? 'DES-UX-002 Approved ✓' : 'Approve DES-UX-002 Promotion') + '</button><a href="https://brocode-gaia.pages.dev/journeys" target="_blank" class="bc-btn-ghost st-btn-sm" style="text-decoration:none;">Open Live GAIA ↗</a></div>' +
-                '</div>' +
-              '</div>' +
-              '<aside class="bc-card bc-card-elevated bc-aura" style="display:flex;flex-direction:column;gap:10px;">' +
-                '<div style="display:flex;align-items:center;gap:9px;"><bc-icon name="shield" size="20" box="38" idle></bc-icon><div><div class="bc-accent-text" style="font-size:0.66rem;font-weight:700;text-transform:uppercase;">Long Side Rail</div><h3 style="margin:0;font-size:0.96rem;">10-Min Service Keep-Warm</h3></div></div>' +
-                ['one','applyos','leadforge','fx-engine','hce','mcp-gateway'].map((s) =>
-                  '<div class="bc-well" style="padding:8px 10px;display:flex;justify-content:space-between;font-size:0.76rem;"><span class="bc-mono">' + s + '</span><span style="color:#34D399;font-weight:700;">HTTP 200 ●</span></div>'
-                ).join('') +
-              '</aside>' +
-            '</div>';
-        } else if (activeApp === 'one') {
-          bodyHtml =
-            '<div class="bc-grid bc-stage-layout bc-anim-stagger">' +
-              '<aside class="bc-card bc-card-elevated bc-aura" style="display:flex;flex-direction:column;gap:8px;">' +
-                '<div style="display:flex;align-items:center;gap:9px;margin-bottom:6px;"><bc-icon name="one" logo size="20" box="38" idle></bc-icon><div><div class="bc-accent-text" style="font-size:0.66rem;font-weight:700;text-transform:uppercase;">Left Ops Rail</div><h3 style="margin:0;font-size:0.95rem;">Partitions &amp; Drive</h3></div></div>' +
-                ['bus001','clients','exports'].map((k) => '<button type="button" data-one-part="' + k + '" class="st-chip' + (appDemoState.onePartition === k ? ' active' : '') + '">' + (k === 'bus001' ? 'BUS-001 Business OS' : k === 'clients' ? 'Client Guest Portals' : 'PDF 1.4 Exports') + '</button>').join('') +
-                '<a href="https://brocode-one.pages.dev/insights" target="_blank" class="bc-btn-primary st-btn-xs" style="margin-top:8px;text-decoration:none;">Open Live ONE ↗</a>' +
-              '</aside>' +
-              '<div class="bc-card bc-aura">' +
-                '<h2 style="margin:0 0 10px;font-size:1.15rem;">ONE Workspace — Distinct Ops Split Layout</h2>' +
-                '<p style="margin:0 0 14px;font-size:0.82rem;opacity:0.75;">Notice how ONE uses a left partition rail + wide document/operations stage, while GAIA puts a long live heartbeat rail on the right — same brand language, tailored geometry.</p>' +
-                '<div class="st-row-3">' +
-                  '<div class="bc-well st-pad-well"><bc-icon name="folder" size="20" box="36" idle></bc-icon><div style="margin-top:8px;font-weight:700;">27 Business OS Folders</div><div style="font-size:0.72rem;opacity:0.68;">Auto-provisioned per org</div></div>' +
-                  '<div class="bc-well st-pad-well"><bc-icon name="users" size="20" box="36" idle></bc-icon><div style="margin-top:8px;font-weight:700;">Guest Portals</div><div style="font-size:0.72rem;opacity:0.68;">Quotes, receipts &amp; milestones</div></div>' +
-                  '<div class="bc-well st-pad-well"><bc-icon name="chart" size="20" box="36" idle></bc-icon><div style="margin-top:8px;font-weight:700;">Flow Integrity Ledger</div><div style="font-size:0.72rem;opacity:0.68;">Two-Ledger diagnostics</div></div>' +
-                '</div>' +
-              '</div>' +
-            '</div>';
-        } else if (activeApp === 'fxengine') {
-          const gates = ['Tenant Identity','JWKS RS256','RLS Isolation','Drawdown Cap','Position Sizing','Volatility Guard','Spread Filter','Slippage Bound','Monte Carlo VaR','Kill-Switch Ready','Audit Trail','Human Sign-Off'];
-          bodyHtml =
-            '<div class="bc-grid bc-stage-layout bc-anim-stagger">' +
-              '<div class="bc-card bc-aura">' +
-                '<div class="st-flex-between" style="margin-bottom:12px;"><div style="display:flex;align-items:center;gap:10px;"><bc-icon name="fxengine" logo size="21" box="40" idle></bc-icon><div><div class="bc-accent-text" style="font-size:0.68rem;font-weight:700;text-transform:uppercase;">Quant Research Terminal</div><h2 style="margin:0;font-size:1.1rem;">Monte Carlo Equity Envelope</h2></div></div><a href="https://brocode-fx-engine.pages.dev/dashboard?demo=1" target="_blank" class="bc-btn-ghost st-btn-xs" style="text-decoration:none;">Open Live FX ↗</a></div>' +
-                '<div class="bc-well st-pad-well"><svg viewBox="0 0 520 190" style="width:100%;height:190px;display:block;"><defs><linearGradient id="mcArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F59E0B" stop-opacity="0.28"/><stop offset="100%" stop-color="#F59E0B" stop-opacity="0.01"/></linearGradient></defs><path d="M10 155 Q 90 135, 170 112 T 340 72 T 510 30 L 510 175 L 10 175 Z" fill="url(#mcArea)"/><path d="M10 155 Q 90 135, 170 112 T 340 72 T 510 30" fill="none" stroke="#FDE68A" stroke-width="2.2" stroke-linecap="round"/><path d="M10 155 Q 100 144, 185 130 T 360 110 T 510 92" fill="none" stroke="#F59E0B" stroke-width="1.4" stroke-dasharray="4 4"/></svg></div>' +
-              '</div>' +
-              '<aside class="bc-card bc-card-elevated bc-aura">' +
-                '<div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;"><bc-icon name="lock" size="19" box="36" idle></bc-icon><div><div class="bc-accent-text" style="font-size:0.66rem;font-weight:700;text-transform:uppercase;">Long Vertical Safety Rail</div><h3 style="margin:0;font-size:0.95rem;">12-Gate Execution Lock</h3></div></div>' +
-                '<div style="display:flex;flex-direction:column;gap:5px;">' + gates.slice(0, 8).map((g, i) => '<div class="bc-well" style="padding:6px 9px;display:flex;justify-content:space-between;font-size:0.72rem;"><span>' + (i + 1) + '. ' + g + '</span><span class="st-dot" style="background:#10B981;"></span></div>').join('') + '</div>' +
-              '</aside>' +
-            '</div>';
-        } else if (activeApp === 'leadforge') {
-          bodyHtml =
-            '<div class="bc-anim-stagger" style="display:flex;flex-direction:column;gap:14px;">' +
-              '<div class="bc-card st-flex-between"><div style="display:flex;align-items:center;gap:10px;"><bc-icon name="leadforge" logo size="22" box="42" idle></bc-icon><div><div class="bc-accent-text" style="font-size:0.68rem;font-weight:700;text-transform:uppercase;">Wide Horizontal Kanban Layout</div><h2 style="margin:0;font-size:1.08rem;">LeadForge Pipeline &amp; ONE Auto-Sync</h2></div></div><a href="https://leadforge-production-2d96e7e5.up.railway.app/login" target="_blank" class="bc-btn-primary st-btn-xs" style="text-decoration:none;">Open Live LeadForge ↗</a></div>' +
-              '<div class="st-kanban">' + appDemoState.stages.map((stName, sIdx) => {
-                const items = appDemoState.deals.filter((d) => d.stage === sIdx);
-                return '<div class="bc-card" style="padding:14px;"><div class="st-flex-between" style="margin-bottom:10px;"><strong>' + stName + '</strong><span class="bc-pill st-badge">' + items.length + '</span></div><div style="display:flex;flex-direction:column;gap:8px;">' + (items.map((d) => '<button type="button" data-advance-deal="' + d.id + '" class="bc-well st-pad-well" style="text-align:left;cursor:pointer;color:inherit;"><div style="font-size:0.8rem;font-weight:700;">' + d.title + '</div><div class="bc-accent-text" style="font-size:0.74rem;margin-top:4px;">R' + d.value.toLocaleString('en-ZA') + ' →</div></button>').join('') || '<div class="bc-well st-pad-well" style="font-size:0.74rem;opacity:0.5;">Empty</div>') + '</div></div>';
-              }).join('') + '</div>' +
-            '</div>';
-        } else if (activeApp === 'applyos') {
-          const w = appDemoState.weights;
-          bodyHtml =
-            '<div class="bc-grid bc-stage-layout bc-anim-stagger">' +
-              '<aside class="bc-card bc-aura"><div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;"><bc-icon name="applyos" logo size="21" box="40" idle></bc-icon><div><div class="bc-accent-text" style="font-size:0.68rem;font-weight:700;text-transform:uppercase;">Sticky Left Tuner</div><h3 style="margin:0;">HCE 5 Priority Weights</h3></div></div>' +
-                [['skills','Skills'],['exp','Experience'],['domain','Domain Fit'],['location','Location'],['velocity','Velocity']].map((pair) => '<div style="margin-bottom:9px;"><div class="st-flex-between" style="font-size:0.76rem;"><span>' + pair[1] + '</span><strong class="bc-mono bc-accent-text">' + w[pair[0]] + '%</strong></div><input type="range" min="0" max="60" value="' + w[pair[0]] + '" data-weight-key="' + pair[0] + '" class="bc-slider" style="width:100%;" /></div>').join('') +
-                '<a href="https://brocode-applyos.pages.dev/" target="_blank" class="bc-btn-primary st-btn-xs" style="width:100%;margin-top:6px;text-decoration:none;">Open Live ApplyOS ↗</a>' +
-              '</aside>' +
-              '<div class="bc-card bc-card-elevated bc-aura"><h2 style="margin:0 0 12px;">Ranked HCE Candidates (Consent-Gated)</h2><div style="display:flex;flex-direction:column;gap:9px;"><div class="bc-well st-pad-well st-flex-between"><div><strong>#1 Thabo M.</strong><div style="font-size:0.74rem;opacity:0.7;">Senior Java &amp; Spring Boot</div></div><strong class="bc-accent-text" style="font-size:1.3rem;">94%</strong></div><div class="bc-well st-pad-well st-flex-between"><div><strong>#2 Naledi K.</strong><div style="font-size:0.74rem;opacity:0.7;">Full-Stack React &amp; AI</div></div><strong class="bc-accent-text" style="font-size:1.3rem;">91%</strong></div></div></div>' +
-            '</div>';
-        } else {
-          const b = appDemoState.studioBudget;
-          bodyHtml =
-            '<div class="bc-grid bc-stage-layout bc-anim-stagger">' +
-              '<div class="bc-card bc-card-elevated bc-aura"><span class="bc-pill st-badge">BroCode Intellect · Master Studio</span><h2 class="bc-display" style="margin:10px 0;font-size:1.75rem;">One Unified Language, <span class="bc-accent-text">Six Distinct Apps</span></h2><p style="font-size:0.85rem;opacity:0.78;">Every surface, icon pack (including interactive Live Emojis), logo badge, and per-app layout propagates with zero AI credits.</p></div>' +
-              '<div class="bc-card bc-aura"><div class="st-flex-between"><span style="font-size:0.78rem;">ZAR Scope Preview</span><strong class="bc-accent-text">R' + b.toLocaleString('en-ZA') + '</strong></div><input id="studioBudgetSlider" type="range" min="10000" max="120000" step="2500" value="' + b + '" class="bc-slider" style="width:100%;margin:12px 0;" /></div>' +
-            '</div>';
-        }
-        return appBar + bodyHtml;
-      }
-
-      function renderMatrixTab() {
-        const pals = window.BroCodeUI.APP_PALETTES;
-        return '<div id="matrixMount" class="st-row-2 bc-anim-stagger">' +
-          Object.keys(pals).map((id) => {
-            const a = pals[id];
-            const lay = (style.app_layouts && style.app_layouts[id]) || 'ops-rail-split';
-            return '<article class="bc-card bc-card-hover bc-aura" data-matrix-app="' + id + '">' +
-              '<div class="st-flex-between" style="margin-bottom:12px;"><div style="display:flex;align-items:center;gap:10px;"><bc-icon name="' + id + '" logo size="21" box="42" idle></bc-icon><div><h3 style="margin:0;font-size:1rem;">' + a.name + '</h3><div class="bc-mono" style="font-size:0.7rem;opacity:0.62;">Layout: ' + lay + '</div></div></div><span class="bc-pill st-badge">' + a.stack + '</span></div>' +
-              '<div class="st-flex-between"><a href="https://' + a.domain + '" target="_blank" class="bc-btn-ghost st-btn-xs" style="text-decoration:none;">Open Live ↗</a><button type="button" class="bc-btn-primary st-btn-xs" data-inspect-app="' + id + '">Preview Stage</button></div>' +
-            '</article>';
-          }).join('') +
-        '</div>';
-      }
-
-      function renderIconLabTab() {
-        const catList = ['All', 'Brand & Apps', 'Navigation & Core', 'Operations & CRM', 'AI & Developer', 'Finance & Quant', 'Governance & Actions'];
-        const catalog = window.BroCodeUI.ICON_CATALOG;
-        const filtered = appDemoState.iconCategory === 'All' ? catalog : catalog.filter((x) => x.cat === appDemoState.iconCategory);
-        const emojiMap = window.BroCodeUI.LIVE_EMOJI_MAP;
-
-        return '<div class="bc-anim-stagger" style="display:flex;flex-direction:column;gap:18px;">' +
-          '<section class="bc-card bc-aura">' +
-            '<div class="st-flex-between" style="margin-bottom:12px;"><div><div class="bc-accent-text" style="font-size:0.68rem;font-weight:700;text-transform:uppercase;">42 Bespoke Suite Icons &amp; Interactive Live Emojis (Objects, Tools, Rockets, Shields, Charts)</div><h2 style="margin:2px 0 0;font-size:1.22rem;">Active Pack: ' + style.icon_pack + ' (Hover to trigger action · Click for burst!)</h2></div><span class="bc-pill st-badge">' + filtered.length + ' Shown</span></div>' +
-            '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">' + catList.map((c) => '<button type="button" data-icon-cat="' + c + '" class="st-chip' + (appDemoState.iconCategory === c ? ' active' : '') + '">' + c + '</button>').join('') + '</div>' +
-            '<div class="st-icon-grid">' + filtered.map((ic) => {
-              const em = emojiMap[ic.id];
-              const sub = style.icon_pack === 'live-emoji' && em ? ('fx: ' + em.fx) : ic.id;
-              return '<button type="button" data-burst-icon="' + ic.id + '" class="bc-card bc-card-hover bc-aura st-icon-tile group"><bc-icon name="' + ic.id + '" size="26" box="54" idle></bc-icon><div style="font-size:0.75rem;font-weight:700;">' + ic.label + '</div><div class="bc-mono" style="font-size:0.64rem;opacity:0.58;">' + sub + '</div></button>';
-            }).join('') + '</div>' +
-          '</section>' +
-          '<section class="bc-card">' +
-            '<h3 style="margin:0 0 10px;">All 10 Icon Packs Side-by-Side</h3>' +
-            '<div style="display:flex;flex-direction:column;gap:9px;">' + ICON_PACKS.map((p) =>
-              '<div class="bc-well st-pad-well st-flex-between"><div style="min-width:165px;"><strong>' + p.name + '</strong><div style="font-size:0.69rem;opacity:0.65;">' + p.anim + '</div></div><div style="display:flex;flex-wrap:wrap;gap:8px;">' + ['brandCube','one','gaia','leadforge','applyos','fxengine','rocket','shield'].map((ic) => '<bc-icon name="' + ic + '" pack="' + p.id + '" size="19" box="38" idle></bc-icon>').join('') + '</div><button type="button" data-set-icon="' + p.id + '" class="' + (style.icon_pack === p.id ? 'bc-btn-primary' : 'bc-btn-ghost') + ' st-btn-xs">' + (style.icon_pack === p.id ? 'Active' : 'Use Pack') + '</button></div>'
-            ).join('') + '</div>' +
-          '</section>' +
-        '</div>';
-      }
-
-      function renderRolloutTab() {
-        const pals = window.BroCodeUI.APP_PALETTES;
-        return '<div class="bc-anim-stagger" style="display:flex;flex-direction:column;gap:18px;">' +
-          '<section class="bc-card bc-card-elevated bc-aura">' +
-            '<div class="st-flex-between" style="margin-bottom:12px;"><div><div class="bc-accent-text" style="font-size:0.68rem;font-weight:700;text-transform:uppercase;">Zero-Credit Owner Control Plane · Supabase ecosystem-core</div><h2 style="margin:2px 0 0;font-size:1.22rem;">Rollout Scope &amp; Client Tier Governance</h2></div><span class="bc-pill st-badge">0 AI Credits Used</span></div>' +
-            '<p style="margin:0 0 14px;font-size:0.82rem;opacity:0.78;">By default, Studio changes affect <strong>ONLY your owner account (<code>gwanzuradesire@gmail.com</code>)</strong>. Flip Toggle 1 to impact everyone globally, or Toggle 2 to unlock selected packs &amp; presets only for chosen clients and tiers.</p>' +
-            '<div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">' +
-              '<div class="bc-well st-pad-well st-flex-between"><div><strong>Toggle 1: Impact Everyone Globally</strong><div style="font-size:0.74rem;opacity:0.68;">When ON, every user across ONE, GAIA, ApplyOS, LeadForge &amp; FX Engine sees your active Studio theme.</div></div><button type="button" id="toggleEveryone" class="st-switch' + (rollout.apply_to_everyone ? ' on' : '') + '"><span class="st-switch-knob"></span></button></div>' +
-              '<div class="bc-well st-pad-well st-flex-between"><div><strong>Toggle 2: Selective Client &amp; Tier Access</strong><div style="font-size:0.74rem;opacity:0.68;">When ON (and Toggle 1 is OFF), only the selected client orgs &amp; tiers below receive the allowed packs/presets.</div></div><button type="button" id="toggleClients" class="st-switch' + (rollout.client_rollout_enabled ? ' on' : '') + '"><span class="st-switch-knob"></span></button></div>' +
-            '</div>' +
-            '<div class="st-row-2" style="margin-bottom:16px;">' +
-              '<div class="bc-well st-pad-well"><div class="st-sec-lbl" style="margin-bottom:8px;">Allowed Client Tiers</div><div class="st-check-grid">' + ALL_TIERS.map((t) => '<button type="button" data-toggle-tier="' + t + '" class="st-check-pill' + (rollout.allowed_client_tiers.includes(t) ? ' on' : '') + '">' + (rollout.allowed_client_tiers.includes(t) ? '✓ ' : '') + t + '</button>').join('') + '</div><div style="margin-top:12px;"><div class="st-sec-lbl" style="margin-bottom:6px;">Allowed Client Org Slugs (comma-separated, or * for all in tier)</div><input id="clientOrgsInput" type="text" class="bc-input st-input-pad bc-mono" value="' + rollout.allowed_client_orgs.join(', ') + '" /></div></div>' +
-              '<div class="bc-well st-pad-well"><div class="st-sec-lbl" style="margin-bottom:8px;">Allowed Client Icon Packs</div><div class="st-check-grid">' + ICON_PACKS.map((p) => '<button type="button" data-toggle-pack="' + p.id + '" class="st-check-pill' + (rollout.allowed_client_packs.includes(p.id) ? ' on' : '') + '">' + (rollout.allowed_client_packs.includes(p.id) ? '✓ ' : '') + p.name + '</button>').join('') + '</div></div>' +
-            '</div>' +
-            '<div class="bc-well st-pad-well" style="margin-bottom:16px;"><div class="st-sec-lbl" style="margin-bottom:8px;">Allowed Client Presets</div><div class="st-check-grid">' + RECIPES.map((r) => '<button type="button" data-toggle-preset="' + r.preset_name + '" class="st-check-pill' + (rollout.allowed_client_presets.includes(r.preset_name) ? ' on' : '') + '">' + (rollout.allowed_client_presets.includes(r.preset_name) ? '✓ ' : '') + r.preset_name + '</button>').join('') + '</div></div>' +
-            '<div class="st-flex-between"><div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" id="btnPublishLiveMain" class="bc-btn-primary st-btn-sm">Publish Live to Ecosystem (0 Credits)</button><a href="' + GAIA_API + '/login" target="_blank" class="bc-btn-ghost st-btn-sm" style="text-decoration:none;">Sign in to GAIA as Owner ↗</a></div><span class="bc-mono" style="font-size:0.74rem;opacity:0.8;">' + appDemoState.publishStatus + '</span></div>' +
-          '</section>' +
-
-          '<section class="bc-card bc-aura">' +
-            '<div class="bc-accent-text" style="font-size:0.68rem;font-weight:700;text-transform:uppercase;">Per-App Layout Variation Matrix</div>' +
-            '<h3 style="margin:2px 0 12px;">Tailor Each App&apos;s Geometry Independently (GAIA ≠ ONE ≠ FX Engine)</h3>' +
-            '<div class="st-row-2">' + Object.keys(pals).map((id) => {
-              const a = pals[id];
-              const cur = (style.app_layouts && style.app_layouts[id]) || 'ops-rail-split';
-              return '<div class="bc-well st-pad-well"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><bc-icon name="' + id + '" logo size="17" box="30" accent="' + a.accent + '" accent2="' + a.accent2 + '"></bc-icon><strong>' + a.name + '</strong></div><select class="bc-input st-input-pad" data-app-layout-select="' + id + '">' + PER_APP_LAYOUT_OPTIONS.map((opt) => '<option value="' + opt.id + '"' + (cur === opt.id ? ' selected' : '') + '>' + opt.label + '</option>').join('') + '</select></div>';
-            }).join('') + '</div>' +
-          '</section>' +
-        '</div>';
-      }
-
-      function renderElementsTab() {
-        return '<div class="bc-anim-stagger" style="display:flex;flex-direction:column;gap:18px;">' +
-          '<section class="bc-card"><div class="bc-accent-text" style="font-size:0.68rem;font-weight:700;text-transform:uppercase;">All 6 Button Styles</div><h2 style="margin:2px 0 12px;font-size:1.15rem;">Click any button card to activate globally</h2><div class="st-row-3">' +
-            BUTTONS.map((b) => '<div class="bc-well st-pad-well" data-bc-button="' + b.id + '" style="display:flex;flex-direction:column;gap:10px;"><div class="st-flex-between"><strong style="font-size:0.8rem;">' + b.name + '</strong><span class="bc-mono" style="font-size:0.65rem;opacity:0.6;">' + b.id + '</span></div><div style="display:flex;gap:7px;"><button type="button" data-set-button="' + b.id + '" class="bc-btn-primary st-btn-xs">Primary CTA</button><button type="button" data-set-button="' + b.id + '" class="bc-btn-ghost st-btn-xs">Ghost</button></div></div>').join('') +
-          '</div></section>' +
-          '<section class="bc-card"><div class="bc-accent-text" style="font-size:0.68rem;font-weight:700;text-transform:uppercase;">All 5 App Logo Treatments</div><h2 style="margin:2px 0 12px;font-size:1.15rem;">Unified Logo Marks Across the 6 Apps</h2><div class="st-row-3">' +
-            LOGO_STYLES.map((l) => '<div class="bc-well st-pad-well" data-bc-logo="' + l.id + '" style="display:flex;flex-direction:column;gap:10px;"><strong>' + l.name + '</strong><div style="display:flex;gap:8px;flex-wrap:wrap;">' + ['one','gaia','leadforge','applyos','fxengine'].map((a) => '<bc-icon name="' + a + '" logo size="18" box="36" idle></bc-icon>').join('') + '</div><button type="button" data-set-logo="' + l.id + '" class="' + (style.logo_style === l.id ? 'bc-btn-primary' : 'bc-btn-ghost') + ' st-btn-xs">Use Logo Style</button></div>').join('') +
-          '</div></section>' +
-        '</div>';
-      }
-
-      function renderAll() {
-        syncBodyAndHeader();
-        renderInspector();
-        const mount = document.getElementById('stageContent');
-        if (activeTab === 'ecosystem') mount.innerHTML = renderEcosystemTab();
-        else if (activeTab === 'matrix') {
-          mount.innerHTML = renderMatrixTab();
-          mount.querySelectorAll('[data-matrix-app]').forEach((card) => window.BroCodeUI.applyEcosystemStyle(style, card.getAttribute('data-matrix-app'), card));
-        }
-        else if (activeTab === 'icons') mount.innerHTML = renderIconLabTab();
-        else if (activeTab === 'rollout') mount.innerHTML = renderRolloutTab();
-        else mount.innerHTML = renderElementsTab();
-      }
-
-      function toggleInArray(arr, val) {
-        const idx = arr.indexOf(val);
-        if (idx >= 0) arr.splice(idx, 1);
-        else arr.push(val);
-      }
-
-      document.addEventListener('click', (e) => {
-        const btn = e.target.closest('button');
-        if (!btn) return;
-        if (btn.dataset.tab) { activeTab = btn.dataset.tab; renderAll(); return; }
-        if (btn.dataset.setSurface) { style.surface = btn.dataset.setSurface; style.preset_name = 'Custom Mix'; renderAll(); return; }
-        if (btn.dataset.setIcon) { style.icon_pack = btn.dataset.setIcon; style.preset_name = 'Custom Mix'; renderAll(); return; }
-        if (btn.dataset.setLogo) { style.logo_style = btn.dataset.setLogo; style.preset_name = 'Custom Mix'; renderAll(); return; }
-        if (btn.dataset.setLayoutCombo) {
-          const cid = btn.dataset.setLayoutCombo;
-          style.layout_combo = cid;
-          style.app_layouts = Object.assign({}, window.BroCodeUI.LAYOUT_COMBOS[cid].apps);
-          renderAll(); showToast('Layout combo: ' + window.BroCodeUI.LAYOUT_COMBOS[cid].name); return;
-        }
-        if (btn.dataset.setElement) { style.element_skin = btn.dataset.setElement; style.preset_name = 'Custom Mix'; renderAll(); return; }
-        if (btn.dataset.setButton) { style.button_style = btn.dataset.setButton; style.preset_name = 'Custom Mix'; renderAll(); return; }
-        if (btn.dataset.setMotion) { style.motion = btn.dataset.setMotion; style.preset_name = 'Custom Mix'; renderAll(); return; }
-        if (btn.dataset.setApp) { activeApp = btn.dataset.setApp; renderAll(); return; }
-        if (btn.dataset.inspectApp) { activeApp = btn.dataset.inspectApp; activeTab = 'ecosystem'; renderAll(); return; }
-        if (btn.dataset.iconCat) { appDemoState.iconCategory = btn.dataset.iconCat; renderAll(); return; }
-        if (btn.dataset.onePart) { appDemoState.onePartition = btn.dataset.onePart; renderAll(); return; }
-        if (btn.dataset.gaiaApprove) { appDemoState.gaiaApprovals[btn.dataset.gaiaApprove] = !appDemoState.gaiaApprovals[btn.dataset.gaiaApprove]; renderAll(); return; }
-        if (btn.dataset.advanceDeal) {
-          const d = appDemoState.deals.find((x) => x.id === Number(btn.dataset.advanceDeal));
-          if (d) { d.stage = (d.stage + 1) % appDemoState.stages.length; renderAll(); }
-          return;
-        }
-        if (btn.dataset.recipe !== undefined) {
-          const r = RECIPES[Number(btn.dataset.recipe)];
-          style = Object.assign({}, style, r, { app_layouts: Object.assign({}, window.BroCodeUI.LAYOUT_COMBOS[r.layout_combo || 'ecosystem-signature'].apps) });
-          renderAll(); showToast('Loaded "' + style.preset_name + '"'); return;
-        }
-        if (btn.dataset.burstIcon) {
-          window.BroCodeUI.triggerBurst(btn);
-          if (style.icon_pack === 'live-emoji') window.BroCodeUI.spawnEmojiParticles(btn, btn.dataset.burstIcon);
-          showToast('Icon: <bc-icon name="' + btn.dataset.burstIcon + '">'); return;
-        }
-        if (btn.id === 'btnFinishToggle') { style.finish = style.finish === 'deep-matte' ? 'satin' : 'deep-matte'; renderAll(); return; }
-        if (btn.id === 'btnGlowToggle') { style.glow = style.glow === 'on' ? 'off' : 'on'; renderAll(); return; }
-        if (btn.id === 'btnOrbsToggle') { style.orbs = style.orbs === 'on' ? 'off' : 'on'; renderAll(); return; }
-        if (btn.id === 'btnIdleToggle') { style.idle_motion = !style.idle_motion; renderAll(); return; }
-        if (btn.id === 'btnSurprise') {
-          const pick = (arr) => arr[Math.floor(Math.random() * arr.length)].id;
-          style = Object.assign({}, style, { preset_name: 'Surprise Mix', surface: pick(SURFACES), icon_pack: pick(ICON_PACKS), logo_style: pick(LOGO_STYLES), element_skin: pick(ELEMENTS), button_style: pick(BUTTONS), motion: pick(MOTIONS) });
-          renderAll(); showToast('Generated surprise studio mix!'); return;
-        }
-        if (btn.id === 'btnPublishLiveTop' || btn.id === 'btnPublishLiveMain') { void publishLiveToEcosystem(); return; }
-        if (btn.id === 'toggleEveryone') { rollout.apply_to_everyone = !rollout.apply_to_everyone; renderAll(); return; }
-        if (btn.id === 'toggleClients') { rollout.client_rollout_enabled = !rollout.client_rollout_enabled; renderAll(); return; }
-        if (btn.dataset.toggleTier) { toggleInArray(rollout.allowed_client_tiers, btn.dataset.toggleTier); renderAll(); return; }
-        if (btn.dataset.togglePack) { toggleInArray(rollout.allowed_client_packs, btn.dataset.togglePack); renderAll(); return; }
-        if (btn.dataset.togglePreset) { toggleInArray(rollout.allowed_client_presets, btn.dataset.togglePreset); renderAll(); return; }
+      reloadFrameBtn.addEventListener('click', function () {
+        var current = stageFrame.getAttribute('src');
+        stageFrame.setAttribute('src', current);
       });
 
-      document.addEventListener('change', (e) => {
-        if (e.target.dataset.appLayoutSelect) {
-          style.app_layouts = Object.assign({}, style.app_layouts, { [e.target.dataset.appLayoutSelect]: e.target.value });
-          renderAll(); showToast('Updated layout for ' + e.target.dataset.appLayoutSelect);
-        }
+      // Appearance toggles
+      var finishBtn = document.getElementById('toggleFinishBtn');
+      var glowBtn = document.getElementById('toggleGlowBtn');
+      var deepMatte = false;
+      var glowOn = true;
+
+      finishBtn.addEventListener('click', function () {
+        deepMatte = !deepMatte;
+        finishBtn.textContent = deepMatte ? 'Finish: Deep Matte' : 'Finish: Matte';
+        finishBtn.classList.toggle('active', deepMatte);
+        if (window.BroCodeStudio) window.BroCodeStudio.setAppearance({ finish: deepMatte ? 'deep-matte' : 'matte' });
       });
 
-      document.addEventListener('input', (e) => {
-        if (e.target.id === 'studioBudgetSlider') { appDemoState.studioBudget = Number(e.target.value); renderAll(); return; }
-        if (e.target.dataset.weightKey) { appDemoState.weights[e.target.dataset.weightKey] = Number(e.target.value); renderAll(); return; }
-        if (e.target.id === 'clientOrgsInput') {
-          rollout.allowed_client_orgs = e.target.value.split(',').map((s) => s.trim()).filter(Boolean);
-        }
+      glowBtn.addEventListener('click', function () {
+        glowOn = !glowOn;
+        glowBtn.textContent = glowOn ? 'Glow: On' : 'Glow: Off';
+        glowBtn.classList.toggle('active', !glowOn);
+        if (window.BroCodeStudio) window.BroCodeStudio.setAppearance({ glow: glowOn });
       });
 
-      renderAll();
-      void loadLiveFromGaia();
+      // Hash routing support (#one, #gaia, #leadforge, #applyos, #fx-engine, #kulalend)
+      var hashApp = (window.location.hash || '').replace('#', '').trim();
+      var initial = BRANCH_APPS.some(function (a) { return a.id === hashApp; }) ? hashApp : 'one';
+      selectApp(initial);
+      renderLogos();
     })();
   </script>
 </body>

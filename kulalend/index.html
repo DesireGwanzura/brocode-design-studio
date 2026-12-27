@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KulaLend OS — Matte Glass &amp; 3D-Outline UI v2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --bg-canvas: #090A0F;
+      --surface-matte: rgba(20, 22, 30, 0.8);
+      --surface-well: rgba(11, 13, 19, 0.78);
+      --border-matte: rgba(255, 255, 255, 0.08);
+      --rim-top: rgba(255, 255, 255, 0.06);
+      --app-accent: #14B8A6;
+      --app-accent-2: #5EEAD4;
+      --app-gold: #E6C987;
+      --app-glow: rgba(20, 184, 166, 0.34);
+      --glow-strength: 1;
+    }
+    body.deep-matte { --surface-matte: rgba(17, 19, 26, 0.94); --rim-top: rgba(255, 255, 255, 0.035); }
+    body.glow-off { --glow-strength: 0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #090A0F; color: #EFEFF3; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    .matte-backdrop {
+      position: fixed; inset: 0; z-index: -3; pointer-events: none;
+      background:
+        radial-gradient(680px circle at 12% 10%, rgba(20, 184, 166, 0.17), transparent 62%),
+        radial-gradient(580px circle at 88% 84%, rgba(230, 201, 135, 0.12), transparent 64%),
+        #090A0F;
+    }
+    .matte-grain {
+      position: fixed; inset: 0; z-index: -2; pointer-events: none; opacity: 0.038;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .matte-glass {
+      background: var(--surface-matte);
+      backdrop-filter: blur(22px) saturate(135%);
+      -webkit-backdrop-filter: blur(22px) saturate(135%);
+      border: 1px solid var(--border-matte);
+      box-shadow: inset 0 1px 0 var(--rim-top), 0 18px 42px -18px rgba(0,0,0,0.84), 0 0 calc(34px * var(--glow-strength)) -16px var(--app-glow);
+      transition: transform 0.22s ease, border-color 0.2s ease, box-shadow 0.25s ease;
+    }
+    .matte-glass-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(20, 184, 166, 0.44);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.09), 0 24px 50px -18px rgba(0,0,0,0.9), 0 0 calc(40px * var(--glow-strength)) -12px var(--app-glow);
+    }
+    .matte-well { background: var(--surface-well); border: 1px solid rgba(255,255,255,0.06); box-shadow: inset 0 2px 10px rgba(0,0,0,0.45); }
+    .matte-btn-accent {
+      background: linear-gradient(180deg, #2DD4BF, #14B8A6);
+      color: #041917; font-weight: 600;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.32), 0 10px 24px -10px var(--app-glow);
+    }
+    .matte-btn-accent:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .matte-btn-gold {
+      background: linear-gradient(180deg, #F3D99B, #D4AF63);
+      color: #1A1304; font-weight: 600;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 10px 22px -10px rgba(230,201,135,0.45);
+    }
+    .matte-btn-ghost { background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.095); color: #E4E4EA; }
+    .matte-btn-ghost:hover { background: rgba(255,255,255,0.085); border-color: rgba(20,184,166,0.45); }
+    .icon-3d-wrap {
+      display: inline-flex; align-items: center; justify-content: center; border-radius: 12px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.015));
+      border: 1px solid rgba(255,255,255,0.09);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 8px 18px -8px rgba(0,0,0,0.8), 0 0 calc(18px * var(--glow-strength)) -6px var(--app-glow);
+      flex-shrink: 0; transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .nav-item-3d { border: 1px solid transparent; transition: all 0.2s ease; }
+    .nav-item-3d:hover { background: rgba(255,255,255,0.035); }
+    .nav-item-3d.active { background: linear-gradient(90deg, rgba(20,184,166,0.18), rgba(255,255,255,0.02)); border-color: rgba(20,184,166,0.42); }
+    .nav-item-3d.active .icon-3d-wrap, .nav-item-3d:hover .icon-3d-wrap { transform: scale(1.05); border-color: rgba(20,184,166,0.55); }
+    .accent-pill { background: rgba(20,184,166,0.15); border: 1px solid rgba(20,184,166,0.38); color: #5EEAD4; }
+    .gold-pill { background: rgba(230,201,135,0.15); border: 1px solid rgba(230,201,135,0.38); color: #F3D99B; }
+
+    /* KulaLend Signature Boot Animation: Vault Shield Locks -> Golden Growth Arc Blooms Upward */
+    @keyframes klVaultPulse {
+      0% { transform: scale(0.92); opacity: 0.55; }
+      45% { transform: scale(1.03); opacity: 1; filter: drop-shadow(0 0 10px rgba(20,184,166,0.6)); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes klSeedRise {
+      0%, 28% { transform: translateY(10px) scale(0.75); opacity: 0; }
+      62% { transform: translateY(-2px) scale(1.1); opacity: 1; filter: drop-shadow(0 0 14px #E6C987); }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .kl-vault { transform-origin: 32px 32px; animation: klVaultPulse 2.3s cubic-bezier(0.22,1,0.36,1) infinite; }
+    .kl-seed { transform-origin: 32px 42px; animation: klSeedRise 2.3s cubic-bezier(0.22,1,0.36,1) infinite; }
+
+    @keyframes viewEnter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .view-enter { animation: viewEnter 0.24s ease both; }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/kulalend.svg" />
+</head>
+<body class="min-h-screen antialiased selection:bg-teal-500/30">
+  <div class="matte-backdrop"></div>
+  <div class="matte-grain"></div>
+
+  <!-- KulaLend OS Signature Boot Loader -->
+  <div id="boot-splash" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#090A0F]/95 backdrop-blur-xl transition-opacity duration-500">
+    <div class="matte-glass rounded-3xl p-8 flex flex-col items-center gap-5 border border-teal-400/30">
+      <div class="w-24 h-24 rounded-2xl matte-well flex items-center justify-center border border-teal-400/25 shadow-[0_0_40px_-8px_rgba(20,184,166,0.55)]">
+        <svg width="68" height="68" viewBox="0 0 64 64" fill="none">
+          <g class="kl-vault">
+            <path d="M32 7L53 15V31C53 44.5 43.8 53.6 32 57.5C20.2 53.6 11 44.5 11 31V15L32 7Z" fill="rgba(20,184,166,0.22)" stroke="#5EEAD4" stroke-width="2.3" stroke-linejoin="round"/>
+            <path d="M32 13L47 19V30.5C47 40.5 40.5 47.4 32 50.6C23.5 47.4 17 40.5 17 30.5V19L32 13Z" stroke="rgba(94,234,212,0.45)" stroke-width="1.3" stroke-dasharray="3 3"/>
+          </g>
+          <g class="kl-seed">
+            <path d="M24 41V23M24 33L35 23M29 29L39 41" stroke="#F3D99B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="38" cy="21" r="3.2" fill="#F3D99B" stroke="#14B8A6" stroke-width="1.4"/>
+          </g>
+        </svg>
+      </div>
+      <div class="text-center">
+        <div class="text-sm font-semibold tracking-[0.22em] uppercase text-teal-300">KulaLend OS v2.3</div>
+        <div class="text-xs font-mono text-zinc-400 mt-1">Locking capital vault → verifying double-entry ledger…</div>
+      </div>
+      <button onclick="dismissSplash()" class="text-xs text-zinc-400 hover:text-teal-300 cursor-pointer">Skip intro →</button>
+    </div>
+  </div>
+
+  <!-- Top Surface Switcher Ribbon -->
+  <div class="sticky top-0 z-40 border-b border-white/10 bg-[#090A0F]/85 backdrop-blur-xl">
+    <div class="max-w-[1600px] mx-auto px-4 h-11 flex items-center justify-between gap-2 overflow-x-auto">
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="w-2 h-2 rounded-full bg-teal-400 shadow-[0_0_10px_#14B8A6]"></span>
+        <span class="text-xs font-semibold">KulaLend OS Full UI · <span class="text-teal-300 font-mono">branch: kulalend</span></span>
+      </div>
+      <div class="flex items-center gap-1.5 text-xs shrink-0">
+        <button onclick="switchSurface('console')" id="surf-console" class="surf-btn px-2.5 py-1 rounded-lg cursor-pointer">OS Console (9 views)</button>
+        <button onclick="switchSurface('auth')" id="surf-auth" class="surf-btn px-2.5 py-1 rounded-lg cursor-pointer">Supabase Auth</button>
+        <button onclick="switchSurface('whatsapp')" id="surf-whatsapp" class="surf-btn px-2.5 py-1 rounded-lg cursor-pointer">WhatsApp Reminder</button>
+        <button onclick="replaySplash()" class="px-2.5 py-1 rounded-lg matte-btn-ghost text-teal-300 cursor-pointer">Replay Vault Loader</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="app-root"></div>
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden matte-glass px-4 py-2.5 rounded-xl border border-teal-400/35 text-xs font-medium text-teal-200"></div>
+
+<script>
+// === BESPOKE 3D-OUTLINE ICON SET FOR KULALEND OS (BRAND LOGO ONLY ON BRAND MARK) ===
+const ICONS = {
+  brand: `<svg width="20" height="20" viewBox="0 0 32 32" fill="none"><path d="M16 3.5L26.5 7.5V15.5C26.5 22.2 22 26.8 16 28.8C10 26.8 5.5 22.2 5.5 15.5V7.5L16 3.5Z" fill="rgba(20,184,166,0.24)" stroke="#5EEAD4" stroke-width="1.75" stroke-linejoin="round"/><path d="M12 20.5V11.5M12 16.5L18 11.5M14.8 14.2L20 20.5" stroke="#F3D99B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19.5" cy="10.5" r="1.6" fill="#F3D99B"/></svg>`,
+  overview: `<svg width="18" height="18" viewBox="0 0 32 32" fill="none"><rect x="5" y="5" width="9.5" height="11" rx="2.8" fill="rgba(20,184,166,0.26)" stroke="#5EEAD4" stroke-width="1.7"/><rect x="17.5" y="5" width="9.5" height="7" rx="2.8" fill="rgba(230,201,135,0.24)" stroke="#F3D99B" stroke-width="1.7"/><rect x="5" y="19" width="9.5" height="8" rx="2.8" fill="rgba(20,184,166,0.18)" stroke="#5EEAD4" stroke-width="1.7"/><rect x="17.5" y="15" width="9.5" height="12" rx="2.8" fill="rgba(230,201,135,0.2)" stroke="#F3D99B" stroke-width="1.7"/></svg>`,
+  owners: `<svg width="18" height="18" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="10" fill="rgba(20,184,166,0.2)" stroke="#5EEAD4" stroke-width="1.75"/><path d="M16 6V16H26" fill="rgba(230,201,135,0.34)" stroke="#F3D99B" stroke-width="1.75" stroke-linejoin="round"/></svg>`,
+  approvals: `<svg width="18" height="18" viewBox="0 0 32 32" fill="none"><rect x="5.5" y="5.5" width="21" height="21" rx="5.5" fill="rgba(20,184,166,0.22)" stroke="#5EEAD4" stroke-width="1.75"/><path d="M10.5 16.5L14 20L21.5 12" stroke="#F3D99B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  borrowers: `<svg width="18" height="18" viewBox="0 0 32 32" fill="none"><rect x="4.5" y="6.5" width="23" height="19" rx="4.5" fill="rgba(20,184,166,0.2)" stroke="#5EEAD4" stroke-width="1.7"/><circle cx="11.5" cy="14" r="2.8" stroke="#F3D99B" stroke-width="1.6"/><path d="M8 21C8.8 18.8 10 18 11.5 18C13 18 14.2 18.8 15 21M18 13H23.5M18 17.5H22" stroke="#CCFBF1" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+  loans: `<svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M6 22L12.5 15.5L17 19L25.5 10.5" stroke="#F3D99B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 10.5H25.5V16" stroke="#F3D99B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 26H26" stroke="#5EEAD4" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+  unmatched: `<svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M17.5 4.5L8 17.5H15.5L14 27.5L24 14.5H16.5L17.5 4.5Z" fill="rgba(230,201,135,0.28)" stroke="#F3D99B" stroke-width="1.75" stroke-linejoin="round"/></svg>`,
+  ledger: `<svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M16 6V25M8 11H24M10 25H22" stroke="#5EEAD4" stroke-width="1.75" stroke-linecap="round"/><path d="M8 11L5.5 17.5H10.5L8 11ZM24 11L21.5 17.5H26.5L24 11Z" fill="rgba(20,184,166,0.25)" stroke="#CCFBF1" stroke-width="1.4" stroke-linejoin="round"/></svg>`,
+  compliance: `<svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M16 4.5L25.5 8.5V15.5C25.5 21.5 21.5 25.8 16 27.5C10.5 25.8 6.5 21.5 6.5 15.5V8.5L16 4.5Z" fill="rgba(16,185,129,0.22)" stroke="#6EE7B7" stroke-width="1.75" stroke-linejoin="round"/><path d="M12.5 16L15 18.5L20 13.5" stroke="#ECFDF5" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+  settings: `<svg width="18" height="18" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="9.5" fill="rgba(20,184,166,0.2)" stroke="#5EEAD4" stroke-width="1.75" stroke-dasharray="4 3"/><circle cx="16" cy="16" r="4" fill="rgba(230,201,135,0.28)" stroke="#F3D99B" stroke-width="1.6"/></svg>`
+};
+function ic(name, sz='sm'){ const c=sz==='lg'?'w-11 h-11 rounded-2xl':sz==='md'?'w-9 h-9 rounded-xl':'w-7 h-7 rounded-lg'; return `<span class="icon-3d-wrap ${c}">${ICONS[name]||ICONS.brand}</span>`; }
+
+function ring(val, col='#14B8A6', suffix='%'){
+  const r=18, c=2*Math.PI*r, off=c*(1-Math.min(100,val)/100);
+  return `<div class="relative w-12 h-12 flex items-center justify-center shrink-0"><svg class="w-12 h-12 -rotate-90" viewBox="0 0 44 44"><circle cx="22" cy="22" r="${r}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="3.5"/><circle cx="22" cy="22" r="${r}" fill="none" stroke="${col}" stroke-width="3.5" stroke-dasharray="${c}" stroke-dashoffset="${off}" stroke-linecap="round"/></svg><span class="absolute text-[10px] font-mono font-bold">${val}${suffix}</span></div>`;
+}
+
+const NAV = [
+  ['overview','Overview'],
+  ['owners','Owners & Profits'],
+  ['approvals','Joint Approvals'],
+  ['borrowers','Borrower Profiles'],
+  ['loans','Loans & Repayments'],
+  ['unmatched','Auto-Deposits'],
+  ['ledger','Double-Entry Ledger'],
+  ['compliance','Compliance & NCR'],
+  ['settings','Settings & Backup']
+];
+
+const S = {
+  surface: 'console',
+  page: 'overview',
+  mode: 'hybrid', // savings | lending | hybrid
+  finish: 'balanced',
+  glow: true,
+  owners: [
+    { id: 'ow1', name: 'Desire Gwanzura', role: 'Founder / Owner', contributed: 85000, profit: 14280, share: 42, pop: 'Verified' },
+    { id: 'ow2', name: 'Ntokomalo M.', role: 'Co-Owner / Admin', contributed: 65000, profit: 10920, share: 32, pop: 'Verified' },
+    { id: 'ow3', name: 'Sipho K.', role: 'Partner / Member', contributed: 52000, profit: 8736, share: 26, pop: 'Pending POP' }
+  ],
+  proposals: [
+    { id: 'pr1', title: 'Originate R18,000 NCA Loan · Thandiwe M.', kind: 'Loan Origination', votes: 2, needed: 3, status: 'Pending Quorum', amount: 'R18,000', rate: '5% / mo (NCA Cap)' },
+    { id: 'pr2', title: 'Q4 Dividend Reinvestment into Lending Pool', kind: 'Profit Policy', votes: 3, needed: 3, status: 'Approved', amount: 'R33,936', rate: '100% Reinvest' }
+  ],
+  borrowers: [
+    { id: 'br1', name: 'Thandiwe Maseko', idNum: '910412••••084', fica: 'Verified (ID + Utility)', score: 92, activeLoan: 'R12,500', phone: '+27 82 411 8820' },
+    { id: 'br2', name: 'Kagiso Sithole', idNum: '880903••••081', fica: 'Verified (ID + Bank)', score: 84, activeLoan: 'R8,400', phone: '+27 71 902 3314' },
+    { id: 'br3', name: 'Bongani Dube', idNum: '940219••••088', fica: 'Pending Proof of Address', score: 71, activeLoan: 'R0', phone: '+27 64 218 9901' }
+  ],
+  loans: [
+    { id: 'LN-2026-019', borrower: 'Thandiwe Maseko', principal: 15000, balance: 6250, paidPct: 58, rate: '5.0% NCA', nextDue: '01 Jan 2027', status: 'Current' },
+    { id: 'LN-2026-021', borrower: 'Kagiso Sithole', principal: 10000, balance: 8400, paidPct: 16, rate: '5.0% NCA', nextDue: '28 Dec 2026', status: 'Due Soon' },
+    { id: 'LN-2026-014', borrower: 'Lerato Ndlovu', principal: 12000, balance: 0, paidPct: 100, rate: '5.0% NCA', nextDue: 'Settled', status: 'Settled' }
+  ],
+  unmatched: [
+    { id: 'DEP-882', ref: 'FNB EFT · T MASEKO LN019', amount: 'R3,125.00', at: 'Today 09:14', bank: 'FNB Alert Parser' },
+    { id: 'DEP-881', ref: 'CAPITEC · SIPHO DEC CAP', amount: 'R5,000.00', at: 'Yesterday 18:42', bank: 'Capitec Alert Parser' }
+  ],
+  ledger: [
+    { id: 'LED-4091', at: 'Today 09:15', desc: 'Loan Repayment · LN-2026-019 (Principal + Interest)', debit: 'POOL_CASH_ZAR', credit: 'LOAN_RECEIVABLE', amount: 'R3,125.00', hash: 'sha256:8f41…c9e2' },
+    { id: 'LED-4090', at: '24 Dec 14:20', desc: 'Owner Capital Deposit · Desire Gwanzura (POP #441)', debit: 'POOL_CASH_ZAR', credit: 'OWNER_EQUITY_DG', amount: 'R10,000.00', hash: 'sha256:3a90…7b11' },
+    { id: 'LED-4089', at: '20 Dec 11:05', desc: 'NCA Compound Loan Origination · LN-2026-021', debit: 'LOAN_RECEIVABLE', credit: 'POOL_CASH_ZAR', amount: 'R10,000.00', hash: 'sha256:6d22…4f80' }
+  ]
+};
+
+function toast(m){ const e=document.getElementById('toast'); e.textContent=m; e.classList.remove('hidden'); clearTimeout(window._tt); window._tt=setTimeout(()=>e.classList.add('hidden'),2500); }
+function dismissSplash(){ const e=document.getElementById('boot-splash'); e.classList.add('opacity-0','pointer-events-none'); setTimeout(()=>e.classList.add('hidden'),400); }
+function replaySplash(){ const e=document.getElementById('boot-splash'); e.classList.remove('hidden','opacity-0','pointer-events-none'); clearTimeout(window._st); window._st=setTimeout(dismissSplash,2000); }
+function switchSurface(s){ S.surface=s; render(); }
+function goPage(p){ S.surface='console'; S.page=p; render(); }
+
+function voteProposal(id){
+  const p = S.proposals.find(x=>x.id===id);
+  if(!p || p.status==='Approved') return;
+  p.votes = Math.min(p.needed, p.votes+1);
+  if(p.votes >= p.needed) p.status = 'Approved';
+  toast(`Recorded owner vote on "${p.title}" (${p.votes}/${p.needed})`);
+  render();
+}
+
+function assignDeposit(id, target){
+  const idx = S.unmatched.findIndex(x=>x.id===id);
+  if(idx===-1) return;
+  const d = S.unmatched.splice(idx,1)[0];
+  S.ledger.unshift({ id:'LED-'+(4092+S.ledger.length), at:'Just now', desc:`Auto-Matched ${d.ref} → ${target}`, debit:'POOL_CASH_ZAR', credit: target==='Owner Capital'?'OWNER_EQUITY':'LOAN_RECEIVABLE', amount:d.amount, hash:'sha256:'+Math.random().toString(16).slice(2,6)+'…e4a1' });
+  toast(`Matched ${d.amount} to ${target} & posted to double-entry ledger`);
+  render();
+}
+
+function simulateBankAlert(){
+  S.unmatched.unshift({ id:'DEP-'+(883+S.unmatched.length), ref:'STANDARD BANK · K SITHOLE REPAY', amount:'R2,450.00', at:'Just now', bank:'Zero-Touch Gmail Parser' });
+  toast('Simulated R0-cost bank-alert deposit received');
+  render();
+}
+
+function recordRepayment(loanId){
+  const l = S.loans.find(x=>x.id===loanId);
+  if(!l || l.balance<=0) return;
+  const pay = Math.min(l.balance, 2500);
+  l.balance -= pay;
+  l.paidPct = Math.round(((l.principal - l.balance)/l.principal)*100);
+  if(l.balance===0){ l.status='Settled'; l.nextDue='Settled'; }
+  S.ledger.unshift({ id:'LED-'+(4092+S.ledger.length), at:'Just now', desc:`Repayment · ${l.id} (${l.borrower})`, debit:'POOL_CASH_ZAR', credit:'LOAN_RECEIVABLE', amount:'R'+pay.toLocaleString()+'.00', hash:'sha256:'+Math.random().toString(16).slice(2,6)+'…9c10' });
+  toast(`Recorded R${pay.toLocaleString()} repayment on ${l.id}`);
+  render();
+}
+
+function pageBody(){
+  const totalCapital = S.owners.reduce((a,b)=>a+b.contributed, 0);
+  const totalProfit = S.owners.reduce((a,b)=>a+b.profit, 0);
+  const activeBook = S.loans.reduce((a,b)=>a+b.balance, 0);
+
+  switch(S.page){
+    case 'overview': return `
+    <div class="space-y-6 view-enter">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight">Capital Pool &amp; Lending Overview</h1>
+          <p class="text-xs text-zinc-400">Active Workspace Mode: <span class="text-teal-300 font-mono uppercase">${S.mode}</span> · Supabase Cloud Engine v2.3</p>
+        </div>
+        <div class="matte-well p-1 rounded-xl flex gap-1 text-xs">
+          ${['savings','lending','hybrid'].map(m=>`<button onclick="S.mode='${m}';toast('Switched workspace mode to ${m}');render()" class="px-3 py-1.5 rounded-lg capitalize cursor-pointer ${S.mode===m?'matte-btn-accent':'text-zinc-400'}">${m}</button>`).join('')}
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        ${[
+          ['Pool Capital','R'+totalCapital.toLocaleString(),'+R15,000 this month','owners'],
+          ['Active Loan Book','R'+activeBook.toLocaleString(),'2 active NCA loans','loans'],
+          ['Accrued Yield (YTD)','R'+totalProfit.toLocaleString(),'16.8% net pool APY','overview'],
+          ['Unmatched Deposits',String(S.unmatched.length),'R0 gateway parser','unmatched']
+        ].map(([l,v,s,k])=>`
+          <div class="matte-glass matte-glass-hover rounded-2xl p-5 flex items-start justify-between gap-3">
+            <div><div class="text-xs text-zinc-400">${l}</div><div class="text-2xl font-extrabold font-mono text-zinc-100 mt-1.5">${v}</div><div class="text-[11px] text-teal-300 mt-1">${s}</div></div>
+            ${ic(k,'md')}
+          </div>`).join('')}
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 matte-glass rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div><h2 class="text-sm font-semibold">Monthly Cash Flow (Inflows vs. Loan Outflows)</h2><p class="text-[11px] text-zinc-400">Teal: Owner Deposits + Repayments · Gold: Originated Loans</p></div>
+            <span class="accent-pill px-2.5 py-1 rounded-lg text-[11px] font-mono">+R24.8k Net</span>
+          </div>
+          <div class="matte-well rounded-xl p-4">
+            <svg viewBox="0 0 540 165" class="w-full h-44" preserveAspectRatio="none">
+              ${[['JUL',68,42],['AUG',82,55],['SEP',94,60],['OCT',108,74],['NOV',122,68],['DEC',142,84]].map(([m,inf,out],i)=>{
+                const x=26+i*86;
+                return `<rect x="${x}" y="${150-inf}" width="24" height="${inf}" rx="5" fill="#14B8A6" fill-opacity="0.82"/><rect x="${x+28}" y="${150-out}" width="24" height="${out}" rx="5" fill="#E6C987" fill-opacity="0.78"/>`;
+              }).join('')}
+            </svg>
+            <div class="flex justify-around text-[10px] font-mono text-zinc-500 pt-1"><span>JUL</span><span>AUG</span><span>SEP</span><span>OCT</span><span>NOV</span><span>DEC</span></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 matte-glass rounded-2xl p-5 space-y-4">
+          <div class="flex justify-between items-center"><h2 class="text-sm font-semibold">Owner Pool Equity Split</h2><button onclick="goPage('owners')" class="text-xs text-teal-300 cursor-pointer">Manage →</button></div>
+          <div class="space-y-3">
+            ${S.owners.map(o=>`
+              <div class="matte-well rounded-xl p-3.5 flex items-center justify-between gap-3 text-xs">
+                <div class="flex items-center gap-3">${ring(o.share,'#14B8A6')}<div><div class="font-bold">${o.name}</div><div class="text-[11px] text-zinc-400">Capital R${o.contributed.toLocaleString()}</div></div></div>
+                <div class="text-right"><div class="font-mono font-bold text-amber-200">+R${o.profit.toLocaleString()}</div><div class="text-[10px] text-teal-300">${o.pop}</div></div>
+              </div>`).join('')}
+          </div>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-4">
+        ${S.loans.map(l=>`
+          <div onclick="goPage('loans')" class="matte-glass matte-glass-hover rounded-2xl p-5 space-y-3 cursor-pointer text-xs">
+            <div class="flex justify-between items-center"><span class="font-mono text-teal-300">${l.id}</span><span class="${l.status==='Settled'?'accent-pill':'gold-pill'} px-2 py-0.5 rounded-full text-[10px]">${l.status}</span></div>
+            <div class="font-bold text-sm">${l.borrower}</div>
+            <div class="flex justify-between text-zinc-400"><span>Balance: <strong class="text-zinc-100 font-mono">R${l.balance.toLocaleString()}</strong></span><span class="font-mono">${l.paidPct}% repaid</span></div>
+            <div class="h-2 rounded-full bg-white/5 overflow-hidden"><div class="h-full bg-gradient-to-r from-teal-500 to-amber-300 rounded-full" style="width:${l.paidPct}%"></div></div>
+          </div>`).join('')}
+      </div>
+    </div>`;
+
+    case 'owners': return `
+    <div class="space-y-5 view-enter">
+      <div class="flex justify-between items-center"><h1 class="text-2xl font-bold">Owners, Capital Deposits &amp; Profit Share</h1><button onclick="toast('Recorded R5,000 monthly capital deposit + POP uploaded to kulalend-docs')" class="matte-btn-accent px-4 py-2 rounded-xl text-xs cursor-pointer">+ Record Capital Deposit</button></div>
+      <div class="grid md:grid-cols-3 gap-4">
+        ${S.owners.map(o=>`
+          <div class="matte-glass matte-glass-hover rounded-2xl p-5 space-y-4 text-xs">
+            <div class="flex items-start justify-between"><div><span class="accent-pill px-2 py-0.5 rounded-full text-[10px]">${o.role}</span><h3 class="text-base font-bold mt-2">${o.name}</h3></div>${ring(o.share,'#E6C987')}</div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="matte-well rounded-xl p-3"><div class="text-zinc-400 text-[10px]">Contributed</div><div class="font-mono font-bold text-teal-300 text-sm mt-0.5">R${o.contributed.toLocaleString()}</div></div>
+              <div class="matte-well rounded-xl p-3"><div class="text-zinc-400 text-[10px]">Profit Share</div><div class="font-mono font-bold text-amber-200 text-sm mt-0.5">+R${o.profit.toLocaleString()}</div></div>
+            </div>
+            <button onclick="toast('Opened profit payout / reinvestment modal for ${o.name}')" class="matte-btn-ghost w-full py-2 rounded-xl cursor-pointer">Payout or Reinvest Profit</button>
+          </div>`).join('')}
+      </div>
+    </div>`;
+
+    case 'approvals': return `
+    <div class="space-y-5 view-enter">
+      <h1 class="text-2xl font-bold">Joint Owner Approvals (Quorum Governance)</h1>
+      <div class="grid md:grid-cols-2 gap-4">
+        ${S.proposals.map(p=>`
+          <div class="matte-glass rounded-2xl p-6 space-y-4 text-xs">
+            <div class="flex justify-between items-center"><span class="gold-pill px-2.5 py-0.5 rounded-full text-[10px] font-mono">${p.kind}</span><span class="accent-pill px-2.5 py-0.5 rounded-full text-[10px] font-mono">${p.votes}/${p.needed} Votes · ${p.status}</span></div>
+            <h3 class="text-base font-bold">${p.title}</h3>
+            <div class="matte-well rounded-xl p-3.5 flex justify-between font-mono"><span>Amount: <strong class="text-teal-300">${p.amount}</strong></span><span>Terms: <strong class="text-amber-200">${p.rate}</strong></span></div>
+            ${p.status!=='Approved' ? `<button onclick="voteProposal('${p.id}')" class="matte-btn-accent w-full py-2.5 rounded-xl cursor-pointer">Cast Owner Approval Vote</button>` : `<div class="text-center text-emerald-300 font-mono py-2">Quorum Met · Executed ✓</div>`}
+          </div>`).join('')}
+      </div>
+    </div>`;
+
+    case 'borrowers': return `
+    <div class="space-y-5 view-enter">
+      <h1 class="text-2xl font-bold">Decoupled Borrower Directory &amp; FICA Vault</h1>
+      <div class="grid md:grid-cols-3 gap-4">
+        ${S.borrowers.map(b=>`
+          <div class="matte-glass matte-glass-hover rounded-2xl p-5 space-y-3.5 text-xs">
+            <div class="flex items-start justify-between"><div><div class="font-bold text-sm">${b.name}</div><div class="font-mono text-zinc-400 text-[11px]">SA ID ${b.idNum}</div></div>${ring(b.score, b.score>=85?'#14B8A6':'#E6C987','')}</div>
+            <div class="matte-well rounded-xl p-3 space-y-1"><div class="text-teal-300 font-mono text-[11px]">${b.fica}</div><div class="text-zinc-400">${b.phone} · Active: <strong class="text-zinc-100">${b.activeLoan}</strong></div></div>
+          </div>`).join('')}
+      </div>
+    </div>`;
+
+    case 'loans': return `
+    <div class="space-y-5 view-enter">
+      <h1 class="text-2xl font-bold">NCA Compound Loans &amp; Repayments</h1>
+      <div class="grid md:grid-cols-3 gap-4">
+        ${S.loans.map(l=>`
+          <div class="matte-glass rounded-2xl p-5 space-y-4 text-xs">
+            <div class="flex justify-between items-center"><strong class="font-mono text-teal-300">${l.id}</strong><span class="${l.status==='Settled'?'accent-pill':'gold-pill'} px-2 py-0.5 rounded-full text-[10px]">${l.status}</span></div>
+            <div><div class="text-base font-bold">${l.borrower}</div><div class="text-zinc-400 mt-0.5">${l.rate} · Next due: ${l.nextDue}</div></div>
+            <div class="grid grid-cols-2 gap-2"><div class="matte-well rounded-xl p-2.5"><div class="text-[10px] text-zinc-400">Principal</div><div class="font-mono font-bold">R${l.principal.toLocaleString()}</div></div><div class="matte-well rounded-xl p-2.5"><div class="text-[10px] text-zinc-400">Remaining</div><div class="font-mono font-bold text-amber-200">R${l.balance.toLocaleString()}</div></div></div>
+            <div class="h-2 rounded-full bg-white/5 overflow-hidden"><div class="h-full bg-teal-400 rounded-full" style="width:${l.paidPct}%"></div></div>
+            <div class="flex gap-2">
+              ${l.balance>0 ? `<button onclick="recordRepayment('${l.id}')" class="matte-btn-accent flex-1 py-2 rounded-xl cursor-pointer">Record R2,500</button>` : ''}
+              <button onclick="switchSurface('whatsapp')" class="matte-btn-ghost flex-1 py-2 rounded-xl cursor-pointer">WhatsApp Reminder</button>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>`;
+
+    case 'unmatched': return `
+    <div class="space-y-5 view-enter">
+      <div class="flex flex-wrap justify-between items-center gap-3">
+        <div><h1 class="text-2xl font-bold">Auto-Deposits Inbox (R0 Gateway Cost)</h1><p class="text-xs text-zinc-400">Zero-touch bank-alert email parser with 1-click ledger reconciliation.</p></div>
+        <button onclick="simulateBankAlert()" class="matte-btn-gold px-4 py-2 rounded-xl text-xs cursor-pointer">Simulate Bank-Alert Deposit</button>
+      </div>
+      <div class="grid md:grid-cols-2 gap-4">
+        ${S.unmatched.length ? S.unmatched.map(d=>`
+          <div class="matte-glass rounded-2xl p-5 space-y-4 text-xs">
+            <div class="flex justify-between"><span class="gold-pill px-2.5 py-0.5 rounded-full text-[10px] font-mono">${d.bank}</span><span class="text-zinc-400 font-mono">${d.at}</span></div>
+            <div class="text-2xl font-extrabold font-mono text-teal-300">${d.amount}</div>
+            <div class="matte-well rounded-xl p-3 font-mono text-zinc-300">${d.ref}</div>
+            <div class="flex gap-2">
+              <button onclick="assignDeposit('${d.id}','Loan Repayment')" class="matte-btn-accent flex-1 py-2 rounded-xl cursor-pointer">Assign to Loan</button>
+              <button onclick="assignDeposit('${d.id}','Owner Capital')" class="matte-btn-ghost flex-1 py-2 rounded-xl cursor-pointer">Assign to Owner</button>
+            </div>
+          </div>`).join('') : `<div class="matte-glass rounded-2xl p-8 text-center text-sm text-teal-300 col-span-2">Inbox zero · all bank deposits reconciled to double-entry ledger.</div>`}
+      </div>
+    </div>`;
+
+    case 'ledger': return `
+    <div class="space-y-5 view-enter">
+      <div class="flex justify-between items-center"><div><h1 class="text-2xl font-bold">Append-Only Double-Entry Ledger</h1><p class="text-xs text-zinc-400">SHA-256 hash-chained entries · Debits == Credits · 0 Reconciliation Drift</p></div><span class="accent-pill px-3 py-1 rounded-full text-xs font-mono">BALANCED ✓</span></div>
+      <div class="matte-glass rounded-2xl overflow-hidden"><div class="overflow-x-auto"><table class="w-full text-left text-xs font-mono"><thead class="border-b border-white/10 text-zinc-400 bg-white/[0.02]"><tr><th class="p-4">ID</th><th class="p-4">Description</th><th class="p-4">Debit → Credit</th><th class="p-4">Amount</th><th class="p-4">Hash</th></tr></thead><tbody class="divide-y divide-white/5">${S.ledger.map(e=>`<tr><td class="p-4 text-teal-300">${e.id}</td><td class="p-4 font-sans text-zinc-200">${e.desc}</td><td class="p-4 text-zinc-400">${e.debit} → ${e.credit}</td><td class="p-4 text-amber-200 font-bold">${e.amount}</td><td class="p-4 text-zinc-500">${e.hash}</td></tr>`).join('')}</tbody></table></div></div>
+    </div>`;
+
+    case 'compliance': return `
+    <div class="space-y-5 view-enter">
+      <h1 class="text-2xl font-bold">Compliance, NCA &amp; Supabase RLS Hardening</h1>
+      <div class="grid md:grid-cols-3 gap-4 text-xs">
+        ${[['SA NCA Interest Cap','5.0% / mo Verified','Enforced on origination'],['FICA / KYC Storage','kulalend-docs Vault','Signed POP & SA ID PDFs'],['RLS & Audit Guard','Admin-Write Ledger','Member-read / Atomic RPCs']].map(([t,v,s])=>`
+          <div class="matte-glass rounded-2xl p-5 space-y-2.5">${ic('compliance','md')}<div class="font-bold text-sm pt-1">${t}</div><div class="font-mono text-teal-300">${v}</div><div class="text-zinc-400">${s}</div></div>`).join('')}
+      </div>
+    </div>`;
+
+    case 'settings': return `
+    <div class="space-y-5 view-enter">
+      <h1 class="text-2xl font-bold">Settings, Multi-Tenant Workspaces &amp; Matte Controls</h1>
+      <div class="grid lg:grid-cols-2 gap-5 text-xs">
+        <div class="matte-glass rounded-2xl p-5 space-y-3">
+          <h2 class="text-sm font-semibold">Matte Glass v2 Surface Controls</h2>
+          <div class="flex justify-between items-center matte-well p-3.5 rounded-xl"><span>Surface Finish</span><button onclick="S.finish=S.finish==='balanced'?'deep':'balanced';render()" class="matte-btn-ghost px-3 py-1.5 rounded-lg cursor-pointer">${S.finish==='balanced'?'Balanced Glass':'Deep Matte'}</button></div>
+          <div class="flex justify-between items-center matte-well p-3.5 rounded-xl"><span>Teal Ambient Glow</span><button onclick="S.glow=!S.glow;render()" class="matte-btn-accent px-3 py-1.5 rounded-lg cursor-pointer">${S.glow?'Glow: On':'Glow: Off'}</button></div>
+        </div>
+        <div class="matte-glass rounded-2xl p-5 space-y-3">
+          <h2 class="text-sm font-semibold">Capacitor 6 Android APK &amp; Backup</h2>
+          <p class="text-zinc-400">Package <span class="font-mono text-teal-300">com.kulalend.os</span> · Offline fallback ready.</p>
+          <button onclick="toast('Exported encrypted JSON snapshot backup')" class="matte-btn-gold px-4 py-2 rounded-xl cursor-pointer">Export Full JSON Backup</button>
+        </div>
+      </div>
+    </div>`;
+  }
+}
+
+function render(){
+  document.body.classList.toggle('deep-matte', S.finish==='deep');
+  document.body.classList.toggle('glow-off', !S.glow);
+  document.querySelectorAll('.surf-btn').forEach(b=>{ const a=b.id==='surf-'+S.surface; b.className=`surf-btn px-2.5 py-1 rounded-lg cursor-pointer ${a?'matte-btn-accent':'text-zinc-400 hover:bg-white/5'}`; });
+  const root=document.getElementById('app-root');
+
+  if(S.surface==='auth'){
+    root.innerHTML=`<div class="min-h-[calc(100vh-44px)] flex items-center justify-center p-6 view-enter"><div class="matte-glass max-w-md w-full rounded-3xl p-8 space-y-5 text-center border border-teal-400/25"><div class="flex justify-center">${ic('brand','lg')}</div><h1 class="text-2xl font-bold">Sign in to KulaLend OS</h1><p class="text-xs text-zinc-400">Supabase Auth · Multi-Tenant Pool Vault · RBAC Enforced</p><input value="desire@kulalend.co.za" class="w-full matte-well rounded-xl px-4 py-2.5 text-xs text-zinc-100 outline-none"/><button onclick="switchSurface('console')" class="matte-btn-accent w-full py-2.5 rounded-xl text-xs cursor-pointer">Unlock KulaLend Vault</button></div></div>`;
+    return;
+  }
+  if(S.surface==='whatsapp'){
+    root.innerHTML=`<div class="min-h-[calc(100vh-44px)] flex items-center justify-center p-6 view-enter"><div class="matte-glass max-w-lg w-full rounded-3xl p-7 space-y-4 border border-teal-400/25"><div class="flex items-center justify-between"><div class="flex items-center gap-3">${ic('loans','md')}<h1 class="text-lg font-bold">One-Click WhatsApp Reminder</h1></div><button onclick="switchSurface('console')" class="text-xs text-zinc-400 cursor-pointer">Close ✕</button></div><div class="matte-well rounded-2xl p-4 text-xs text-zinc-200 leading-relaxed font-mono">Hi Kagiso, friendly reminder from KulaLend OS: your scheduled instalment of R2,500.00 on loan LN-2026-021 is due on 28 Dec 2026. Please use reference "K SITHOLE LN021" for instant auto-matching. Thank you!</div><button onclick="toast('Opened WhatsApp pre-filled reminder');switchSurface('console')" class="matte-btn-accent w-full py-2.5 rounded-xl text-xs cursor-pointer">Send via WhatsApp</button></div></div>`;
+    return;
+  }
+
+  root.innerHTML=`
+  <div class="flex min-h-[calc(100vh-44px)] max-w-[1600px] mx-auto">
+    <aside class="w-64 shrink-0 hidden md:flex flex-col justify-between p-4 border-r border-white/10 bg-[#0C0E14]/90 backdrop-blur-2xl">
+      <div class="space-y-4">
+        <div class="flex items-center gap-3 px-2">${ic('brand','md')}<div><div class="font-bold">KulaLend OS</div><div class="text-[10px] font-mono text-teal-300">CAPITAL &amp; LENDING v2.3</div></div></div>
+        <nav class="space-y-1">
+          ${NAV.map(([id,label])=>{
+            const badge = id==='approvals' ? S.proposals.filter(p=>p.status!=='Approved').length : id==='unmatched' ? S.unmatched.length : 0;
+            return `<button onclick="goPage('${id}')" class="nav-item-3d ${S.page===id?'active text-white':'text-zinc-400'} w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-medium cursor-pointer"><span class="flex items-center gap-2.5">${ic(id,'sm')}<span>${label}</span></span>${badge>0?`<span class="px-1.5 py-0.5 rounded-full text-[10px] font-mono gold-pill">${badge}</span>`:''}</button>`;
+          }).join('')}
+        </nav>
+      </div>
+      <div class="matte-well rounded-xl p-3 text-[11px] flex justify-between"><span class="text-teal-300 font-mono">● Vault Locked</span><span class="text-zinc-400 capitalize">${S.mode}</span></div>
+    </aside>
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-14 px-5 border-b border-white/10 bg-[#090A0F]/75 backdrop-blur-xl flex items-center justify-between gap-3">
+        <span class="text-xs font-mono text-zinc-400">KulaLend OS · Hybrid Stokvel &amp; Credit Pool</span>
+        <div class="flex items-center gap-2">
+          <button onclick="goPage('unmatched')" class="matte-btn-ghost px-3 py-1.5 rounded-xl text-xs text-amber-200 cursor-pointer">${S.unmatched.length} Pending Auto-Deposits</button>
+          <button onclick="switchSurface('auth')" class="matte-btn-ghost px-3 py-1.5 rounded-xl text-xs cursor-pointer">Sign out</button>
+        </div>
+      </header>
+      <main class="p-6 flex-1">${pageBody()}</main>
+    </div>
+  </div>`;
+}
+render();
+setTimeout(dismissSplash, 1900);
+</script>
+</body>
+</html>

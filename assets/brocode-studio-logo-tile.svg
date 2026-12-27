@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="tileBg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E212E"/>
+      <stop offset="100%" stop-color="#10121A"/>
+    </linearGradient>
+    <radialGradient id="tileGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C5A059" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#C5A059" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bcStudioGradTile" x1="4" y1="3" x2="28" y2="29" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E6C987" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#C5A059" stop-opacity="0.12"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#tileBg)" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1"/>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#tileGlow)"/>
+  <g transform="translate(10, 10) scale(1.375)">
+    <path d="M16 3.3L27 9.6V22.4L16 28.7L5 22.4V9.6Z" fill="url(#bcStudioGradTile)"/>
+    <path d="M5 14.1V9.6L16 3.3L27 9.6V14.1M5 17.9V22.4L16 28.7L27 22.4V17.9" stroke="#E6C987" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M12.2 10.6Q7.8 12.2 5 16Q7.8 19.8 12.2 21.4M19.8 10.6Q24.2 12.2 27 16Q24.2 19.8 19.8 21.4" stroke="#FAF6E8" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.92"/>
+    <path d="M17.9 11.05A5.3 5.3 0 0 0 12.5 20.05M14.1 20.95A5.3 5.3 0 0 0 19.5 11.95" stroke="#E6C987" stroke-width="1.55" stroke-linecap="round"/>
+    <path d="M20.3 8.5L17.2 13.9M14.8 18.1L11.7 23.5" stroke="#FAF6E8" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.95"/>
+    <circle cx="16" cy="16" r="1.5" fill="#FAF6E8"/>
+  </g>
+</svg>
