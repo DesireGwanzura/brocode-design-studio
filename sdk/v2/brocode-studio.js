@@ -47,6 +47,16 @@
     'fx-engine': '<svg width="19" height="19" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="4.5" y="6.5" width="23" height="19" rx="5.5" fill="rgba(245,158,11,0.22)" stroke="#FBBF24" stroke-width="1.75"/><path d="M9.5 19.5L13.5 14.5L17.2 17L22.5 11.5" stroke="#FEF3C7" stroke-width="1.75" stroke-linecap="round"/><circle cx="22.5" cy="11.5" r="1.7" fill="#FEF3C7"/></svg>',
     kulalend: '<svg width="19" height="19" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3.5L26.5 7.5V15.5C26.5 22.2 22 26.8 16 28.8C10 26.8 5.5 22.2 5.5 15.5V7.5L16 3.5Z" fill="rgba(20,184,166,0.24)" stroke="#5EEAD4" stroke-width="1.75" stroke-linejoin="round"/><path d="M12 20.5V11.5M12 16.5L18 11.5M14.8 14.2L20 20.5" stroke="#F3D99B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19.5" cy="10.5" r="1.6" fill="#F3D99B"/></svg>',
 
+    calls: '<svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M9.5 6.5H13L14.8 11.2L12.4 13C13.6 15.6 16.4 18.4 19 19.6L20.8 17.2L25.5 19V22.5C25.5 24.2 24.1 25.5 22.4 25.4C13.6 24.8 7.2 18.4 6.6 9.6C6.5 7.9 7.8 6.5 9.5 6.5Z" fill="rgba(16,185,129,0.24)" stroke="#6EE7B7" stroke-width="1.75" stroke-linejoin="round"/><path d="M19.5 7.5A5.5 5.5 0 0 1 24.5 12.5M19.5 11A2.2 2.2 0 0 1 21.5 13" stroke="#A7F3D0" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    phone: '<svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M9.5 6.5H13L14.8 11.2L12.4 13C13.6 15.6 16.4 18.4 19 19.6L20.8 17.2L25.5 19V22.5C25.5 24.2 24.1 25.5 22.4 25.4C13.6 24.8 7.2 18.4 6.6 9.6C6.5 7.9 7.8 6.5 9.5 6.5Z" fill="rgba(16,185,129,0.24)" stroke="#6EE7B7" stroke-width="1.75" stroke-linejoin="round"/><path d="M19.5 7.5A5.5 5.5 0 0 1 24.5 12.5M19.5 11A2.2 2.2 0 0 1 21.5 13" stroke="#A7F3D0" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    video: '<svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="4.5" y="9" width="15.5" height="14" rx="4" fill="rgba(139,92,246,0.26)" stroke="#C4B5FD" stroke-width="1.75"/><path d="M20 13.5L27 9.8V22.2L20 18.5V13.5Z" fill="rgba(56,189,248,0.26)" stroke="#7DD3FC" stroke-width="1.7" stroke-linejoin="round"/><circle cx="10" cy="14" r="1.6" fill="#F5F3FF"/></svg>',
+    notifications: '<svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 5.5C11.8 5.5 9 8.6 9 13V17.5L6.8 20.5C6.4 21.1 6.8 22 7.6 22H24.4C25.2 22 25.6 21.1 25.2 20.5L23 17.5V13C23 8.6 20.2 5.5 16 5.5Z" fill="rgba(245,158,11,0.24)" stroke="#FDE68A" stroke-width="1.75" stroke-linejoin="round"/><path d="M13.2 22.5C13.6 24.4 14.7 25.6 16 25.6C17.3 25.6 18.4 24.4 18.8 22.5" stroke="#FBBF24" stroke-width="1.75" stroke-linecap="round"/></svg>',
+    bell: '<svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 5.5C11.8 5.5 9 8.6 9 13V17.5L6.8 20.5C6.4 21.1 6.8 22 7.6 22H24.4C25.2 22 25.6 21.1 25.2 20.5L23 17.5V13C23 8.6 20.2 5.5 16 5.5Z" fill="rgba(245,158,11,0.24)" stroke="#FDE68A" stroke-width="1.75" stroke-linejoin="round"/><path d="M13.2 22.5C13.6 24.4 14.7 25.6 16 25.6C17.3 25.6 18.4 24.4 18.8 22.5" stroke="#FBBF24" stroke-width="1.75" stroke-linecap="round"/></svg>',
+    moon: '<svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M23.8 19.6A9.5 9.5 0 0 1 12.4 8.2A9.5 9.5 0 1 0 23.8 19.6Z" fill="rgba(139,92,246,0.28)" stroke="#C4B5FD" stroke-width="1.75" stroke-linejoin="round"/><path d="M22 7.5V11.5M20 9.5H24" stroke="#FDE68A" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    sun: '<svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="5.5" fill="rgba(245,158,11,0.28)" stroke="#FDE68A" stroke-width="1.75"/><path d="M16 5V8M16 24V27M5 16H8M24 16H27M8.3 8.3L10.4 10.4M21.6 21.6L23.7 23.7M23.7 8.3L21.6 10.4M10.4 21.6L8.3 23.7" stroke="#FBBF24" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    search: '<svg width="16" height="16" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="14.5" cy="14.5" r="7.5" fill="rgba(255,255,255,0.08)" stroke="#CBD5E1" stroke-width="1.8"/><path d="M20.2 20.2L26 26" stroke="#F1F5F9" stroke-width="2" stroke-linecap="round"/></svg>',
+    logout: '<svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M13 6.5H8.5C7.1 6.5 6 7.6 6 9V23C6 24.4 7.1 25.5 8.5 25.5H13" stroke="#FCA5A5" stroke-width="1.75" stroke-linecap="round"/><path d="M18.5 11L24.5 16L18.5 21M24 16H12" stroke="#F87171" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+
     overview: '<svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="10.5" fill="rgba(16,185,129,0.24)" stroke="#34D399" stroke-width="1.75"/><ellipse cx="16" cy="16" rx="10.5" ry="4.5" stroke="#A7F3D0" stroke-width="1.35"/><circle cx="16" cy="16" r="2.7" fill="#ECFDF5" stroke="#10B981" stroke-width="1.2"/></svg>',
     journeys: '<svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="10.5" fill="rgba(56,189,248,0.22)" stroke="#38BDF8" stroke-width="1.75"/><path d="M21 11L18.2 18.2L11 21L13.8 13.8L21 11Z" fill="rgba(224,242,254,0.34)" stroke="#E0F2FE" stroke-width="1.5" stroke-linejoin="round"/></svg>',
     incidents: '<svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 5.5L27 24.5H5L16 5.5Z" fill="rgba(248,113,113,0.26)" stroke="#FCA5A5" stroke-width="1.75" stroke-linejoin="round"/><path d="M16 12.5V18" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round"/><circle cx="16" cy="21.5" r="1.3" fill="#FFFFFF"/></svg>',
@@ -454,9 +464,61 @@
     }
   }
 
+
+  function bindProfileMenus() {
+    if (window.__BC_PROFILE_MENUS_BOUND__) return;
+    window.__BC_PROFILE_MENUS_BOUND__ = true;
+    document.addEventListener('click', function (ev) {
+      var trigger = ev.target && ev.target.closest ? ev.target.closest('[data-bc-profile-trigger]') : null;
+      var menus = document.querySelectorAll('[data-bc-profile-menu]');
+      if (trigger) {
+        var host = trigger.closest('[data-bc-profile-menu]');
+        var willOpen = host && !host.classList.contains('is-open');
+        for (var i = 0; i < menus.length; i++) {
+          menus[i].classList.remove('is-open');
+          var t = menus[i].querySelector('[data-bc-profile-trigger]');
+          if (t) t.setAttribute('aria-expanded', 'false');
+        }
+        if (host && willOpen) {
+          host.classList.add('is-open');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+        return;
+      }
+      var insidePopover = ev.target && ev.target.closest ? ev.target.closest('.bc-profile-popover') : null;
+      if (insidePopover) {
+        var item = ev.target.closest('.bc-profile-item, a[role="menuitem"], button[role="menuitem"]');
+        if (item && !item.hasAttribute('data-bc-keep-open')) {
+          var host2 = insidePopover.closest('[data-bc-profile-menu]');
+          if (host2) {
+            host2.classList.remove('is-open');
+            var t2 = host2.querySelector('[data-bc-profile-trigger]');
+            if (t2) t2.setAttribute('aria-expanded', 'false');
+          }
+        }
+        return;
+      }
+      for (var j = 0; j < menus.length; j++) {
+        menus[j].classList.remove('is-open');
+        var t3 = menus[j].querySelector('[data-bc-profile-trigger]');
+        if (t3) t3.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Escape') return;
+      var menus = document.querySelectorAll('[data-bc-profile-menu].is-open');
+      for (var i = 0; i < menus.length; i++) {
+        menus[i].classList.remove('is-open');
+        var t = menus[i].querySelector('[data-bc-profile-trigger]');
+        if (t) t.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
   function init() {
     injectBackdrop();
     mountIcons(document);
+    bindProfileMenus();
     if (typeof MutationObserver !== 'undefined' && document.body) {
       var timer = null;
       var obs = new MutationObserver(function () {
@@ -471,7 +533,7 @@
   }
 
   window.BroCodeStudio = {
-    version: '2.2.0',
+    version: '2.3.0',
     appId: appId,
     icon: iconMarkup,
     scoreRing: scoreRingMarkup,

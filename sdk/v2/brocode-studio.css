@@ -731,3 +731,261 @@ button:hover .bc-icon-3d,
   .bc-anim-ao-orbit, .bc-anim-fx-pulse,
   .bc-anim-kl-vault, .bc-anim-kl-seed { animation: none; }
 }
+
+/* ============================================================================
+   BroCode Studio v2.3 — Overlap/Spacing Guardrails & Unified Matte Profile Menu
+   ============================================================================ */
+
+/* Prevent icon distortion or overflow inside compact icon buttons & nav rows */
+.bc-icon-3d {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+  vertical-align: middle;
+}
+.bc-icon-3d.bc-icon-sm {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+}
+.bc-icon-3d.bc-icon-sm svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+/* Keep sticky headers above content so dropdowns & profile popovers never clip */
+header.topbar,
+header.topbar-shell,
+header.one-top,
+header.g-top {
+  overflow: visible !important;
+  z-index: 60 !important;
+}
+
+/* Prevent flex children from pushing outside their containers */
+.topbar-left,
+.topbar-right,
+.one-top-actions,
+.card,
+.kpi-card,
+.panel {
+  min-width: 0;
+}
+
+/* Unified Matte Glass v2 Profile Menu */
+.bc-profile-menu {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  z-index: 90;
+}
+
+.bc-profile-trigger {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 10px 4px 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  color: #F3F4F6;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.18s ease;
+  max-width: 220px;
+}
+
+.bc-profile-trigger:hover,
+.bc-profile-menu.is-open .bc-profile-trigger {
+  background: rgba(255, 255, 255, 0.085);
+  border-color: color-mix(in srgb, var(--bc-accent, #C5A059) 48%, rgba(255, 255, 255, 0.16));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--bc-accent, #C5A059) 14%, transparent);
+}
+
+.bc-profile-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--bc-accent, #C5A059) 65%, #11131A), rgba(15, 18, 28, 0.95));
+  border: 1px solid color-mix(in srgb, var(--bc-accent, #C5A059) 55%, rgba(255, 255, 255, 0.2));
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.bc-profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bc-profile-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 120px;
+}
+
+.bc-profile-chevron {
+  width: 13px;
+  height: 13px;
+  opacity: 0.65;
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.bc-profile-menu.is-open .bc-profile-chevron {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+.bc-profile-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 276px;
+  max-width: calc(100vw - 24px);
+  padding: 8px;
+  border-radius: 16px;
+  background: rgba(15, 17, 25, 0.94);
+  backdrop-filter: blur(26px) saturate(145%);
+  -webkit-backdrop-filter: blur(26px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 24px 56px -14px rgba(0, 0, 0, 0.92),
+    0 0 36px -14px color-mix(in srgb, var(--bc-accent, #C5A059) 42%, transparent);
+  display: none;
+  flex-direction: column;
+  gap: 3px;
+  z-index: 140;
+  text-align: left;
+}
+
+.bc-profile-menu.is-open .bc-profile-popover {
+  display: flex;
+  animation: bcProfilePop 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes bcProfilePop {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.bc-profile-header {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 10px 12px;
+  margin-bottom: 4px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.bc-profile-header .bc-profile-avatar {
+  width: 38px;
+  height: 38px;
+  font-size: 13px;
+}
+
+.bc-profile-meta {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bc-profile-meta strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #F8FAFC;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bc-profile-meta small {
+  font-size: 11px;
+  color: #94A3B8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bc-profile-badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-top: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--bc-accent-2, #E6C987);
+  background: color-mix(in srgb, var(--bc-accent, #C5A059) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--bc-accent, #C5A059) 34%, transparent);
+}
+
+.bc-profile-item {
+  appearance: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #E2E8F0;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.bc-profile-item:hover {
+  background: rgba(255, 255, 255, 0.065);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+}
+
+.bc-profile-divider {
+  height: 1px;
+  margin: 4px 6px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.bc-profile-item.is-danger {
+  color: #FCA5A5;
+}
+
+.bc-profile-item.is-danger:hover {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(248, 113, 113, 0.24);
+  color: #FECACA;
+}
+
+@media (max-width: 720px) {
+  .bc-profile-name { display: none; }
+  .bc-profile-trigger { padding: 4px 6px 4px 4px; gap: 5px; }
+}
